@@ -26,7 +26,7 @@ using GameCoreLib.Production.Prototypes;
 namespace GameCoreLib.Combat;
 
 /// <summary>
-/// Lets a modular vehicle with a repair assembly restore the hit points of a neighbour.
+/// Lets repair drones and modular repair vehicles restore the hit points of a neighbour.
 /// </summary>
 public sealed class PrototypeRepairSystem
 {
@@ -53,10 +53,7 @@ public sealed class PrototypeRepairSystem
     public static bool IsRepairer(MobileEntity unit)
     {
         ArgumentNullException.ThrowIfNull(unit);
-        return CombatLoadoutResolver.TryGetUpperAssembly(
-                unit,
-                out PrototypeWeaponDefinition? assembly) &&
-            assembly.Role == PrototypeWeaponRole.Repair;
+        return IsRepairer(unit.DefinitionId, unit.PrototypeConfigurationWord);
     }
 
     /// <summary>
@@ -72,7 +69,7 @@ public sealed class PrototypeRepairSystem
     /// <param name="prototypeConfigurationWord">The modular configuration word, or zero.</param>
     /// <returns><see langword="true"/> when the combination can repair at all.</returns>
     public static bool IsRepairer(int definitionId, int prototypeConfigurationWord) =>
-        CombatLoadoutResolver.TryGetUpperAssembly(
+        definitionId == 23 || CombatLoadoutResolver.TryGetUpperAssembly(
             definitionId,
             prototypeConfigurationWord,
             out PrototypeWeaponDefinition? assembly) &&
@@ -89,7 +86,8 @@ public sealed class PrototypeRepairSystem
         return target is DamageableEntity { IsDestroyed: false } damageable &&
             damageable.OwnerId == playerId &&
             damageable.HitPoints < damageable.MaximumHitPoints &&
-            target is not Aircraft { Height.RawValue: not 0 } &&
+            target is not MobileEntity { IsLoaded: true } &&
+            target is not Aircraft { IsAirborne: true } &&
             target is not StructureEntity { State: not Enums.StructureState.Operational };
     }
 
@@ -101,13 +99,53 @@ public sealed class PrototypeRepairSystem
         foreach (MobileEntity repairer in _map.Entities
             .OfType<MobileEntity>()
             .Where(unit =>
-                !unit.IsDestroyed &&
-                unit.PendingActionKind == UnitActionKind.RepairUnit)
+                !unit.IsDestroyed && !unit.IsLoaded && !unit.IsDormant && !unit.IsLeavingProducer &&
+                (unit.PendingActionKind == UnitActionKind.RepairUnit ||
+                 unit.PendingActionKind is null && unit.RouteWaypoints.Count == 0 &&
+                 unit.Position == unit.Destination && IsRepairer(unit)))
             .OrderBy(unit => unit.Id)
             .ToArray())
         {
+            repairer.FiringTicks = 0;
+            if (repairer.PendingActionKind is null)
+            {
+                MobileEntity? target = FindNearbyTarget(repairer);
+                if (target is null)
+                {
+                    continue;
+                }
+
+                repairer.AssignAction(UnitActionKind.RepairUnit, target.Id, target.Position);
+            }
+
             AdvanceRepairer(repairer);
         }
+    }
+
+    /// <summary>Choose the closest stationary patient within four tiles, breaking ties by stable ID.</summary>
+    private MobileEntity? FindNearbyTarget(MobileEntity repairer)
+    {
+        const int radius = 4 * MapTile.WidthInPixels;
+        MobileEntity? nearest = null;
+        int bestDistance = radius;
+        foreach (GameEntity entity in _map.Entities)
+        {
+            if (entity is not MobileEntity unit || unit == repairer || unit.Position != unit.Destination ||
+                !CanBeRepaired(unit, repairer.OwnerId))
+            {
+                continue;
+            }
+
+            int distance = CombatGeometry.DistanceInPixels(repairer.Position, unit.Position);
+            if (distance < bestDistance || distance == bestDistance &&
+                (nearest is null || unit.Id.CompareTo(nearest.Id) < 0))
+            {
+                nearest = unit;
+                bestDistance = distance;
+            }
+        }
+
+        return nearest;
     }
 
     /// <summary>

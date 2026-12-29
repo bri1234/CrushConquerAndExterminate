@@ -19,6 +19,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 using GameCoreLib.Entity;
 using GameCoreLib.Map;
+using GameCoreLib.Navigation;
 using GameCoreLib.Multiplayer;
 using GameCoreLib.Production;
 using GameCoreLib.Combat.Destruction;
@@ -250,6 +251,24 @@ public sealed class CombatSystem
         }
     }
 
+    /// <summary>Limit guns to the forward cone and drop bombs just before passing overhead.</summary>
+    private static bool CanFireOnPass(Aircraft aircraft, AttackTarget target, WeaponDefinition weapon)
+    {
+        if (aircraft.FlightState != AircraftFlightState.Flying)
+        {
+            return false;
+        }
+
+        int range = CombatGeometry.DistanceInPixels(aircraft.Position, target.Position);
+        byte bearing = KkndDirectionAngle.FromVector(
+            target.Position.X.RawValue - aircraft.Position.X.RawValue,
+            target.Position.Y.RawValue - aircraft.Position.Y.RawValue, aircraft.BodyAngle);
+        int error = Math.Abs(UnitTurning.GetSignedDifference(aircraft.BodyAngle, bearing));
+        return weapon.Kind == ProjectileKind.Bomb
+            ? range <= 16 || range <= 56 && error <= 28
+            : error <= 20;
+    }
+
     /// <summary>Starts a ready firing animation or dispatches its current frame events.</summary>
     /// <remarks>Range and target validity are checked at each event. A lost target skips shots
     /// but does not bypass the animation's remaining time or its subsequent reload.</remarks>
@@ -272,6 +291,11 @@ public sealed class CombatSystem
                 TrackVehicleBody(attacker);
             }
             aimAdvanced = true;
+            return;
+        }
+
+        if (attacker is Aircraft aircraft && !CanFireOnPass(aircraft, target, weapons[0]))
+        {
             return;
         }
 

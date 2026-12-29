@@ -508,12 +508,15 @@ public sealed class CombatTests
         AdvanceDecisions(match, isSquadOut ? 15 : 1);
         Guid[] owned = [.. Combat(match).AssignedUnitIds];
         Assert.Equal(isSquadOut ? SquadState.Advancing : SquadState.Gathering, Combat(match).Squad?.State);
+        Guid[] deployed = isSquadOut ? [.. Combat(match).Squad!.Members] : [];
 
-        Point staging = Combat(match).Route!.Staging;
+        // An arbitrary offset from staging can lie outside every monitored approach.
+        var posts = Defense(match).AvailablePositions;
+        int sector = posts.First(post => post.Kind != DefensePositionKind.Reserve).SectorId;
         int tankId = CampBuildingSet.Resolve(GameSpriteFaction.Mechanoids).TankVehicleDefinitionId;
-        for (int index = 0; index < 4; index++)
+        foreach (var post in posts.Where(post => post.SectorId == sector).Take(4))
         {
-            AddUnit(match, EnemyPlayerId, tankId, new Point(staging.X + 10 + index % 3 * 2, staging.Y + 10 + index / 3 * 2));
+            AddUnit(match, EnemyPlayerId, tankId, post.Anchor);
         }
 
         AdvanceDecision(match);
@@ -522,7 +525,9 @@ public sealed class CombatTests
         Assert.False(Defense(match).IsRecalling);
         if (isSquadOut)
         {
-            Assert.Equal(owned.Where(IsAlive(match)).Order(), Combat(match).AssignedUnitIds.Order());
+            // Stragglers left at staging are still available to the camp.
+            Assert.NotEmpty(deployed);
+            Assert.Equal(deployed.Where(IsAlive(match)).Order(), Combat(match).AssignedUnitIds.Order());
             return;
         }
 

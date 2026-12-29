@@ -62,6 +62,34 @@ internal static class EntitySelectionHitTester
         return topmost;
     }
 
+    /// <summary>Prefer a direct footprint hit, then allow the visible upper floors in upgrade mode.</summary>
+    internal static GameEntity? FindUpgradeTarget(IReadOnlyList<GameEntity> entities, Point position)
+    {
+        GameEntity? best = null;
+        bool directHit = false;
+        foreach (GameEntity entity in entities)
+        {
+            if (entity is not (StructureEntity or TechBunker))
+            {
+                continue;
+            }
+
+            bool direct = GetPointerBounds(entity).Contains(position);
+            if (!direct && (directHit || !GetWorldBounds(entity).Contains(position)))
+            {
+                continue;
+            }
+
+            if (best is null || direct != directHit || CompareDrawOrder(entity, best) >= 0)
+            {
+                best = entity;
+                directHit = direct;
+            }
+        }
+
+        return best;
+    }
+
     /// <summary>
     /// Compares selection layers, vertical positions, and identifiers in drawing order.
     /// </summary>

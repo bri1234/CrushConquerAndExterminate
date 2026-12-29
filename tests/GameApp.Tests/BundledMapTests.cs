@@ -81,7 +81,9 @@ public sealed partial class ModelReplayTests
                     $"Repeated start layout on {archive.Name}");
                 foreach (var start in starts)
                 {
-                    Assert.Single(wells, w => (w - start).ToVector2().LengthSquared() == 100);
+                    Point[] nearby = wells.Where(w => (w - start).ToVector2().LengthSquared() == 100).ToArray();
+                    Assert.Equal(2, nearby.Length);
+                    Assert.True((nearby[0] - nearby[1]).ToVector2().LengthSquared() >= 64);
                     Assert.DoesNotContain(starts, other => other != start &&
                         (other - start).ToVector2().LengthSquared() < 32 * 32);
                 }

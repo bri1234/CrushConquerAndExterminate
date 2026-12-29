@@ -263,7 +263,7 @@ public sealed class AttackEvaluator
     /// Without <see cref="WeaponFlags.CanTargetAir"/> anything off the ground is unattackable,
     /// and with <see cref="WeaponFlags.AirTargetsOnly"/> anything on it is.
     /// </remarks>
-    private static bool IsDomainAllowed(WeaponDefinition weapon, AttackTarget target)
+    internal static bool IsDomainAllowed(WeaponDefinition weapon, AttackTarget target)
     {
         // Ground is never airborne, so a weapon built only for aircraft refuses to shoot at it.
         if (weapon.Flags.HasFlag(WeaponFlags.AirTargetsOnly))

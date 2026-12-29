@@ -76,6 +76,12 @@ internal static class ProjectileFlightController
 
         // The vertical profile keeps the step count: the sprite update doubles velocity and
         // acceleration alike, so the apex is the same as if one step took one tick.
+        // A near-vertical bomb still needs time to fall even with zero ground travel.
+        if (weapon.Kind == ProjectileKind.Bomb && launchHeightInPixels > 0)
+        {
+            simulationTicks = Math.Max(simulationTicks, SimulationTicksPerSecond / 2);
+        }
+
         int apexHeight = GetApexHeightInPixels(weapon, originalSteps);
         projectile.SetFlightProfile(
             simulationTicks,

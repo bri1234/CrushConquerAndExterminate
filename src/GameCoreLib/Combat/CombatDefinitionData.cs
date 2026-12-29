@@ -714,7 +714,7 @@ internal static class CombatDefinitionData
             sizeClass: 1, hasTurret: true, excludedFromStatistics: false,
             isShootThrough: true, weaponIds: [53]),
         // 114  Lightning Generator
-        new(114, DamageClass.Building, baseArmor: 0, accuracy: 255,
+        new(114, DamageClass.Building, baseArmor: 0, accuracy: 204,
             sightRangeInTiles: 15, minimumRangeInPixels: 0, maximumRangeInPixels: 352,
             shotsPerVolley: 1, rawFireDelay: 50, rawReloadTime: 50,
             sizeClass: 1, hasTurret: true, excludedFromStatistics: false,

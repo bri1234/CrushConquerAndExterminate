@@ -34,6 +34,18 @@ internal static class CombatArmamentResolver
     /// descriptor and use its damage values for their arcs, which <see cref="FenceArcSystem"/>
     /// applies; the Orion X has no state machine behind it at all.
     /// </remarks>
+    /// <summary>Checks target eligibility before issuing an order, independently of firing range.</summary>
+    internal static bool CanEngage(DamageableEntity unit, GameEntity target)
+    {
+        if (!TryGetArmaments(unit, out _, out var weapons))
+        {
+            return false;
+        }
+
+        AttackTarget attackTarget = AttackTarget.FromEntity(target);
+        return weapons.Any(weapon => AttackEvaluator.IsDomainAllowed(weapon, attackTarget));
+    }
+
     private static readonly HashSet<ProjectileKind> UnsupportedKinds = [ProjectileKind.None];
 
     /// <summary>The supported weapons of every combat definition, resolved once per definition.</summary>

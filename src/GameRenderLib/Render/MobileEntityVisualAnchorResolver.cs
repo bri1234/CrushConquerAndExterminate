@@ -18,8 +18,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
 using GameCoreLib.Entity;
-using GameCoreLib.Map;
-using GameCoreLib.Production;
 
 namespace GameCoreLib.Render;
 
@@ -55,15 +53,7 @@ internal static class MobileEntityVisualAnchorResolver
     internal static FixedVector2 ResolveGroundAnchor(MobileEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
-        FixedVector2 anchor = entity.Position;
-        if (UnitDefinitionCatalog.TryGet(entity.DefinitionId, out UnitDefinition? definition) &&
-            definition.NavigationSizeInTiles % 2 != 0)
-        {
-            Fixed64 halfTile = Fixed64.FromInt32(MapTile.WidthInPixels / 2);
-            anchor = new FixedVector2(anchor.X + halfTile, anchor.Y + halfTile);
-        }
-
-        return anchor;
+        return entity.GetGroundAnchor();
     }
 
     /// <summary>

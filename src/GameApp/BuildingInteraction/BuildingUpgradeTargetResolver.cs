@@ -62,10 +62,13 @@ internal static class BuildingUpgradeTargetResolver
                 UpgradeEffectResolver.IsResearchBuilding(building.DefinitionId))
             .OrderBy(building => building.Id)
             .FirstOrDefault();
-        GameEntity? targetEntity = EntitySelectionHitTester.FindTopmost(
-            map.Entities,
-            worldPosition);
-        if (research is null || targetEntity is not (StructureEntity or TechBunker))
+        if (research is null)
+        {
+            return null;
+        }
+
+        GameEntity? targetEntity = EntitySelectionHitTester.FindUpgradeTarget(map.Entities, worldPosition);
+        if (targetEntity is null)
         {
             return null;
         }

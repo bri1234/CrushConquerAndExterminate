@@ -87,7 +87,13 @@ internal sealed class TerrainRenderer : IDisposable
             for (int x = 0; x < width; x++)
             {
                 var type = TerrainLayout.VisualType(map, x, y, style);
-                surface[y * width + x] = TerrainLayout.Surface(type, style);
+                Color material = TerrainLayout.Surface(type, style);
+                if (style == TerrainStyle.OchreDesert && type == Enums.TerrainAttribute.Open)
+                {
+                    material.A = TerrainLayout.DesertErosion(x, y);
+                }
+
+                surface[y * width + x] = material;
                 features[y * width + x] = TerrainLayout.Detail(map, x, y, type);
             }
         }
@@ -157,8 +163,12 @@ internal sealed class TerrainRenderer : IDisposable
             Scenery obj = _visible[_next++];
             Rectangle region = _art!.Source(obj.Kind);
             var position = new Vector2(obj.X * MapTile.WidthInPixels - _area.X, obj.Y * MapTile.HeightInPixels - _area.Y);
-            batch.Draw(_art.Props, position, region, Color.White, 0, region.Size.ToVector2() * .5f,
-                obj.Scale * (_art.Low ? .5f : .25f), SpriteEffects.None, 0);
+            int variant = ((int)(obj.X * 397) ^ (int)(obj.Y * 701)) & 15;
+            bool vary = _art.Style == TerrainStyle.OchreDesert && obj.Kind != SceneryKind.Station;
+            Color tint = vary ? new Color(255 - variant * 2, 247 - variant, 225 + variant * 2) : Color.White;
+            SpriteEffects flip = vary && (variant & 1) != 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            batch.Draw(_art.Props, position, region, tint, 0, region.Size.ToVector2() * .5f,
+                obj.Scale * (_art.Low ? .5f : .25f), flip, 0);
         }
     }
 

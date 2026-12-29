@@ -1,5 +1,8 @@
 using System.Runtime.CompilerServices;
+using GameCoreLib.Actions;
+using GameCoreLib.Combat;
 using GameCoreLib.Entity;
+using GameCoreLib.Navigation;
 using GameCoreLib.Combat.Destruction;
 using GameCoreLib.Enums;
 using GameCoreLib.Map;
@@ -22,6 +25,7 @@ internal sealed class ModelRenderer : IDisposable
     private Rectangle _area;
     private bool _clearDepth;
     private readonly Dictionary<int, Color> _colors = [];
+    private readonly Dictionary<Guid, GameEntity> _patients = [];
     private readonly Dictionary<Guid, Vector3> _repairTargets = [];
     private readonly ConditionalWeakTable<MobileEntity, ModelAnimationController> _animations = new();
     private float _seconds;
@@ -70,6 +74,7 @@ internal sealed class ModelRenderer : IDisposable
     {
         _seconds = (float)(time?.TotalSeconds ?? 0);
         _repairTargets.Clear();
+        _patients.Clear();
         _colors.Clear();
         foreach (GamePlayer player in level.Players)
         {
@@ -115,6 +120,11 @@ internal sealed class ModelRenderer : IDisposable
             if (OutsideView(anchor) || Resolve(entity) is not ModelMesh mesh)
             {
                 continue;
+            }
+
+            if (entity is DamageableEntity patient && patient.HitPoints < patient.MaximumHitPoints)
+            {
+                _patients[patient.Id] = patient;
             }
 
             Vector2 extent = mesh.Calibration.ShadowSize;
@@ -218,6 +228,11 @@ internal sealed class ModelRenderer : IDisposable
             return true;
         }
 
+        if (!depthOnly && !preview && entity is Tower { DefinitionId: 114, IsFiring: true } tower)
+        {
+            new BuildingEffectRenderer(Geometry, mesh.Pose, world, _seconds, _view.Quality).Charge(tower);
+        }
+
         if (!depthOnly && !preview && entity is Building building)
         {
             Vector3? target = building.IsRepairingVehicle && _repairTargets.TryGetValue(building.Id, out Vector3 point)
@@ -232,6 +247,11 @@ internal sealed class ModelRenderer : IDisposable
             {
                 PrototypeMount.Add(Geometry, mobile, mesh.Calibration, origin,
                     _colors.GetValueOrDefault(mobile.OwnerId), animation, _seconds);
+            }
+
+            if (!preview && PrototypeRepairSystem.IsRepairer(mobile))
+            {
+                AddRepairArm(mobile, origin, mesh.Calibration.Top);
             }
 
             if (mobile.IsPreparingSuicide && SuicidePreparationCatalog.TryGet(mobile.DefinitionId, out _, out int ticks))
@@ -249,6 +269,38 @@ internal sealed class ModelRenderer : IDisposable
         }
 
         return true;
+    }
+
+    /// <summary>Fold the jointed tool against the body until the patient is in reach.</summary>
+    private void AddRepairArm(MobileEntity unit, Vector3 origin, float height)
+    {
+        Matrix facing = Matrix.CreateRotationY(ModelAlignment.Yaw(unit.BodyAngle));
+        Vector3 shoulder = origin + Vector3.Up * height * .78f + facing.Right * 4;
+        Vector3 tool = shoulder + facing.Backward * 5 + Vector3.Down * 6;
+        bool active = false;
+        if (unit.PendingActionKind == UnitActionKind.RepairUnit && unit.TargetEntityId is Guid id &&
+            _patients.TryGetValue(id, out GameEntity? patient) && EntityFootprint.AreAdjacent(unit, patient) &&
+            TurretController.IsOnTarget(unit, patient.Position))
+        {
+            Vector3 surface = WorldPoint(EntityRenderer.GetVisualAnchor(patient)) + Vector3.Up * 7;
+            tool = Vector3.Lerp(shoulder, surface, .78f) + Vector3.Up * MathF.Sin(_seconds * 13);
+            active = true;
+        }
+
+        Vector3 elbow = Vector3.Lerp(shoulder, tool, .46f) + Vector3.Up * (active ? 9 : 5);
+        Geometry.Beam(shoulder, elbow, 4, new Color(170, 114, 53));
+        Geometry.Beam(elbow, tool, 3, new Color(131, 160, 172));
+        Geometry.Box(elbow, Vector3.Right * 2, Vector3.Up * 2, Vector3.Backward * 2, Color.DarkSlateGray);
+        if (active)
+        {
+            Geometry.Puff(tool, 5 + 2 * MathF.Sin(53 * _seconds), new Color(57, 210, 255, 0));
+            for (int i = 0; i < 5; i++)
+            {
+                float age = (_seconds * 4 + i * .2f) % 1;
+                Vector3 spark = tool + new Vector3(MathF.Sin(i * 5) * 9, 7 - age * 16, MathF.Cos(i * 5) * 7) * age;
+                Geometry.Puff(spark, 1.6f, new Color(255, 174, 56, 0) * (1 - age));
+            }
+        }
     }
 
     /// <summary>Converts a map location into the current camera's centered model space.</summary>

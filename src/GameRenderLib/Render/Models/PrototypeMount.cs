@@ -91,8 +91,6 @@ internal static class PrototypeMount
             case 2:
                 mesh.Box(top + h * .61f, u * .6f, h * .1f, v * .18f, Color.White);
                 mesh.Box(top + h * .62f, u * .18f, h * .1f, v * .6f, Color.White);
-                mesh.Beam(top - u, top - u + h * 1.5f - v, 3, Color.Goldenrod);
-                mesh.Beam(top - u + h * 1.5f - v, top - u + h * .6f - v * 2, 2, steel);
                 return;
             case 3:
             case 8:

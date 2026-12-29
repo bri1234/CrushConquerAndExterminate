@@ -7,6 +7,13 @@ namespace GameCoreLib.Render;
 /// <summary>Draws flight bodies and exhaust from the simulation's sampled trajectory.</summary>
 internal sealed class ProjectileRenderer : IDisposable
 {
+    /// <summary>Project aircraft altitude like the carrier, preserving the projectile's own arc.</summary>
+    internal static float VisualHeight(Projectile shot)
+    {
+        float t = shot.ElapsedTicks / (float)Math.Max(1, shot.TotalFlightTicks);
+        return shot.HeightInPixels - .5f * MathHelper.Lerp(shot.LaunchHeightInPixels, shot.ImpactHeightInPixels, t);
+    }
+
     private Texture2D? _atlas;
     private Texture2D? _flightAtlas;
     private static readonly Color Fire = new(255, 116, 22, 0);
@@ -20,7 +27,7 @@ internal sealed class ProjectileRenderer : IDisposable
             return;
         }
 
-        Vector2 start = trace.Origin.ToVector2() - area.Location.ToVector2() - Vector2.UnitY * trace.Height;
+        Vector2 start = trace.Origin.ToVector2() - area.Location.ToVector2() - Vector2.UnitY * (trace.Height * .5f);
         Vector2 delta = EntityRenderer.GetVisualAnchor(hit) - area.Location.ToVector2() - start;
         bool bolt = hit.SourceWeaponId == 67;
         float length = delta.Length();
@@ -41,7 +48,7 @@ internal sealed class ProjectileRenderer : IDisposable
             axis *= 2 * t;
         }
 
-        axis.Y = (shot.ImpactHeightInPixels - shot.LaunchHeightInPixels +
+        axis.Y = ((shot.ImpactHeightInPixels - shot.LaunchHeightInPixels) * .5f +
             4 * shot.ApexHeightInPixels * (1 - 2 * t)) / ModelAlignment.CosElevation;
         return axis.LengthSquared() < .001f ? Vector3.Down : Vector3.Normalize(axis);
     }
@@ -59,7 +66,7 @@ internal sealed class ProjectileRenderer : IDisposable
         Vector2 pixel = ground - area.Location.ToVector2();
         if (!shadow)
         {
-            pixel.Y -= shot.HeightInPixels;
+            pixel.Y -= VisualHeight(shot);
         }
 
         if (pixel.X < -80 || pixel.Y < -80 || pixel.X > area.Width + 80 || pixel.Y > area.Height + 80)
@@ -111,7 +118,7 @@ internal sealed class ProjectileRenderer : IDisposable
 
         if (bomb || heavy)
         {
-            Vector3 center = models.WorldPoint(ground) + Vector3.Up * (shot.HeightInPixels / ModelAlignment.CosElevation);
+            Vector3 center = models.WorldPoint(ground) + Vector3.Up * (VisualHeight(shot) / ModelAlignment.CosElevation);
             AddOrdnance(models.Geometry, center, axis, bomb);
             return;
         }

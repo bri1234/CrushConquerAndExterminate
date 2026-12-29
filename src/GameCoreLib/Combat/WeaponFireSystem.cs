@@ -69,9 +69,10 @@ internal readonly struct WeaponFireSystem(GameMap map, ProjectileSystem projecti
 
         int tubeSpreadInPixels = GetTubeSpreadInPixels(weapon, muzzles);
 
+        FixedVector2 origin = attacker is MobileEntity mobile ? mobile.GetGroundAnchor() : attacker.Position;
         for (int muzzleIndex = 0; muzzleIndex < muzzles.Count; muzzleIndex++)
         {
-            FixedVector2 launchPoint = ToMuzzlePosition(attacker.Position, muzzles[muzzleIndex]);
+            FixedVector2 launchPoint = ToMuzzlePosition(origin, muzzles[muzzleIndex]);
             FixedVector2 impactPoint = CombatScatter.Apply(
                 attacker,
                 target.Position,

@@ -101,6 +101,11 @@ internal sealed class ModelPose
     {
         float motion = operatingWeight * (animation?.Motion ??
             (entity is Building { IsRepairBay: true, IsRepairingVehicle: false } ? 0 : 1));
+        if (entity is Fence { DefinitionId: 120 })
+        {
+            motion = 0;
+        }
+
         float attack = _shot is null ? 0 : operatingWeight * (animation?.Attack ?? 0);
         float time = _loop is null ? 0 : entity is MobileEntity and not Aircraft
             ? animation!.Phase * _loop.Duration
@@ -136,6 +141,11 @@ internal sealed class ModelPose
                     : Blend(node, loop, time, motion, shot, shotTime, attack);
             }
 
+            if (motion > 0 && entity is Vehicle { DefinitionId: 70 or 71 } walker)
+            {
+                ExtendStride(walker.DefinitionId, node, ref local);
+            }
+
             if (recoil > 0 || kick != Matrix.Identity)
             {
                 if (entity is Infantry && IsUpperBody(node.Name))
@@ -152,6 +162,28 @@ internal sealed class ModelPose
             _transforms[node.Index] = node.Parent >= 0
                 ? local * _transforms[node.Parent]
                 : local;
+        }
+    }
+
+    /// <summary>Scale leg travel around the resting pose to match the longer movement cycle.</summary>
+    private static void ExtendStride(int id, Joint node, ref Matrix local)
+    {
+        if (id == 70 && (node.Name.StartsWith("Foot_", StringComparison.Ordinal) ||
+            node.Name.StartsWith("Lower_", StringComparison.Ordinal)))
+        {
+            float gain = node.Name[0] == 'F' ? .4f : .2f;
+            local.M43 += (local.M43 - node.Local.M43) * gain;
+            local.M42 += (local.M42 - node.Local.M42) * .2f;
+        }
+        else if (id == 71 && node.Name.StartsWith("Leg", StringComparison.Ordinal))
+        {
+            Vector3 position = local.Translation;
+            position.Z += (position.Z - node.Local.M43) * .75f;
+            position.Y += (position.Y - node.Local.M42) * .25f;
+            Quaternion rest = Quaternion.CreateFromRotationMatrix(node.Local);
+            Quaternion moving = Quaternion.CreateFromRotationMatrix(local);
+            local = Matrix.CreateFromQuaternion(Quaternion.Slerp(rest, moving, 1.65f));
+            local.Translation = position;
         }
     }
 

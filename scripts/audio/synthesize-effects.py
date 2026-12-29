@@ -248,11 +248,31 @@ def design(i, rng):
             mix(x, onset, sweep(rng, 277, 204, 0.135, 0.09))
         return x
     if i == 167:
-        x = np.zeros(round(0.4 * RATE))
-        for offset in [0, 0.12, 0.19]:
-            mix(x, offset, gun(rng, 1)[: round(0.15 * RATE)] * 0.29)
-            mix(x, offset, 0.3 * sweep(rng, 440, 366, 0.17, 0.47))
+        # Foundation seats, then two metal catches lock into place.
+        t = clock(0.39)
+        x = (noise(rng, t, 65, 305) + np.sin(phase(78 + 95 * np.exp(-48 * t)))) * np.exp(-14 * t)
+        for offset, pitch in [(0.064, 540), (0.137, 410)]:
+            mix(x, offset, 0.41 * sweep(rng, pitch, pitch * 0.64, 0.11, 0.68))
         return x
+    if i == 179:
+        # Plasma discharge with a hollow descending resonance.
+        t = clock(0.42)
+        x = 0.65 * noise(rng, t, 160, 1900) * np.exp(-24 * t)
+        pitch = 98 + 722 * np.exp(-15 * t)
+        return x + (np.sin(phase(pitch)) + 0.38 * np.sin(phase(1.51 * pitch))) * np.exp(-9 * t)
+    if i == 180:
+        # Irregular electric cracks above a short, low thunder tail.
+        t = clock(0.67)
+        x = 0.53 * noise(rng, t, 56, 320) * np.exp(-6 * t)
+        for offset in (0, 0.023, 0.062, 0.098, 0.183):
+            burst = clock(0.11)
+            crack = noise(rng, burst, 480, 5400) * np.exp(-57 * burst)
+            mix(x, offset, crack * np.exp(-8 * offset))
+        return x
+    if i == 181:
+        # One muted report per fighter burst, shared by both guns.
+        t = clock(0.115)
+        return (noise(rng, t, 125, 1140) + 0.4 * noise(rng, t, 1400, 2900)) * np.exp(-39 * t)
     if i == 173:
         x = jet(rng, 1.31, 1050, 4180)
         t = clock(1.31)
@@ -272,7 +292,7 @@ def design(i, rng):
 
 def main():
     """Export reproducible 16-bit effects with headroom for simultaneous events."""
-    for i in [*range(123, 138), *range(146, 179)]:
+    for i in [*range(123, 138), *range(146, 182)]:
         rng = np.random.default_rng(38800 + i)
         data = design(i, rng)
         data = signal.sosfilt(signal.butter(2, 42, "highpass", fs=RATE, output="sos"), data)
@@ -282,11 +302,13 @@ def main():
             "interface"
             if 165 <= i <= 167
             else "weapons"
-            if i in (148, 153, 155, 156, 157, 158, 159, 160, 161, 162, 168, 169, 170, 173, 174, 178)
+            if i in (148, 153, 155, 156, 157, 158, 159, 160, 161, 162, 168, 169, 170, 173, 174, 178, 179, 180, 181)
             else "effects"
         )
         peak = 0.43 if group == "interface" else 0.74
         data *= min(peak / np.max(np.abs(data)), 0.155 / np.std(data))
+        if i == 181:
+            data *= 0.34
         path = ROOT / group / f"{i:03}.wav"
         path.parent.mkdir(parents=True, exist_ok=True)
         sf.write(path, data, RATE, subtype="PCM_16")

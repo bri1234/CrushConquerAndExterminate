@@ -21,7 +21,7 @@ internal sealed class ControlsDialog
         ("U / double click", "Unload selected transports"),
         ("Click selected HQ", "Deploy headquarters"),
         ("Insert + left click", "Select research, then upgrade target"),
-        ("Tab", "Toggle minimap (weapons level 1)"),
+        ("Tab", "Toggle minimap (headquarters level 1)"),
         ("Production and menus", ""),
         ("Left click on unit", "Queue one unit"),
         ("Right click on unit", "Reduce queue"),

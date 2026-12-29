@@ -63,6 +63,32 @@ public sealed class PrototypeRepairTests
         }
     }
 
+    /// <summary>Idle repairers help a nearby stationary ally without overriding a move order.</summary>
+    [Fact]
+    public void AutomaticRepairRespectsMoveOrdersAndDistance()
+    {
+        var map = CreateMap();
+        MobileEntity repairer = AddPrototype(map, ChassisDefinitionId, RepairWeaponIndex, 5, 5);
+        MobileEntity near = AddPrototype(map, ChassisDefinitionId, RadarWeaponIndex, 6, 5);
+        MobileEntity far = AddPrototype(map, ChassisDefinitionId, RadarWeaponIndex, 12, 5);
+        near.ApplyDamage(6);
+        far.ApplyDamage(50);
+        AimAt(repairer, near);
+        var repairs = new PrototypeRepairSystem(map);
+
+        repairer.AssignDestination(far.Position);
+        repairs.AdvanceTick();
+        Assert.Null(repairer.PendingActionKind);
+        Assert.Equal(far.Position, repairer.Destination);
+
+        repairer.CancelActionAndMovement();
+        repairs.AdvanceTick();
+        Assert.Equal(near.MaximumHitPoints, near.HitPoints);
+        repairs.AdvanceTick();
+        repairs.AdvanceTick();
+        Assert.Null(repairer.PendingActionKind);
+    }
+
     /// <summary>
     /// Verifies that a damaged neighbour gains exactly the repair rate per tick.
     /// </summary>

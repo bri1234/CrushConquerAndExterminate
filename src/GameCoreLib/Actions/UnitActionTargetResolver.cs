@@ -70,7 +70,7 @@ public static class UnitActionTargetResolver
             return Create(
                 UnitActionKind.Attack,
                 target,
-                ownedActors.Where(CanAttack));
+                ownedActors.Where(unit => CanAttack(unit) && CombatArmamentResolver.CanEngage(unit, target)));
         }
 
         MobileEntity[] ownedUnits = ownedActors.OfType<MobileEntity>().ToArray();
@@ -192,7 +192,7 @@ public static class UnitActionTargetResolver
                 unit.OwnerId == localPlayerId &&
                 !unit.IsDestroyed &&
                 unit.Id != target.Id &&
-                CanAttack(unit)));
+                CanAttack(unit) && CombatArmamentResolver.CanEngage(unit, target)));
     }
 
     /// <summary>

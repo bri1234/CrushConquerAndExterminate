@@ -58,8 +58,7 @@ namespace GameAi.AiBotArgon.Managers.Strategy;
 /// the choice whose forecast trade pays, and a full army does not attack a candidate the forecast rejects, so that
 /// sorties just above the superiority against towers out of the army's reach are left out.</description></item>
 /// <item><description><b>Several enemies:</b> the enemy army, its fall and the factor refer to the owner of the
-/// candidate. Every enemy defends only itself, so with three enemies the army needs twice the army of the one it
-/// attacks, not of all three, and an enemy's units that fight a third player do not count
+/// candidate. Only the chosen opponent's army counts. Units engaged with a third player are excluded
 /// (<see cref="DefendingArmies"/>). Each rule tries the nearest enemy first and chooses among its candidates as
 /// above. With one enemy every rule is the same as without owners.</description></item>
 /// <item><description><b>Lost camp:</b> a player without a structure and without a mobile headquarters can neither
@@ -71,7 +70,7 @@ namespace GameAi.AiBotArgon.Managers.Strategy;
 internal sealed class AttackDecision
 {
     /// <summary>The fewest units that attack.</summary>
-    internal const int MinimumUnits = 6;
+    internal const int MinimumUnits = 5;
 
     /// <summary>The radius around a candidate within which remembered enemy units count toward its defense.</summary>
     internal const int DefenseRadiusInTiles = 40;
@@ -104,7 +103,7 @@ internal sealed class AttackDecision
     /// sorties with a bad trade had departed with a median of 1.4 to 2.0 times the enemy's known army, the others with
     /// 4.5 times.
     /// </remarks>
-    internal const double EnemyArmyFactor = 2.0;
+    internal const double EnemyArmyFactor = 1.15;
 
     /// <summary>How long a candidate the combat manager found no path to is left out: two minutes.</summary>
     internal const int UnreachableRestTicks = 2 * 60 * GameRules.TicksPerSecond;

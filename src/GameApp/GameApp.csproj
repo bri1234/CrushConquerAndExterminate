@@ -25,65 +25,65 @@
   <ItemGroup>
     <!-- Only these independently authored levels are part of the application. -->
     <BundledMap Include="../../assets/maps/multiplayer/TIDAL REACH.cce" LogicalName="Maps.TIDAL REACH.cce"
-                ApprovedHash="25C9E501BDEBD29DD4EDE4C02AF3B6C615BBDC34076170E79D50CC387AFDD9B8" />
+                ApprovedHash="710153DD57454727F21349D5F1BD0CDEF3A8CB561F64C453616E60266B1BF049" />
     <BundledMap Include="../../assets/maps/multiplayer/SUNDER RIDGE.cce" LogicalName="Maps.SUNDER RIDGE.cce"
-                ApprovedHash="AA339822A5D81AF50A81CDCF666D76A9A17B946D400B76E82F138FDC3CAD8F23" />
+                ApprovedHash="F55163A3C9A417452DCB6B53F8B2DB201ADDDDCB8F37C8F31FFBD51DDF3ED736" />
     <BundledMap Include="../../assets/maps/multiplayer/IRON ORBIT.cce" LogicalName="Maps.IRON ORBIT.cce"
-                ApprovedHash="CD638E675EE11B1557F1BCADF2801E7C8FA8480C3B092A57C3A61CCD0FF28737" />
+                ApprovedHash="D43085F3582E9483E23D54C2ED9EF20CF744D6208214BE61F34163428CB73D09" />
     <BundledMap Include="../../assets/maps/multiplayer/PINE HOLLOW.cce" LogicalName="Maps.PINE HOLLOW.cce"
-                ApprovedHash="3861590AE7DEE4388A58296A50C99AC753FE09B5F20055FEABB69E0D0C6C079F" />
+                ApprovedHash="C2791621EC97B338DB4343AE47B136E1FB1E4061C05DFE2337B1C26AAB798169" />
     <BundledMap Include="../../assets/maps/multiplayer/SALT FLATS.cce" LogicalName="Maps.SALT FLATS.cce"
-                ApprovedHash="0CAC0EE92369E6F59B21DB98A1B6F781B9E30BBFAC7148096823AD4580F94DE0" />
+                ApprovedHash="DE34EE2E6E6CA037860687B1921EE9E355C577ED45EE22EAC258ADF553DF54B0" />
     <BundledMap Include="../../assets/maps/multiplayer/BRAIDED FORD.cce" LogicalName="Maps.BRAIDED FORD.cce"
-                ApprovedHash="05D6AB4AA56CDDC9DB897E432F62A87440AE3871A78EF69266477E3A998A09F4" />
+                ApprovedHash="00E5DB7850DC41CE59CA901162D22F050C51E3613E147B4C3E9AA86B3B16F617" />
     <BundledMap Include="../../assets/maps/multiplayer/MANGROVE KEYS.cce" LogicalName="Maps.MANGROVE KEYS.cce"
-                ApprovedHash="A047A31CA7D55EAE31DA39A4C5110C0FA3C12BEFD7FF40B1F233C0D7C4D12385" />
+                ApprovedHash="B30972AFEC1A558BA3B7251C3D45524C74517CF7173178DB60649942C96DC894" />
     <BundledMap Include="../../assets/maps/multiplayer/FLOODGATE.cce" LogicalName="Maps.FLOODGATE.cce"
-                ApprovedHash="038AA080ABF12AD3F5A33105062A6A32C571277313F9D4CC4057B59532D88016" />
+                ApprovedHash="1FBA263CFFC4E4F6FCC10A2BC146BABC78157C9A26ACDB23C8DB7B8DA569ABB2" />
     <BundledMap Include="../../assets/maps/multiplayer/SCARAB PASS.cce" LogicalName="Maps.SCARAB PASS.cce"
-                ApprovedHash="ECDBF6399F0381520709841C0A28351EE27389818544A6F84D3FA3546DB44743" />
+                ApprovedHash="260E26F6E5C143C50FBC0329C0AFE4EAFAB9DD3A5BD8CC865AFA493ED237199B" />
     <BundledMap Include="../../assets/maps/multiplayer/BROKEN CROWN.cce" LogicalName="Maps.BROKEN CROWN.cce"
-                ApprovedHash="4D9E072A631CCBCEB16BE9D084CC2862DC58C149D890FD3C08F839210EC937EC" />
+                ApprovedHash="B62DDCD77B7A9008C6B7FBE83B4C0DB2207617A4AF92EF285D048B1999593B1C" />
     <BundledMap Include="../../assets/maps/multiplayer/RED FAULT.cce" LogicalName="Maps.RED FAULT.cce"
-                ApprovedHash="96EB8F0A883098391331D55F46C1A8C836E252B5FE7021B27B92E1EC0B5567F3" />
+                ApprovedHash="1953E4E855B119E7FBFDF3DA4AF2B11ECA7A1261202612351989C506098FFE67" />
     <BundledMap Include="../../assets/maps/multiplayer/SWITCHYARD.cce" LogicalName="Maps.SWITCHYARD.cce"
-                ApprovedHash="F3E3152176C8A00D1F04CECB8CDCB26AC274483B95276741516158C53F50E9F7" />
+                ApprovedHash="EE6942ED1157B3AAF42280CBAA670C3A2F5CEDCCC237C766FB3C6B91F036E80F" />
     <BundledMap Include="../../assets/maps/multiplayer/LOCK NINE.cce" LogicalName="Maps.LOCK NINE.cce"
-                ApprovedHash="E9270ED96A351C6362CB1EE526201987959BE4FE42D5B8622C439AA188337C26" />
+                ApprovedHash="B62F8A550D408230FF4BF6AF319A4D0AB26E76DC93D855C22D1E25954871464F" />
     <BundledMap Include="../../assets/maps/multiplayer/BLACK SITE.cce" LogicalName="Maps.BLACK SITE.cce"
-                ApprovedHash="56CE4ED470E2B507795EF41FAC2959BED319A26A3B09BA67DD453E3309A35A24" />
+                ApprovedHash="E1CC912F5BC982FD508F72FBCD9F99B388D2ECDEC1EDC10A2557C2F3F04C9A92" />
     <BundledMap Include="../../assets/maps/multiplayer/TWIN LAKES.cce" LogicalName="Maps.TWIN LAKES.cce"
-                ApprovedHash="62DF22C9111FAB541E1CA06318101EDD2696696210F13596B5BFBE31BFF22357" />
+                ApprovedHash="12C6DADF970869BE008FB449D9E7F45BCDCB8A7E79CB33E009C0EA9B85C1E782" />
     <BundledMap Include="../../assets/maps/multiplayer/HIGH MEADOW.cce" LogicalName="Maps.HIGH MEADOW.cce"
-                ApprovedHash="DA7B781ACC1A1D1E45C88AB02AF3B4ED92BEEC6BC5DE82165731BC7F259876F5" />
+                ApprovedHash="4E9C930FFB568AAB243024EF835F6BB6169332BD690925C8AAE7BEBCF214A770" />
     <BundledMap Include="../../assets/maps/multiplayer/THORN MAZE.cce" LogicalName="Maps.THORN MAZE.cce"
-                ApprovedHash="38B19EBFF5279D5C304E4F1D4942D22BBD33BB6F1749C634E1C22C0D14DF6090" />
+                ApprovedHash="6596CFF99109B2A9BFD62C2DF11FBCE11F48B2FB845D522907CE4720EB40C446" />
     <BundledMap Include="../../assets/maps/multiplayer/DUST DEVIL.cce" LogicalName="Maps.DUST DEVIL.cce"
-                ApprovedHash="9AA3632CE01A0C78A4340389F1E3236CFF4DD701BE7FD0DFE14BC2E9C5717F9C" />
+                ApprovedHash="F69EE35AED99561B2D502FA501B87C15BBDDF98B9BD3339246EBB2DB703AF5E2" />
     <BundledMap Include="../../assets/maps/multiplayer/LOST OASIS.cce" LogicalName="Maps.LOST OASIS.cce"
-                ApprovedHash="0795923F292DB79306A1F94681CB18F8A484AFC8ACD880F50643EABD9A915D2E" />
+                ApprovedHash="8EB8A94FB9E572E11EBEE0C93C206085C1DE385F4F845D8101F6791A069869EA" />
     <BundledMap Include="../../assets/maps/multiplayer/LONG MARCH.cce" LogicalName="Maps.LONG MARCH.cce"
-                ApprovedHash="A076556DA12771A655C5E604A494BBBADC5D900E29EDB3FBB7C3CE951FD3ED12" />
+                ApprovedHash="947165F62FC4A44E24624AFAE8EC66663A0AA31B2960D685614136BA5FBA8EA4" />
     <BundledMap Include="../../assets/maps/multiplayer/REED SOUND.cce" LogicalName="Maps.REED SOUND.cce"
-                ApprovedHash="F3670B4999F5EA290660BF2F09844EDA246BA0B51BE0F15C3D46415D0550FBB3" />
+                ApprovedHash="594933E75B4800E18BC6E49FE51A063739EEA65CAD68E40D72EFACFC010CA5B5" />
     <BundledMap Include="../../assets/maps/multiplayer/SPLIT CURRENT.cce" LogicalName="Maps.SPLIT CURRENT.cce"
-                ApprovedHash="BB4B19397BF37860DFE50ED62FED0C3B94D61A2BA6FFAC60870A11AB2430E7F5" />
+                ApprovedHash="8C2EF747B71174738AF1DD58E01D239FD5197D4593D48C165635BB6E21F56753" />
     <BundledMap Include="../../assets/maps/multiplayer/COPPER SHELF.cce" LogicalName="Maps.COPPER SHELF.cce"
-                ApprovedHash="F2FC8EA7403E4F0354640FD32BF9B71BBFE53CF58D68A2EB1ACEE525D6F63458" />
+                ApprovedHash="A7889F8E35F241E7BB7B8D9A64C2F61B3B924A04125E14D97A23EBAA52185B8C" />
     <BundledMap Include="../../assets/maps/multiplayer/NEEDLE GAP.cce" LogicalName="Maps.NEEDLE GAP.cce"
-                ApprovedHash="D2C24F0DE739CE794AABB788A28EF6D7B32F6E437862F02650C02D565E28CFB3" />
+                ApprovedHash="A48EF656C4139776586464EAA461708E266D78A453C57B793536363A7E20C3F3" />
     <BundledMap Include="../../assets/maps/multiplayer/EAST WHARF.cce" LogicalName="Maps.EAST WHARF.cce"
-                ApprovedHash="30C25BBAAF0C78C4F26505FDC677E7A526FBA9AEC76C710554F93D187BF6607D" />
+                ApprovedHash="462F9BCDABC686C38AF76780677FDB71A07CECD3043D122BA5EB7DF9808B687B" />
     <BundledMap Include="../../assets/maps/multiplayer/OLD FOUNDRY.cce" LogicalName="Maps.OLD FOUNDRY.cce"
-                ApprovedHash="221086272BCB8F82F298D810C76A71EAE6524211572AF0220CDD788B5FDF88E6" />
+                ApprovedHash="4B1617FD8C8C2477D3E021F7A839895CFE8FD6C44C6E411943D43CE2463289ED" />
     <BundledMap Include="../../assets/maps/multiplayer/FERN VALE.cce" LogicalName="Maps.FERN VALE.cce"
-                ApprovedHash="013FFA7D9BEEBC859B6D629BA51F3D02DF9D83EB765E12423BB61C851B06E465" />
+                ApprovedHash="0EE794ED2343BA55E3426D20702A78C70BC6676F144A10778B1A1908DFFC70F8" />
     <BundledMap Include="../../assets/maps/multiplayer/MOORLAND.cce" LogicalName="Maps.MOORLAND.cce"
-                ApprovedHash="C5B18B543C26FE288FC770E0AD9F83D8815B851C27AEA260C03C632D56668CE6" />
+                ApprovedHash="78A86EF538253FC963CB0C8E1174351A1F547F7A161819035A5F39CAEB81C9ED" />
     <BundledMap Include="../../assets/maps/multiplayer/WADI RUN.cce" LogicalName="Maps.WADI RUN.cce"
-                ApprovedHash="359EDBE970373A3FC4852A190EC9A5894158F5DC07AEB225C845B28396989291" />
+                ApprovedHash="D50411E4F6D9BE1C4F8B3E700611D17D76A3E1DBB4A579B8E82A914072087456" />
     <BundledMap Include="../../assets/maps/multiplayer/AMBER BASIN.cce" LogicalName="Maps.AMBER BASIN.cce"
-                ApprovedHash="A99EDC92DBFF7F1DD830A830DC6584C9E001ADC5C2F18BCBB07B98394D8722AF" />
+                ApprovedHash="774AD02F23CBFBC174FD1DBEE658F7122BF9B480718A3FEAC956352C05356729" />
     <EmbeddedResource Include="@(BundledMap)" />
     <EmbeddedResource Include="../../assets/localization/de.json" LogicalName="Localization.de.json" />
     <EmbeddedResource Include="../../assets/graphics/ui/icons/Icon.ico">

@@ -26,6 +26,7 @@ using GameApp.UI;
 using GameCoreLib.Actions;
 using GameCoreLib.Audio;
 using GameCoreLib.Buildings;
+using GameCoreLib.Combat;
 using GameCoreLib.Entity;
 using GameCoreLib.Map;
 using GameCoreLib.Multiplayer;
@@ -888,10 +889,17 @@ internal sealed partial class MultiplayerGameController
 
         IReadOnlyDictionary<Guid, int> producerNumbers =
             GetProducerColumnNumbers(_session.State);
-        return GetVisibleEntities()
+        IReadOnlyList<GameEntity> visible = GetVisibleEntities();
+        bool inspectHealth = _hoveredEntityId.HasValue && visible.Any(entity =>
+            entity is MobileEntity unit && unit.OwnerId == _session.LocalPlayerId &&
+            _selectedEntityIds.Contains(unit.Id) && PrototypeRepairSystem.IsRepairer(unit));
+
+        return visible
             .Where(entity =>
                 _selectedEntityIds.Contains(entity.Id) ||
-                entity.Id == _hoveredOilPatchId)
+                entity.Id == _hoveredOilPatchId ||
+                inspectHealth && entity is MobileEntity && entity.Id == _hoveredEntityId &&
+                entity.OwnerId == _session.LocalPlayerId)
             .Select(entity => EntitySelectionStatusResolver.Resolve(
                 entity,
                 _session.State.Production.Players,

@@ -56,6 +56,7 @@ public static class GameStateSnapshotCodec
         writer.Write(state.RandomSeed);
         writer.Write(state.Map.WidthInTiles);
         writer.Write(state.Map.HeightInTiles);
+        writer.Write(state.Map.HasHiddenBorder);
         writer.Write((byte)state.FogOfWar.Mode);
         writer.Write((byte)state.Match.VictoryMode);
         writer.Write(state.Match.IsComplete);
@@ -175,6 +176,7 @@ public static class GameStateSnapshotCodec
             int randomSeed = reader.ReadInt32();
             int widthInTiles = reader.ReadInt32();
             int heightInTiles = reader.ReadInt32();
+            bool hasHiddenBorder = reader.ReadBoolean();
             var fogOfWarMode = (MultiplayerFogOfWarMode)reader.ReadByte();
             var victoryMode = (MultiplayerVictoryMode)reader.ReadByte();
             bool isComplete = reader.ReadBoolean();
@@ -203,7 +205,7 @@ public static class GameStateSnapshotCodec
                 widthInTiles,
                 heightInTiles,
                 players);
-            var map = new GameMap(widthInTiles, heightInTiles);
+            var map = new GameMap(widthInTiles, heightInTiles) { HasHiddenBorder = hasHiddenBorder };
             var destroyed = new Dictionary<int, HashSet<Guid>>();
             foreach (var player in players)
             {

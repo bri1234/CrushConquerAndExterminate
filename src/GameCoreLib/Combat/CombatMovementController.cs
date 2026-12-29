@@ -21,6 +21,7 @@ using GameCoreLib.Actions;
 using GameCoreLib.Entity;
 using GameCoreLib.Map;
 using GameCoreLib.Multiplayer;
+using GameCoreLib.Navigation;
 
 namespace GameCoreLib.Combat;
 
@@ -98,6 +99,13 @@ internal sealed class CombatMovementController
                 weapon,
                 target))
             .ToArray();
+        if (attacker is Aircraft aircraft &&
+            readiness.Any(result => result is not (AttackReadiness.InvalidTarget or AttackReadiness.WrongDomain)))
+        {
+            PrepareFlyby(aircraft, target.Position);
+            return;
+        }
+
         // Like the firing in CombatSystem, a blocker only takes the shot of a weapon that has the
         // target in range; a building somewhere on the line to a distant target must not hold
         // the attacker in place.
@@ -142,6 +150,48 @@ internal sealed class CombatMovementController
         }
 
         attacker.CancelActionAndMovement();
+    }
+
+    /// <summary>Fly through the target, extend the run, then turn back for another pass.</summary>
+    private void PrepareFlyby(Aircraft aircraft, FixedVector2 target)
+    {
+        const int runLength = 160;
+        int range = CombatGeometry.DistanceInPixels(aircraft.Position, target);
+        int remaining = CombatGeometry.DistanceInPixels(aircraft.Position, aircraft.Destination);
+
+        // A waypoint beyond the target records an ongoing outbound leg across ticks and saves.
+        if (range < runLength && remaining > 18 &&
+            CombatGeometry.DistanceInPixels(aircraft.Destination, target) >= runLength - 16)
+        {
+            return;
+        }
+
+        if (range > 32)
+        {
+            aircraft.UpdateActionDestination(target);
+            return;
+        }
+
+        int margin = _map.HasHiddenBorder ? GameMap.HiddenBorderTiles : 0;
+        int tile = MapTile.WidthInPixels;
+        for (int turn = 0; turn < 256; turn += 64)
+        {
+            byte angle = unchecked((byte)(aircraft.BodyAngle + turn));
+            (long dx, long dy) = KkndDirectionAngle.ScaleToStep(angle, runLength * Fixed64.OneRaw);
+            var waypoint = FixedVector2.FromRaw(
+                target.X.RawValue + dx, target.Y.RawValue + dy);
+            int x = CombatGeometry.ToPixels(waypoint.X);
+            int y = CombatGeometry.ToPixels(waypoint.Y);
+            if (x >= margin * tile && y >= margin * tile &&
+                x <= _map.WidthInPixels - (margin + 1) * tile &&
+                y <= _map.HeightInPixels - (margin + 1) * tile)
+            {
+                aircraft.UpdateActionDestination(waypoint);
+                return;
+            }
+        }
+
+        aircraft.UpdateActionDestination(target);
     }
 
     /// <summary>

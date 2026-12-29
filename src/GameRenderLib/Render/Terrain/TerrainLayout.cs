@@ -9,7 +9,7 @@ internal enum SceneryKind { Cliff, Station, Tree, Rocks, Plant, Brush, Outcrop, 
 /// <summary>Center in tile coordinates and independent depth at the object's ground contact.</summary>
 internal readonly record struct Scenery(SceneryKind Kind, float X, float Y, float Scale, bool Detail = false)
 {
-    internal int Depth => (int)((Y + Scale * (Kind switch
+    internal int Depth => Kind is SceneryKind.Brush or SceneryKind.Plant ? int.MinValue : (int)((Y + Scale * (Kind switch
     {
         SceneryKind.Tree => .82f,
         SceneryKind.Station => .75f,
@@ -305,6 +305,18 @@ internal static class TerrainLayout
         }
 
         return false;
+    }
+
+    /// <summary>Blend sand and exposed soil in irregular patches several tiles wide.</summary>
+    internal static byte DesertErosion(int x, int y)
+    {
+        float u = x / 5f;
+        float v = y / 4f;
+        int left = (int)u;
+        int top = (int)v;
+        float a = MathHelper.SmoothStep(Variant(left, top) & 255, Variant(left + 1, top) & 255, u - left);
+        float b = MathHelper.SmoothStep(Variant(left, top + 1) & 255, Variant(left + 1, top + 1) & 255, u - left);
+        return (byte)(MathHelper.SmoothStep(a, b, v - top) * .8f + (Variant(x, y) & 31));
     }
 
     /// <summary>Stable per-cell variation without consuming gameplay randomness.</summary>

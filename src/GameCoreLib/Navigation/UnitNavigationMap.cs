@@ -39,6 +39,17 @@ internal sealed class UnitNavigationMap
     /// <summary>Gets the map height in navigation cells.</summary>
     internal int HeightInTiles => _map.HeightInTiles;
 
+    /// <summary>Keep free flight inside the camera bounds even while turning at the edge.</summary>
+    internal FixedVector2 ClampFlight(FixedVector2 position)
+    {
+        int margin = _map.HasHiddenBorder ? GameMap.HiddenBorderTiles : 0;
+        long tile = MapTile.WidthInPixels * Fixed64.OneRaw;
+        long minimum = margin * tile;
+        return FixedVector2.FromRaw(
+            Math.Clamp(position.X.RawValue, minimum, (WidthInTiles - margin - 1) * tile),
+            Math.Clamp(position.Y.RawValue, minimum, (HeightInTiles - margin - 1) * tile));
+    }
+
     /// <summary>
     /// Creates navigation rules for one current map state.
     /// </summary>

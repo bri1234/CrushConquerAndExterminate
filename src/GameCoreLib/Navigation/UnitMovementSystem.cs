@@ -180,6 +180,12 @@ internal sealed class UnitMovementSystem
 
         if (unit is Aircraft)
         {
+            FixedVector2 destination = navigationMap.ClampFlight(unit.Destination);
+            if (destination != unit.Destination)
+            {
+                unit.AcceptNavigationDestination(destination);
+            }
+
             AssignStraightLineFlight(unit);
         }
         else
@@ -244,7 +250,7 @@ internal sealed class UnitMovementSystem
                 UnitTurning.GetAnglePerTick(definition));
         if (definition.Kind == ProductionProductKind.Aircraft)
         {
-            return CreateAircraftIntention(
+            UnitMovementIntention flight = CreateAircraftIntention(
                 unit,
                 waypoint,
                 dx,
@@ -253,6 +259,14 @@ internal sealed class UnitMovementSystem
                 distanceSquared,
                 stepSquared,
                 bodyAngle);
+            FixedVector2 position = navigationMap.ClampFlight(flight.Position);
+            return flight with
+            {
+                Position = position,
+                Velocity = FixedVector2.FromRaw(
+                    position.X.RawValue - unit.Position.X.RawValue,
+                    position.Y.RawValue - unit.Position.Y.RawValue),
+            };
         }
 
         if (Math.Abs(UnitTurning.GetSignedDifference(bodyAngle, desiredAngle)) >

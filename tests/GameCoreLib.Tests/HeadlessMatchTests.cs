@@ -298,7 +298,7 @@ public sealed class HeadlessMatchTests
         HeadlessMatch match = CreateMatch(seed: 4711);
         AdvanceTicks(match, GameRules.TicksPerSecond * 30);
 
-        Assert.Equal(12_239_225_676_390_623_796UL, GameStateHasher.Compute(match.State));
+        Assert.Equal(17_518_996_765_539_500_977UL, GameStateHasher.Compute(match.State));
     }
 
     /// <summary>

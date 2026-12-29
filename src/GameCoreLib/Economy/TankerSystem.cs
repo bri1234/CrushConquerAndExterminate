@@ -500,7 +500,11 @@ internal sealed class TankerSystem
         TankerState backingState = tanker.TankerState == TankerState.TravellingToOilExtractor
             ? TankerState.BackingIntoOilExtractor
             : TankerState.BackingIntoPowerStation;
-        DockingApproach.AlignForBacking(tanker, positions.DockPosition);
+        if (!DockingApproach.AlignForBacking(tanker, positions.DockPosition))
+        {
+            return;
+        }
+
         tanker.AssignTankerDockingRoute(
             backingState,
             target.Id,

@@ -28,7 +28,6 @@ namespace GameApp.Multiplayer;
 /// </summary>
 internal static class MultiplayerMapRules
 {
-    private const int HiddenBorderTileCount = 2;
 
     /// <summary>
     /// Gets the map rectangle inside the hidden outer tile rows and columns.
@@ -38,8 +37,8 @@ internal static class MultiplayerMapRules
     internal static Rectangle GetVisibleWorldBounds(GameLevel level)
     {
         ArgumentNullException.ThrowIfNull(level);
-        int horizontalBorder = HiddenBorderTileCount * MapTile.WidthInPixels;
-        int verticalBorder = HiddenBorderTileCount * MapTile.HeightInPixels;
+        int horizontalBorder = GameMap.HiddenBorderTiles * MapTile.WidthInPixels;
+        int verticalBorder = GameMap.HiddenBorderTiles * MapTile.HeightInPixels;
         int visibleWidth = level.Map.WidthInPixels - horizontalBorder * 2;
         int visibleHeight = level.Map.HeightInPixels - verticalBorder * 2;
         if (visibleWidth <= 0 || visibleHeight <= 0)

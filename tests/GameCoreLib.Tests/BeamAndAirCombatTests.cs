@@ -25,6 +25,7 @@ using GameCoreLib.Enums;
 using GameCoreLib.Map;
 using GameCoreLib.Multiplayer;
 using GameCoreLib.Navigation;
+using GameCoreLib.Production;
 using GameCoreLib.Numerics;
 using Microsoft.Xna.Framework;
 using Xunit;
@@ -157,6 +158,57 @@ public sealed class BeamAndAirCombatTests
         Assert.Equal(BeamEffectEntity.BuildingDurationTicks, bolt.DurationTicks);
     }
 
+    /// <summary>Fly repeated passes over an ordered point without stopping or firing on the runway.</summary>
+    [Theory]
+    [InlineData(124)]
+    [InlineData(125)]
+    [InlineData(126)]
+    [InlineData(127)]
+    [InlineData(128)]
+    [InlineData(129)]
+    public void AircraftAttackOnTheMove(int definitionId)
+    {
+        LockstepGameState state = LockstepGameState.CreateInitialState(2, randomSeed: 11);
+        GameMap map = CreateMap();
+        state.AttachGameplayMap(map);
+        Aircraft aircraft = AddAircraft(map, definitionId, 178, 1, 300, 300);
+        aircraft.RestoreFlightState(AircraftFlightState.Parked, Fixed64.Zero, 0);
+        FixedVector2 target = FixedVector2.FromPixels(490, 300);
+        aircraft.AssignGroundAttack(target);
+
+        int passes = 0;
+        bool outbound = false;
+        for (int tick = 1; tick <= 360; tick++)
+        {
+            FixedVector2 previous = aircraft.Position;
+            uint shots = aircraft.ShotSequence;
+            state.ApplyTick(tick, []);
+            if (aircraft.FlightState != AircraftFlightState.Flying)
+            {
+                Assert.Equal(0u, aircraft.ShotSequence);
+                continue;
+            }
+
+            Assert.NotEqual(previous, aircraft.Position);
+            int range = CombatGeometry.DistanceInPixels(aircraft.Position, target);
+            if (aircraft.ShotSequence != shots)
+            {
+                Assert.InRange(range, 0, definitionId >= 127 ? 56 : 256);
+                if (!outbound)
+                {
+                    passes++;
+                }
+                outbound = true;
+            }
+            if (range > 110 && aircraft.Position.X > target.X && previous.X > aircraft.Position.X)
+            {
+                outbound = false;
+            }
+        }
+
+        Assert.True(passes >= 2, $"Aircraft {definitionId} completed {passes} firing passes.");
+    }
+
     /// <summary>
     /// Drops a bomb from the aircraft's height and lets it fall onto its target.
     /// </summary>
@@ -165,7 +217,8 @@ public sealed class BeamAndAirCombatTests
     {
         var map = CreateMap();
         Aircraft bomber = AddBomber(map, ownerId: 1, pixelX: 300, pixelY: 300);
-        Infantry victim = AddUnit(map, GunnerDefinitionId, ownerId: 2, pixelX: 380, pixelY: 300);
+        Infantry victim = AddUnit(map, GunnerDefinitionId, ownerId: 2, pixelX: 348, pixelY: 300);
+        bomber.ApplyRotation(0x40);
         bomber.AssignAction(UnitActionKind.Attack, victim.Id, victim.Position);
         var combat = new CombatSystem(map);
 
@@ -187,6 +240,22 @@ public sealed class BeamAndAirCombatTests
         }
 
         Assert.True(victim.HitPoints < victim.MaximumHitPoints, "The bomb did no damage.");
+    }
+
+    /// <summary>The cursor filters mixed selections and excludes the Reaper from air attacks.</summary>
+    [Fact]
+    public void OnlyAntiAirWeaponsReceiveAnAirAttackOrder()
+    {
+        GameMap map = CreateMap();
+        Aircraft target = AddFighter(map, ownerId: 2, pixelX: 400, pixelY: 320);
+        var reaper = UnitFactory.Create(UnitDefinitionCatalog.Get(71),
+            FixedVector2.FromPixels(300, 320), 1, Guid.NewGuid(), 0);
+        Infantry rocketeer = AddUnit(map, 15, ownerId: 1, pixelX: 270, pixelY: 320);
+
+        Assert.Null(UnitActionTargetResolver.Resolve([reaper], 1, target));
+        Assert.Null(UnitActionTargetResolver.ResolveForcedAttack([reaper], 1, target));
+        var order = Assert.IsType<UnitActionTarget>(UnitActionTargetResolver.Resolve([rocketeer, reaper], 1, target));
+        Assert.Equal(rocketeer.Id, Assert.Single(order.ActorIds));
     }
 
     /// <summary>
@@ -366,7 +435,8 @@ public sealed class BeamAndAirCombatTests
             AddUnit(map, GunnerDefinitionId, ownerId: 2, pixelX: 480, pixelY: 336));
         CombatTestTiming.FireNext(new CombatSystem(map), generator);
         Aircraft bomber = AddBomber(map, ownerId: 1, pixelX: 200, pixelY: 200);
-        Infantry bombTarget = AddUnit(map, GunnerDefinitionId, ownerId: 2, pixelX: 260, pixelY: 200);
+        Infantry bombTarget = AddUnit(map, GunnerDefinitionId, ownerId: 2, pixelX: 248, pixelY: 200);
+        bomber.ApplyRotation(0x40);
         bomber.AssignAction(UnitActionKind.Attack, bombTarget.Id, bombTarget.Position);
 
         state.ApplyTick(1, []);

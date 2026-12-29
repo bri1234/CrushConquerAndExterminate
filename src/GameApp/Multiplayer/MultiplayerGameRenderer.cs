@@ -230,10 +230,11 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
         ArgumentNullException.ThrowIfNull(view);
         ArgumentNullException.ThrowIfNull(view.SelectedEntityStatuses);
         MatchFrameGeometry geometry = ResolveGeometry(view);
-        _sidebarRenderer.SetMinimapAvailable(
-            view.Session.State is { } minimapState &&
-            geometry.LocalProductionPlayer is { } minimapPlayer &&
-            MinimapCapability.IsAvailable(minimapState.Map, minimapPlayer.PlayerId));
+        int mapLevel = view.Session.State is { } minimapState &&
+            geometry.LocalProductionPlayer is { } minimapPlayer
+            ? MinimapCapability.GetMapLevel(minimapState.Map, minimapPlayer.PlayerId)
+            : 0;
+        _sidebarRenderer.SetMinimapAvailable(mapLevel > 0);
         _sidebarRenderer.SetCommandsAvailable(!view.Session.IsObserver);
         _sidebarRenderer.SetMessagesAvailable(view.Session.CanSendMessages);
         if (view.Session.State is { } allianceState)
@@ -248,7 +249,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
         {
             // Baking the terrain changes the render target, so it has to happen before the
             // first sprite batch of the frame is begun.
-            _minimapRenderer.Prepare(spriteBatch, view.Map, view.Map.ResolveStyle(_settings.TerrainStyle));
+            _minimapRenderer.Prepare(spriteBatch, view.Map, view.Map.ResolveStyle(_settings.TerrainStyle), mapLevel);
         }
 
         UpdateControlHint(view);
@@ -517,10 +518,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
                 _pixel,
                 _fogOfWarRenderer,
                 view,
-                geometry.VisibleWorldArea,
-                view.Session.State is { } contactState &&
-                geometry.LocalProductionPlayer is { } contactPlayer &&
-                MinimapCapability.ShowsEnemyContacts(contactState.Map, contactPlayer.PlayerId));
+                geometry.VisibleWorldArea);
         }
 
         spriteBatch.End();

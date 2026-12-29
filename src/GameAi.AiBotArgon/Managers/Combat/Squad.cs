@@ -32,9 +32,9 @@ namespace GameAi.AiBotArgon.Managers.Combat;
 /// <list type="bullet">
 /// <item><description><b>Gathering:</b> the members drive to the staging point and wait there until the squad may
 /// depart. It departs when all of them stand within <see cref="GatherRadiusInTiles"/> of it or on the formation tile
-/// their order gave them (<see cref="SquadOrders.HasArrived"/>), which lies farther out in a large army, or
-/// <see cref="GatherTimeoutTicks"/> after it may depart with those that arrived; the stragglers stay behind for the
-/// next departure. After a retreat it departs only once the gathered members reach <see cref="AttackRatio"/> times the
+/// their order gave them (<see cref="SquadOrders.HasArrived"/>). After ten seconds three quarters of the squad
+/// suffice. After <see cref="GatherTimeoutTicks"/> any gathered members can depart. Stragglers wait for the next
+/// departure. After a retreat the gathered members must reach <see cref="AttackRatio"/> times the
 /// strength of the enemies that made it retreat, until it gets another route (<see cref="ForgetRetreat"/>).</description></item>
 /// <item><description><b>Advancing:</b> the squad drives from waypoint to waypoint and waits at a waypoint until its
 /// last member is within <see cref="StragglerDistanceInTiles"/>; at the route's assembly point all members must
@@ -92,27 +92,10 @@ internal sealed class Squad
     internal const int WithdrawTimeoutTicks = 3 * 60 * GameRules.TicksPerSecond;
 
     /// <summary>Below this share of the enemy's strength the squad retreats.</summary>
-    /// <remarks>
-    /// <para>
-    /// Calibrated in A10: against Helium, sorties that met an enemy below twice their strength lost about three times
-    /// the value they destroyed, because an attacking squad does not bring its strength to bear. It arrives in a column
-    /// and in jams while the enemy fights from where it stands: on MLTI_07 (Remnants, start 1) 3 to 5 of 70 members
-    /// reached their targets in the first 15 s of B7's sortie, and the squad dealt 4866 damage while it took 19600.
-    /// </para>
-    /// <para>
-    /// Confirmed in B8 for the strengths of <see cref="CombatForce.Compare"/>, on the 177 sorties of B7's Extreme
-    /// matrix against Helium (seed 1) replayed with the squads' members and the enemies around them recorded: ten
-    /// seconds after the first contact, the sorties below 1.5 times the enemy's strength lost 65700 while they
-    /// destroyed 52600, those from 1.5 to 4 times lost 113100 while they destroyed 260000. By the fights won, the
-    /// break-even lay at four times (34 % below, 80 % above), but a ratio of 4 retreated from fights that paid off: on
-    /// the same matrix it won 37 runs instead of 45, a ratio of 2 won 42, and 1.5 won 45.
-    /// </para>
-    /// </remarks>
-    internal const double RetreatRatio = 1.5;
+    internal const double RetreatRatio = 0.85;
 
-    /// <summary>From this share of the strength that made it retreat the squad attacks again.</summary>
-    /// <remarks>1.5 times the retreat ratio, so that the squad does not shuttle between attacking and retreating.</remarks>
-    internal const double AttackRatio = 2.25;
+    /// <summary>Require a small advantage before re-engaging after a withdrawal.</summary>
+    internal const double AttackRatio = 1.15;
 
     /// <summary>The time over which a fighting squad compares its losses with the enemy's: ten seconds.</summary>
     internal const int ExchangeWindowTicks = 10 * GameRules.TicksPerSecond;
@@ -305,11 +288,13 @@ internal sealed class Squad
 
         AiMobileObservation[] gathered = [.. members.Where(unit =>
             _orders.HasArrived(unit, route.Staging, GatherRadiusInTiles))];
-        bool isComplete = gathered.Length == members.Length;
-        bool isOverdue = context.CurrentTick - Math.Max(StateTick, _departureTick) >= GatherTimeoutTicks &&
+        int waitingTicks = context.CurrentTick - Math.Max(StateTick, _departureTick);
+        bool ready = gathered.Length == members.Length ||
+            waitingTicks >= 10 * GameRules.TicksPerSecond && gathered.Length * 4 >= members.Length * 3;
+        bool isOverdue = waitingTicks >= GatherTimeoutTicks &&
             gathered.Length > 0;
         bool isStrongEnough = !MayRetreat || _retreatEnemies is null || IsStrongEnough(gathered, _retreatEnemies);
-        if (!(isComplete || isOverdue) || !isStrongEnough)
+        if (!(ready || isOverdue) || !isStrongEnough)
         {
             return;
         }

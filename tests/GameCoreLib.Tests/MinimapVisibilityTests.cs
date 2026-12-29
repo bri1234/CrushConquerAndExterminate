@@ -21,20 +21,24 @@ public sealed class MinimapVisibilityTests
     private const int PowerPlantDefinitionId = 84;
 
     /// <summary>
-    /// Locks the minimap until the first weapons upgrade and adds enemies from the second.
+    /// Checks independent headquarters and weapons research.
     /// </summary>
     [Fact]
-    public void WeaponsResearchUnlocksTheMinimapAndThenEnemyContacts()
+    public void HeadquartersUnlocksMapAndWeaponsResearchAddsRadar()
     {
         LockstepGameState state = CreateState();
         Building weapons = AiTestScenario.AddBuilding(
             state.Map, WeaponsBuildingDefinitionId, ownerId: 1, column: 8, row: 8, entityIndex: 1);
 
+        Building headquarters = AiTestScenario.AddBuilding(
+            state.Map, 72, ownerId: 1, column: 18, row: 18, entityIndex: 2);
         Assert.Equal(0, WeaponsBuildingLevel.Get(state.Map, 1));
         Assert.False(MinimapCapability.IsAvailable(state.Map, 1));
         Assert.False(MinimapCapability.ShowsEnemyContacts(state.Map, 1));
 
         weapons.IncreaseUpgradeLevel(state.Production.Players[1].MaximumTechnologyLevel);
+        Assert.False(MinimapCapability.IsAvailable(state.Map, 1));
+        headquarters.IncreaseUpgradeLevel(state.Production.Players[1].MaximumTechnologyLevel);
         Assert.True(MinimapCapability.IsAvailable(state.Map, 1));
         Assert.False(MinimapCapability.ShowsEnemyContacts(state.Map, 1));
 
@@ -47,7 +51,7 @@ public sealed class MinimapVisibilityTests
     /// Leaves the minimap locked for a player who has no production state at all.
     /// </summary>
     [Fact]
-    public void MissingWeaponsBuildingLeavesTheMinimapLocked()
+    public void MissingHeadquartersLeavesTheMinimapLocked()
     {
         LockstepGameState state = CreateState();
         Assert.False(MinimapCapability.IsAvailable(state.Map, 1));
@@ -113,6 +117,12 @@ public sealed class MinimapVisibilityTests
         Assert.False(IsContactVisible(state, nearEnemy, showsEnemyContacts: false));
         Assert.True(IsContactVisible(state, nearEnemy, showsEnemyContacts: true));
         Assert.False(IsContactVisible(state, farEnemy, showsEnemyContacts: true));
+
+        Assert.True(MinimapContactFilter.IsContactVisible(
+            farEnemy, 1, true, state.FogOfWar, state.Match, hasLongRangeRadar: true));
+        farEnemy.IsHiddenFromEnemyMinimap = true;
+        Assert.False(MinimapContactFilter.IsContactVisible(
+            farEnemy, 1, true, state.FogOfWar, state.Match, hasLongRangeRadar: true));
 
         nearEnemy.IsHiddenFromEnemyMinimap = true;
         Assert.False(IsContactVisible(state, nearEnemy, showsEnemyContacts: true));

@@ -21,6 +21,7 @@ using GameApp.GameScreen;
 using GameCoreLib.Entity;
 using GameCoreLib.Map;
 using GameCoreLib.Multiplayer;
+using GameCoreLib.Production;
 using GameCoreLib.Render;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -32,12 +33,7 @@ namespace GameApp.Multiplayer;
 /// </summary>
 internal sealed class MinimapRenderer : IDisposable
 {
-    /// <summary>The size the terrain texture is baked at, in pixels per tile.</summary>
-    /// <remarks>
-    /// Baking at the largest selectable size lets every smaller one scale the same texture
-    /// down, so changing the size in the settings never rebuilds the render target.
-    /// </remarks>
-    private const MinimapSize TerrainBakeSize = MinimapSize.Huge;
+    private MinimapSize _terrainBakeSize;
 
     private static readonly Color UnexploredColor = Color.Black;
     private static readonly Color OuterFrameColor = new(115, 115, 115);
@@ -69,11 +65,13 @@ internal sealed class MinimapRenderer : IDisposable
     /// <see cref="SpriteBatch.Begin()"/>, the way the lobby map preview does it.
     /// </remarks>
     /// <param name="style">The applied terrain preference.</param>
-    internal void Prepare(SpriteBatch spriteBatch, RenderableLevel map, TerrainStyle style)
+    /// <param name="mapLevel">Headquarters upgrade level controlling terrain resolution.</param>
+    internal void Prepare(SpriteBatch spriteBatch, RenderableLevel map, TerrainStyle style, int mapLevel = 5)
     {
         ArgumentNullException.ThrowIfNull(spriteBatch);
         ArgumentNullException.ThrowIfNull(map);
-        if (ReferenceEquals(map, _terrainSource) && style == _style)
+        MinimapSize resolution = (MinimapSize)Math.Clamp(mapLevel - 1, 0, (int)MinimapSize.Huge);
+        if (ReferenceEquals(map, _terrainSource) && style == _style && resolution == _terrainBakeSize)
         {
             return;
         }
@@ -82,7 +80,7 @@ internal sealed class MinimapRenderer : IDisposable
         _terrain = null;
         _terrainSource = null;
 
-        Point size = MinimapLayout.GetContentSizeInReferencePixels(map.Level, TerrainBakeSize);
+        Point size = MinimapLayout.GetContentSizeInReferencePixels(map.Level, resolution);
         Rectangle world = MultiplayerMapRules.GetVisibleWorldBounds(map.Level);
         var terrain = new RenderTarget2D(
             _graphicsDevice,
@@ -99,6 +97,7 @@ internal sealed class MinimapRenderer : IDisposable
             _graphicsDevice.SetRenderTarget(terrain);
             _graphicsDevice.Clear(UnexploredColor);
             TerrainOverview.Draw(spriteBatch, map, world, size, style);
+            _terrainBakeSize = resolution;
             _style = style;
             _terrain = terrain;
             _terrainSource = map;
@@ -122,14 +121,12 @@ internal sealed class MinimapRenderer : IDisposable
     /// <param name="fogOfWar">The fog renderer whose tile texture is reused.</param>
     /// <param name="view">The frame being drawn.</param>
     /// <param name="visibleWorldArea">The world rectangle the map viewport shows.</param>
-    /// <param name="showsEnemyContacts">Whether the observer's research shows enemies.</param>
     internal void Draw(
         SpriteBatch spriteBatch,
         Texture2D pixel,
         FogOfWarRenderer fogOfWar,
         MatchFrameView view,
-        Rectangle visibleWorldArea,
-        bool showsEnemyContacts)
+        Rectangle visibleWorldArea)
     {
         ArgumentNullException.ThrowIfNull(spriteBatch);
         ArgumentNullException.ThrowIfNull(pixel);
@@ -168,7 +165,7 @@ internal sealed class MinimapRenderer : IDisposable
             level,
             contentBounds,
             view.Session.LocalPlayerId,
-            showsEnemyContacts);
+            WeaponsBuildingLevel.Get(state.Map, view.Session.LocalPlayerId));
         DrawViewportRectangle(
             spriteBatch,
             pixel,
@@ -220,7 +217,7 @@ internal sealed class MinimapRenderer : IDisposable
     /// <param name="level">The level shown on the minimap.</param>
     /// <param name="contentBounds">The drawn map area of the minimap.</param>
     /// <param name="observerPlayerId">The player looking at the minimap.</param>
-    /// <param name="showsEnemyContacts">Whether the observer's research shows enemies.</param>
+    /// <param name="radarLevel">Weapons building level for contact detection.</param>
     private static void DrawContacts(
         SpriteBatch spriteBatch,
         Texture2D pixel,
@@ -228,19 +225,25 @@ internal sealed class MinimapRenderer : IDisposable
         GameLevel level,
         Rectangle contentBounds,
         int observerPlayerId,
-        bool showsEnemyContacts)
+        int radarLevel)
     {
         Dictionary<int, Color> colorsByPlayerId = level.Players.ToDictionary(
             player => player.Id,
             player => MultiplayerGameRenderer.GetPlayerColor(player.ColorIndex));
         foreach (GameEntity entity in state.Map.Entities)
         {
+            if (radarLevel == 0 && entity is MobileEntity)
+            {
+                continue;
+            }
+
             if (!MinimapContactFilter.IsContactVisible(
                     entity,
                     observerPlayerId,
-                    showsEnemyContacts,
+                    radarLevel >= 2,
                     state.FogOfWar,
-                    state.Match) ||
+                    state.Match,
+                    hasLongRangeRadar: radarLevel >= 3) ||
                 !colorsByPlayerId.TryGetValue(entity.OwnerId, out Color color) ||
                 MinimapLayout.GetDotBounds(contentBounds, level, entity.Position)
                     is not Rectangle dot)

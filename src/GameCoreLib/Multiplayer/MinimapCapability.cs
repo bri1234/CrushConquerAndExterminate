@@ -4,37 +4,36 @@ Author: Torsten Brischalle
 SPDX-License-Identifier: GPL-3.0-only
 */
 
+using GameCoreLib.Entity;
+using GameCoreLib.Enums;
 using GameCoreLib.Map;
 using GameCoreLib.Production;
 
 namespace GameCoreLib.Multiplayer;
 
-/// <summary>
-/// Resolves what the minimap may show one player, from that player's weapons research level.
-/// </summary>
+/// <summary>Separates headquarters cartography from weapons building radar.</summary>
 public static class MinimapCapability
 {
-    /// <summary>The weapons research level that unlocks the minimap.</summary>
-    public const int MinimumWeaponsUpgradeLevel = 1;
+    /// <summary>Returns the best operational headquarters level across all owned camps.</summary>
+    public static int GetMapLevel(GameMap map, int playerId)
+    {
+        int level = 0;
+        foreach (GameEntity entity in map.Entities)
+        {
+            if (entity is Building { DefinitionId: >= 72 and <= 74, State: StructureState.Operational } building &&
+                building.OwnerId == playerId)
+            {
+                level = Math.Max(level, building.UpgradeLevel);
+            }
+        }
 
-    /// <summary>The weapons research level that adds enemy contacts to the minimap.</summary>
-    public const int EnemyContactWeaponsUpgradeLevel = 2;
+        return level;
+    }
 
-    /// <summary>
-    /// Determines whether a player may open the minimap at all.
-    /// </summary>
-    /// <param name="map">The current game map.</param>
-    /// <param name="playerId">The observing player's identifier.</param>
-    /// <returns>Whether the minimap is unlocked.</returns>
-    public static bool IsAvailable(GameMap map, int playerId) =>
-        WeaponsBuildingLevel.Get(map, playerId) >= MinimumWeaponsUpgradeLevel;
+    /// <summary>The first headquarters upgrade unlocks the map.</summary>
+    public static bool IsAvailable(GameMap map, int playerId) => GetMapLevel(map, playerId) > 0;
 
-    /// <summary>
-    /// Determines whether the minimap also shows entities of other players.
-    /// </summary>
-    /// <param name="map">The current game map.</param>
-    /// <param name="playerId">The observing player's identifier.</param>
-    /// <returns>Whether enemy contacts are drawn.</returns>
+    /// <summary>The second weapons upgrade adds visible enemy contacts.</summary>
     public static bool ShowsEnemyContacts(GameMap map, int playerId) =>
-        WeaponsBuildingLevel.Get(map, playerId) >= EnemyContactWeaponsUpgradeLevel;
+        WeaponsBuildingLevel.Get(map, playerId) >= 2;
 }

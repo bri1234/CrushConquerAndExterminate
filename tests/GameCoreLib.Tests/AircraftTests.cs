@@ -38,6 +38,33 @@ public sealed class AircraftTests
     /// <summary>The catalog definition of the Remnants fighter.</summary>
     private const int FighterDefinitionId = 124;
 
+    /// <summary>Keep paths, landings and turning aircraft in the camera area after restoring a match.</summary>
+    [Fact]
+    public void MatchBorderExcludesGroundPathsAndAircraft()
+    {
+        LockstepGameState state = LockstepGameState.CreateInitialState(2, randomSeed: 11);
+        state.Map.HasHiddenBorder = true;
+        GameMap map = GameStateSnapshotCodec.Deserialize(GameStateSnapshotCodec.Serialize(state)).Map;
+        var navigation = new UnitNavigationMap(map);
+        UnitDefinition infantry = UnitDefinitionCatalog.Get(6);
+        Assert.False(navigation.IsCellPassable(infantry, new Point(1, 5)));
+        Assert.True(navigation.IsCellPassable(infantry, new Point(2, 5)));
+        Assert.False(navigation.IsCellPassable(infantry, new Point(5, map.HeightInTiles - 2)));
+        Assert.False(navigation.IsLandingCellAvailable(UnitDefinitionCatalog.Get(124), new Point(5, 1)));
+
+        Aircraft fighter = CreateAircraft(2, 6);
+        map.AddEntity(fighter);
+        fighter.RestoreFlightState(AircraftFlightState.Flying, AircraftFlightRules.CruiseHeight, 0);
+        fighter.ApplyRotation(0xc0);
+        fighter.AssignDestination(CellPosition(0, 0));
+        for (int tick = 0; tick < 40; tick++)
+        {
+            new UnitMovementSystem(map).AdvanceTick();
+            Assert.True(fighter.Position.X >= CellPosition(2, 2).X);
+            Assert.True(fighter.Position.Y >= CellPosition(2, 2).Y);
+        }
+    }
+
     /// <summary>
     /// Rejects negative heights and inconsistent restored flight state.
     /// </summary>

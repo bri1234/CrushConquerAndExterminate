@@ -425,6 +425,7 @@ public sealed partial class LockstepGameState
             gameplayMap.AddEntity(entity);
         }
 
+        gameplayMap.HasHiddenBorder = Map.HasHiddenBorder;
         Map = gameplayMap;
         Production.RebindMap(gameplayMap);
 
@@ -465,6 +466,7 @@ public sealed partial class LockstepGameState
                 nameof(startPositions));
         }
 
+        map.HasHiddenBorder = true;
         AttachGameplayMap(map);
         foreach (OilPatch oilPatch in map.Entities.OfType<OilPatch>())
         {

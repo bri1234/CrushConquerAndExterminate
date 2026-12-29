@@ -23,6 +23,10 @@ internal sealed class Arena(string name, int width, int height, int seed, Terrai
         for (int i = 0; i < bases.Count; i++)
             wells.Add(HomeWell(bases[i], i));
 
+        // Keep the first eight wells paired with their starts for placement validation.
+        for (int i = 0; i < bases.Count; i++)
+            wells.Add(HomeWell(bases[i], i + 6));
+
         foreach (var target in reserves)
         {
             var well = FindSite(target, 4, 22, 14);
@@ -71,7 +75,8 @@ internal sealed class Arena(string name, int width, int height, int seed, Terrai
         for (int j = 0; j < offsets.Length; j++)
         {
             Point well = p + offsets[(seed + index * 5 + j * 7) % offsets.Length];
-            if (Land.Map.Tiles[well.X, well.Y].Terrain == Open && Clear(well, 3))
+            if (Land.Map.Tiles[well.X, well.Y].Terrain == Open && Clear(well, 3) &&
+                objectives.All(other => Distance(well, other) >= 64))
             {
                 objectives.Add(well);
                 return well;

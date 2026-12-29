@@ -28,6 +28,7 @@ using GameAi.AiBotArgon.Perception;
 using GameCoreLib.Ai;
 using GameCoreLib.Ai.Support;
 using GameCoreLib.Combat;
+using GameCoreLib.Entity;
 using GameCoreLib.Production;
 using Microsoft.Xna.Framework;
 
@@ -289,13 +290,13 @@ public sealed class CampDefenseManager : GameManager, IUnitOrderOwner, IUnitOwne
     /// <returns>True when units waiting there would stand in the way of such a vehicle.</returns>
     internal bool IsOnTripLane(Rectangle area) => _lanes.BlocksTrip(area);
 
-    /// <summary>Checks whether a unit may be sent off a trip's lane: a ground unit that does not drive one itself.</summary>
+    /// <summary>Checks whether a unit may move aside for a mobile extractor or headquarters.</summary>
     /// <param name="unit">An own unit outside the camp defense.</param>
-    /// <returns>Whether the unit stands on the ground, outside every container and producer, and is no vehicle of the
-    /// camp's traffic.</returns>
+    /// <returns>True for available ground units, including parked tankers without an active job.</returns>
     private static bool MayYield(AiMobileObservation unit) =>
         !unit.IsAirborne && unit.Kind != ProductionProductKind.Aircraft && unit.ContainerEntityId is null &&
-        unit.RepairBayEntityId is null && !unit.IsLeavingProducer && !unit.IsOilTanker &&
+        unit.RepairBayEntityId is null && !unit.IsLeavingProducer &&
+        (!unit.IsOilTanker || unit.TankerState == TankerState.Idle && unit.Position == unit.Destination) &&
         !AiDeployableVehicles.IsMobileOilExtractor(unit.DefinitionId) &&
         !AiDeployableVehicles.IsMobileHeadquarters(unit.DefinitionId);
 

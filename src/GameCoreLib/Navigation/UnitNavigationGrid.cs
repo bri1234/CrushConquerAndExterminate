@@ -79,10 +79,11 @@ internal static class UnitNavigationGrid
     internal static bool IsInsideMap(GameMap map, Rectangle bounds)
     {
         ArgumentNullException.ThrowIfNull(map);
-        return bounds.Left >= 0 &&
-            bounds.Top >= 0 &&
-            bounds.Right <= map.WidthInTiles &&
-            bounds.Bottom <= map.HeightInTiles;
+        int margin = map.HasHiddenBorder ? GameMap.HiddenBorderTiles : 0;
+        return bounds.Left >= margin &&
+            bounds.Top >= margin &&
+            bounds.Right <= map.WidthInTiles - margin &&
+            bounds.Bottom <= map.HeightInTiles - margin;
     }
 
     /// <summary>

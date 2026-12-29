@@ -29,6 +29,12 @@ namespace GameCoreLib.Map;
 /// </summary>
 public sealed class GameMap
 {
+    /// <summary>Width of the scenery outside the camera in a multiplayer match.</summary>
+    public const int HiddenBorderTiles = 2;
+
+    /// <summary>Only match maps reserve the hidden border. Editor grids use the full extent.</summary>
+    internal bool HasHiddenBorder { get; set; }
+
     private readonly List<GameEntity> _entities = [];
     private readonly Dictionary<Guid, GameEntity> _entitiesById = [];
     private readonly IReadOnlyList<GameEntity> _readOnlyEntities;

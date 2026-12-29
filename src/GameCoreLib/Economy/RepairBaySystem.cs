@@ -313,7 +313,11 @@ internal sealed class RepairBaySystem
             return;
         }
 
-        DockingApproach.AlignForBacking(vehicle, positions.DockPosition);
+        if (!DockingApproach.AlignForBacking(vehicle, positions.DockPosition))
+        {
+            return;
+        }
+
         vehicle.AssignRepairBayDockingRoute(
             RepairBayState.BackingIntoRepairBay,
             repairBay.Id,

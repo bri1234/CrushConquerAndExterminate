@@ -61,8 +61,8 @@ namespace GameAi.AiBotArgon.Managers.Strategy;
 /// <item><description><b>Allies:</b> while its own camp is not threatened, the army helps an allied camp under
 /// attack once it matches the attackers. With <c>AllyWin</c>, it attacks, among the places it beats, the one nearest
 /// to the allied army (<see cref="AllySupport"/>).</description></item>
-/// <item><description><b>Configuration:</b> the attack priority sets the superiority: 1.2 for <c>aggressive</c>,
-/// 1.5 for <c>balanced</c> and 2.0 for <c>defensive</c>, interpolated in between. An attack priority beyond the
+/// <item><description><b>Configuration:</b> the attack priority sets the superiority: 1.0 for <c>aggressive</c>,
+/// 1.2 for <c>balanced</c> and 1.7 for <c>defensive</c>, interpolated in between. An attack priority beyond the
 /// defense priority forms the army from the opening's first delivery instead of the hand-over and gives it the money
 /// of one of the camp's two long-range towers (<see cref="PutsArmyFirst"/>). The defense priority beyond the attack
 /// priority adds up to one defender to the minimum of every camp approach and raises the army's fewest units for an
@@ -89,17 +89,10 @@ public sealed class StrategyManager : GameManager
     private const int MaximumRouteChecks = 3;
 
     /// <summary>The superiority when attack and defense weigh the same.</summary>
-    /// <remarks>
-    /// The squad's retreat ratio (<see cref="Squad.RetreatRatio"/>). Against Helium at Extreme the sorties approved
-    /// below 2.25 times the defense cleared 1 of 87 targets and destroyed 0.55 of the value they lost. A superiority of
-    /// 2.25 did not help, though: the sorties just above it destroyed 0.79 of what they lost. Armies that never
-    /// reached it waited at their limit instead, and 38 instead of 42 of 90 runs were won. The threshold is not the
-    /// cause, the estimate is: whatever the threshold, the army departs as soon as it barely passes it.
-    /// </remarks>
-    private const double BalancedSuperiority = 1.5;
+    private const double BalancedSuperiority = 1.2;
 
     /// <summary>How much an attack priority above the defense priority lowers the superiority, at most.</summary>
-    private const double AggressiveReduction = 0.3;
+    private const double AggressiveReduction = 0.2;
 
     /// <summary>How much a defense priority above the attack priority raises the superiority, at most.</summary>
     private const double DefensiveIncrease = 0.5;
@@ -117,7 +110,7 @@ public sealed class StrategyManager : GameManager
     private const double BalancedRequiredLogTrade = -0.5;
 
     /// <summary>How much better, as a logarithmic trade, a sortie a minute later must be forecast for the army to wait.</summary>
-    private const double WaitMargin = 0.25;
+    private const double WaitMargin = 0.45;
 
     /// <summary>How much worse, as a logarithmic trade, a sortie a minute later must be forecast to count as falling behind.</summary>
     private const double FallingBehindMargin = 0.1;
@@ -444,7 +437,7 @@ public sealed class StrategyManager : GameManager
         bool isArmyFull = context.Manager<CombatManager>().IsArmyFull;
         bool IsWorthwhile(AttackCandidate candidate) =>
             Forecast(context, army, candidate) is var outlook && outlook.Now >= outlook.Required &&
-            (outlook.Later <= outlook.Now + WaitMargin || isArmyFull);
+            (outlook.Later <= outlook.Now + WaitMargin || isArmyFull || _armyUnits >= 12);
         bool CanPursue(AttackCandidate candidate) =>
             !IsCampLost && !context.Manager<CampDefenseManager>().IsThreatened &&
             _pursuit.Remaining(candidate.OwnerId, context.CurrentTick) > 0 &&

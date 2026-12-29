@@ -424,6 +424,7 @@ public sealed partial class LockstepGameState
 
         if (!Map.TryGetEntity(targetId, out GameEntity? target) ||
             !AttackEvaluator.IsAttackable(target, out _) ||
+            !CombatArmamentResolver.CanEngage(unit, target) ||
             !FogOfWar.IsEntityVisible(command.PlayerId, target, Match))
         {
             return false;

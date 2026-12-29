@@ -13,6 +13,28 @@ internal readonly struct BuildingEffectRenderer(
     private static readonly Color Amber = new(255, 98, 12, 0);
     private static readonly Vector3 TowardsCamera = new(0, ModelAlignment.SinElevation, ModelAlignment.CosElevation);
 
+    /// <summary>Gather sparks at the emitter up to the discharge event on frame 27.</summary>
+    internal void Charge(Tower tower)
+    {
+        int frame = MuzzleCatalog.GetFiringFrameIndex(tower);
+        if (!tower.IsFiring || tower.State != StructureState.Operational || frame >= 27)
+        {
+            return;
+        }
+
+        float fraction = (frame + 1) / 27f;
+        Vector3 tip = Point(0, 2.85f, 0) + TowardsCamera * 3;
+        geometry.Puff(tip, 6 + 13 * fraction, Cyan * fraction);
+        geometry.Puff(tip, 2 + 5 * fraction, new Color(195, 245, 255, 0) * fraction);
+        for (int i = 0; i < 4; i++)
+        {
+            float angle = time * 6 + i * MathHelper.PiOver2;
+            Vector3 edge = tip + new Vector3(MathF.Cos(angle), .4f * MathF.Sin(3 * angle), MathF.Sin(angle)) *
+                (18 - 8 * fraction);
+            Arc(edge, tip, (.22f + .78f * fraction) * (.8f + .2f * MathF.Sin(angle)));
+        }
+    }
+
     /// <summary>Offsets identical machines without advancing a simulation random stream.</summary>
     internal static float LocalTime(Guid id, float seconds) =>
         seconds + (DeterministicRandom.CreateSeed(0, id) % 10000) * .001f;

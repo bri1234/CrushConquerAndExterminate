@@ -24,13 +24,15 @@ public static class MinimapContactFilter
     /// <param name="showsEnemyContacts">Whether the observer's research shows enemies.</param>
     /// <param name="fog">The deterministic visibility of the running match.</param>
     /// <param name="match">The current player and team relationships.</param>
+    /// <param name="hasLongRangeRadar">Detect mobile contacts outside line of sight.</param>
     /// <returns>Whether the entity gets a dot.</returns>
     public static bool IsContactVisible(
         GameEntity entity,
         int observerPlayerId,
         bool showsEnemyContacts,
         FogOfWarState fog,
-        MultiplayerMatchState match)
+        MultiplayerMatchState match,
+        bool hasLongRangeRadar = false)
     {
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(fog);
@@ -50,6 +52,7 @@ public static class MinimapContactFilter
 
         return showsEnemyContacts &&
             !damageable.IsHiddenFromEnemyMinimap &&
-            fog.IsEntityVisible(observerPlayerId, damageable, match);
+            ((hasLongRangeRadar && damageable is MobileEntity) ||
+                fog.IsEntityVisible(observerPlayerId, damageable, match));
     }
 }

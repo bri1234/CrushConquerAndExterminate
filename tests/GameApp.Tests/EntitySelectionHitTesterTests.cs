@@ -70,6 +70,9 @@ public sealed class EntitySelectionHitTesterTests
         Assert.Null(EntitySelectionHitTester.FindTopmost([building], new Point(256, 256)));
         Assert.Null(EntitySelectionHitTester.FindTopmost([building], new Point(320, 319)));
         Assert.Null(EntitySelectionHitTester.FindTopmost([building], new Point(255, 320)));
+
+        Assert.Same(building, EntitySelectionHitTester.FindUpgradeTarget([building], new Point(320, 280)));
+        Assert.Null(EntitySelectionHitTester.FindUpgradeTarget([building], new Point(255, 320)));
     }
 
     /// <summary>

@@ -476,7 +476,7 @@ internal static class WeaponData
             flightSpriteId: 100, flightAnimationIndex: 0,
             flightDirectionBank: null,
             impactSpriteId: 5, impactAnimationIndex: 6, impactFrameCount: 18,
-            launchSoundId: 168, impactSoundId: 149, beamStyle: -1),
+            launchSoundId: 179, impactSoundId: 149, beamStyle: -1),
         // 56  Solar Intensifier
         new(56, ProjectileKind.Homing, [0, 0, 0, 0, 190],
             splashRadiusInPixels: 24, flags: (WeaponFlags)0x005C, flightSpeed: 4608,
@@ -486,13 +486,13 @@ internal static class WeaponData
             impactSpriteId: 5, impactAnimationIndex: 6, impactFrameCount: 18,
             launchSoundId: 153, impactSoundId: 149, beamStyle: -1),
         // 57  Lightning Generator
-        new(57, ProjectileKind.Beam, [520, 1205, 1205, 170, 1205],
+        new(57, ProjectileKind.Beam, [360, 840, 840, 150, 840],
             splashRadiusInPixels: 32, flags: (WeaponFlags)0x0002, flightSpeed: 0,
             rawFlightSpeed: -1, flightParameters: new(0, 0, 0),
             flightSpriteId: -1, flightAnimationIndex: -1,
             flightDirectionBank: null,
             impactSpriteId: 104, impactAnimationIndex: 54, impactFrameCount: 12,
-            launchSoundId: -1, impactSoundId: 150, beamStyle: 2),
+            launchSoundId: 180, impactSoundId: -1, beamStyle: 2),
         // 58  Force Wall
         new(58, ProjectileKind.None, [1125, 3750, 3750, 125, 3750],
             splashRadiusInPixels: -1, flags: (WeaponFlags)0x0000, flightSpeed: 0,
@@ -524,7 +524,7 @@ internal static class WeaponData
             flightSpriteId: 251, flightAnimationIndex: -1,
             flightDirectionBank: null,
             impactSpriteId: 5, impactAnimationIndex: 7, impactFrameCount: 4,
-            launchSoundId: -1, impactSoundId: 148, beamStyle: -1),
+            launchSoundId: 181, impactSoundId: -1, beamStyle: -1),
         // 62  Condor
         new(62, ProjectileKind.Bomb, [250, 200, 200, 150, 200],
             splashRadiusInPixels: 32, flags: (WeaponFlags)0x0040, flightSpeed: 1536,
@@ -540,7 +540,7 @@ internal static class WeaponData
             flightSpriteId: 251, flightAnimationIndex: -1,
             flightDirectionBank: null,
             impactSpriteId: 5, impactAnimationIndex: 7, impactFrameCount: 4,
-            launchSoundId: -1, impactSoundId: 148, beamStyle: -1),
+            launchSoundId: 181, impactSoundId: -1, beamStyle: -1),
         // 64  Wasp Bomber
         new(64, ProjectileKind.Bomb, [250, 200, 200, 150, 200],
             splashRadiusInPixels: 32, flags: (WeaponFlags)0x0040, flightSpeed: 1536,
@@ -556,7 +556,7 @@ internal static class WeaponData
             flightSpriteId: 251, flightAnimationIndex: -1,
             flightDirectionBank: null,
             impactSpriteId: 5, impactAnimationIndex: 7, impactFrameCount: 4,
-            launchSoundId: -1, impactSoundId: 148, beamStyle: -1),
+            launchSoundId: 181, impactSoundId: -1, beamStyle: -1),
         // 66  Crop Duster Bomber
         new(66, ProjectileKind.Bomb, [250, 200, 200, 150, 200],
             splashRadiusInPixels: 32, flags: (WeaponFlags)0x0040, flightSpeed: 1536,

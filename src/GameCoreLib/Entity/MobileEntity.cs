@@ -19,6 +19,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 using GameCoreLib.Actions;
 using GameCoreLib.Navigation;
+using GameCoreLib.Map;
+using GameCoreLib.Production;
 
 namespace GameCoreLib.Entity;
 
@@ -373,6 +375,11 @@ public abstract class MobileEntity : DamageableEntity
     /// </summary>
     internal void ClearPendingAction()
     {
+        if (PendingActionKind == UnitActionKind.RepairUnit)
+        {
+            FiringTicks = 0;
+        }
+
         RepairEntryOrigin = null;
         PendingActionKind = null;
         TargetEntityId = null;
@@ -778,6 +785,20 @@ public abstract class MobileEntity : DamageableEntity
         Position = position;
         Velocity = velocity;
         BlockedMovementTicks = 0;
+    }
+
+    /// <summary>Center of the navigation footprint for rendering and weapon origins.</summary>
+    public FixedVector2 GetGroundAnchor()
+    {
+        FixedVector2 anchor = Position;
+        if (UnitDefinitionCatalog.TryGet(DefinitionId, out UnitDefinition? definition) &&
+            definition.NavigationSizeInTiles % 2 != 0)
+        {
+            Fixed64 halfTile = Fixed64.FromInt32(MapTile.WidthInPixels / 2);
+            anchor = new FixedVector2(anchor.X + halfTile, anchor.Y + halfTile);
+        }
+
+        return anchor;
     }
 
     /// <summary>

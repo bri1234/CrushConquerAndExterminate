@@ -627,7 +627,7 @@ public sealed class TankerSystemTests
         map.AddEntity(tanker);
         TankerSystem system = CreateSystem(map);
 
-        system.AdvanceTick();
+        TurnForDocking(system, tanker);
         byte facingAfterAlignment = tanker.BodyAngle;
         long distanceBefore = SquaredDistance(tanker.Position, positions.DockPosition);
         new UnitMovementSystem(map).AdvanceTick();
@@ -781,7 +781,7 @@ public sealed class TankerSystemTests
         map.AddEntity(tanker);
         TankerSystem system = CreateSystem(map);
 
-        system.AdvanceTick();
+        TurnForDocking(system, tanker);
         Assert.Equal(TankerState.BackingIntoOilExtractor, tanker.TankerState);
         Assert.Equal(positions.DockPosition, tanker.Destination);
 
@@ -826,7 +826,7 @@ public sealed class TankerSystemTests
         map.AddEntity(tanker);
         TankerSystem system = CreateSystem(map);
 
-        system.AdvanceTick();
+        TurnForDocking(system, tanker);
         Assert.Equal(TankerState.BackingIntoPowerStation, tanker.TankerState);
         Assert.Equal(0xA0, tanker.BodyAngle);
         Assert.Equal(5, tanker.Direction);
@@ -1367,5 +1367,25 @@ public sealed class TankerSystemTests
         BitConverter.TryWriteBytes(bytes, value);
         bytes[15] = 9;
         return new Guid(bytes);
+    }
+
+    /// <summary>Verify a bounded turn on the approach cell before the tanker reverses.</summary>
+    private static void TurnForDocking(TankerSystem system, Vehicle tanker)
+    {
+        FixedVector2 approach = tanker.Position;
+        int maximumTurn = UnitTurning.GetAnglePerTick(UnitDefinitionCatalog.Get(tanker.DefinitionId));
+        for (int tick = 0; tick < 128; tick++)
+        {
+            byte previous = tanker.BodyAngle;
+            system.AdvanceTick();
+            Assert.Equal(approach, tanker.Position);
+            Assert.InRange(Math.Abs(UnitTurning.GetSignedDifference(previous, tanker.BodyAngle)), 0, maximumTurn);
+            if (tanker.IsDockingAtStructure)
+            {
+                return;
+            }
+        }
+
+        Assert.Fail("Tanker did not finish aligning.");
     }
 }

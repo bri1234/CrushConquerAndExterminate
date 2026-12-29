@@ -412,7 +412,7 @@ internal sealed class EntityRenderer : IDisposable
 
             // A lobbed shell rises above the ground and comes back down onto its impact point.
             Projectile { HeightInPixels: > 0 } projectile =>
-                projectile.Position.ToVector2() - new Vector2(0, projectile.HeightInPixels),
+                projectile.Position.ToVector2() - new Vector2(0, ProjectileRenderer.VisualHeight(projectile)),
 
             FallingAircraftWreckEntity wreck =>
                 wreck.Position.ToVector2() - new Vector2(0, wreck.HeightInPixels),

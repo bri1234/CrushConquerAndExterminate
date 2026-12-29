@@ -30,8 +30,8 @@ public sealed class SkillHandicapTests
 {
     /// <summary>Preserves the existing strategic limits while reading them from the deployed JSON file.</summary>
     [Theory]
-    [InlineData(MultiplayerAiSkill.Minimal, 1, 2, 15, 1, 50)]
-    [InlineData(MultiplayerAiSkill.Low, 1, 2, 15, 1, 40)]
+    [InlineData(MultiplayerAiSkill.Minimal, 1, 2, 15, 1, 15)]
+    [InlineData(MultiplayerAiSkill.Low, 1, 2, 15, 1, 10)]
     [InlineData(MultiplayerAiSkill.Normal, 1, 3, 30, 1, 0)]
     [InlineData(MultiplayerAiSkill.High, 2, 3, 30, 2, 0)]
     [InlineData(MultiplayerAiSkill.Extreme, 999999, 5, 90, 999999, 0)]

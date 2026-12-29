@@ -74,13 +74,13 @@ public sealed class StrategyTests
     /// farther away.
     /// </summary>
     [Theory]
-    [InlineData("balanced", 1.5, false, 2, 0, 6, 0)]
-    [InlineData("aggressive", 1.2, true, 1, 0, 6, 0)]
-    [InlineData("defensive", 2.0, false, 2, 1, 30, 0)]
-    [InlineData("economy", 1.5, false, 2, 0, 6, 1)]
-    [InlineData("priorities:0.5:1:0", 1.35, true, 1, 0, 6, 0)]
-    [InlineData("priorities:1:0.5:0", 1.75, false, 2, 1, 18, 0)]
-    [InlineData("priorities:0:0.4:1", 1.38, false, 2, 0, 6, 1)]
+    [InlineData("balanced", 1.2, false, 2, 0, 5, 0)]
+    [InlineData("aggressive", 1.0, true, 1, 0, 5, 0)]
+    [InlineData("defensive", 1.7, false, 2, 1, 30, 0)]
+    [InlineData("economy", 1.2, false, 2, 0, 5, 1)]
+    [InlineData("priorities:0.5:1:0", 1.1, true, 1, 0, 5, 0)]
+    [InlineData("priorities:1:0.5:0", 1.45, false, 2, 1, 18, 0)]
+    [InlineData("priorities:0:0.4:1", 1.12, false, 2, 0, 5, 1)]
     public void PresetsSetSuperiorityArmyTowersHomeGuardAndOilRoutes(string configurationId, double superiority,
         bool putsArmyFirst, int longRangeTowers, int extraMinimum, int minimumAttackUnits, int extraRoutes)
     {
@@ -182,9 +182,9 @@ public sealed class StrategyTests
 
         var citadel = Place(new Point(110, 20), value: 100000, defense: 20000, distance: 90);
         var depot = Place(new Point(30, 90), value: 10, defense: 1000, distance: 60);
-        Assert.Null(decision.Choose([citadel, depot], 11999, AttackDecision.FullArmyUnits, 0, 1.5));
+        Assert.Null(decision.Choose([citadel, depot], 6899, AttackDecision.FullArmyUnits, 0, 1.5));
         Assert.Equal((depot, "fullArmy"),
-            decision.Choose([citadel, depot], 12000, AttackDecision.FullArmyUnits, 0, 1.5));
+            decision.Choose([citadel, depot], 6900, AttackDecision.FullArmyUnits, 0, 1.5));
 
         var calm = new AttackDecision();
         Assert.Null(calm.Choose([citadel, depot], 1499, AttackDecision.FullArmyUnits, 0, 1.5));
@@ -194,9 +194,9 @@ public sealed class StrategyTests
         Assert.Null(calm.Choose([citadel, depot], 1500, 10, AttackDecision.IdleResourcesLimit, 1.5));
 
         var watched = new AttackDecision();
-        watched.Observe(0, Armies(5000));
-        Assert.Null(watched.Choose([camp], 9999, 10, 0, 1.5));
-        Assert.Equal((camp, "superior"), watched.Choose([camp], 10000, 10, 0, 1.5));
+        watched.Observe(0, Armies(6000));
+        Assert.Null(watched.Choose([camp], 6899, 10, 0, 1.5));
+        Assert.Equal((camp, "superior"), watched.Choose([camp], 6900, 10, 0, 1.5));
     }
 
     /// <summary>
@@ -240,8 +240,8 @@ public sealed class StrategyTests
         decision.Observe(0, new Dictionary<int, int> { [Strong] = 20000, [Weak] = 2000 });
 
         Assert.Equal(22000, decision.EnemyArmy);
-        Assert.Equal((village, "superior"), decision.Choose([fortress, village], 4000, 10, 0, 1.5));
-        Assert.Null(decision.Choose([fortress, village], 3999, 10, 0, 1.5));
+        Assert.Equal((village, "superior"), decision.Choose([fortress, village], 2300, 10, 0, 1.5));
+        Assert.Null(decision.Choose([fortress, village], 2299, 10, 0, 1.5));
         Assert.Equal(fortress, AttackDecision.RallyCandidate([fortress, village]));
 
         decision.Observe(20, new Dictionary<int, int> { [Strong] = 10000, [Weak] = 2000 });

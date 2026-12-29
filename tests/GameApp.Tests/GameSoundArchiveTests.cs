@@ -13,7 +13,7 @@ public sealed class GameSoundArchiveTests
     public void CompleteLocalSoundSetIsAvailableOffline()
     {
         GameSoundArchive archive = GameSoundArchive.Load();
-        for (int id = 0; id <= 178; id++)
+        for (int id = 0; id <= 181; id++)
         {
             GameSpriteFaction faction = id switch
             {
@@ -47,7 +47,7 @@ public sealed class GameSoundArchiveTests
                  { GameSpriteFaction.Remnants, GameSpriteFaction.Ashborn, GameSpriteFaction.Mechanoids })
         {
             int count = 0;
-            for (int id = 0; id <= 178; id++)
+            for (int id = 0; id <= 181; id++)
             {
                 if (archive.TryGetSound(faction, id, GameLanguage.English, out _))
                 {
@@ -55,11 +55,11 @@ public sealed class GameSoundArchiveTests
                 }
             }
 
-            Assert.Equal(faction == GameSpriteFaction.Ashborn ? 97 : 87, count);
+            Assert.Equal(faction == GameSpriteFaction.Ashborn ? 100 : 90, count);
             Assert.True(archive.TryGetSound(faction, 140, GameLanguage.German, out _));
             Assert.True(archive.TryGetSound(faction, 165, GameLanguage.English, out _));
             Assert.False(archive.TryGetSound(faction, -1, GameLanguage.German, out _));
-            Assert.False(archive.TryGetSound(faction, 179, GameLanguage.English, out _));
+            Assert.False(archive.TryGetSound(faction, 182, GameLanguage.English, out _));
         }
     }
 

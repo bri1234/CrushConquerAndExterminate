@@ -18,6 +18,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
 using GameCoreLib.Entity;
+using GameCoreLib.Navigation;
+using GameCoreLib.Production;
 
 namespace GameCoreLib.Docking;
 
@@ -34,7 +36,7 @@ internal static class DockingApproach
     /// </summary>
     /// <param name="unit">The unit waiting on its approach cell.</param>
     /// <param name="dockPosition">The docking position the unit backs into.</param>
-    internal static void AlignForBacking(MobileEntity unit, FixedVector2 dockPosition)
+    internal static bool AlignForBacking(MobileEntity unit, FixedVector2 dockPosition)
     {
         ArgumentNullException.ThrowIfNull(unit);
         byte towardsDock = KkndDirectionAngle.FromVector(
@@ -43,8 +45,10 @@ internal static class DockingApproach
             unit.BodyAngle);
         int direction = KkndDirectionAngle.ToEightDirection(
             checked((byte)((towardsDock + HalfTurnAngle) & 0xFF)));
-        unit.BodyAngle = KkndDirectionAngle.FromEightDirection(direction);
-        unit.Direction = direction;
+        byte desired = KkndDirectionAngle.FromEightDirection(direction);
+        int step = UnitTurning.GetAnglePerTick(UnitDefinitionCatalog.Get(unit.DefinitionId));
+        unit.ApplyRotation(UnitTurning.StepToward(unit.BodyAngle, desired, step));
+        return unit.BodyAngle == desired;
     }
 
     /// <summary>Calculates the Manhattan distance used for queue admission.</summary>
