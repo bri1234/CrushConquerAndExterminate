@@ -152,7 +152,9 @@ internal sealed class FogOfWarRenderer : IDisposable
         }
 
         _texture?.Dispose();
-        _texture = new Texture2D(_graphicsDevice, width, height, false, SurfaceFormat.Color);
+
+        // DesktopGL can retain a mipmap filter after model rendering. An incomplete texture samples as opaque black.
+        _texture = new Texture2D(_graphicsDevice, width, height, true, SurfaceFormat.Color);
         _pixels = new Color[checked(width * height)];
     }
 
