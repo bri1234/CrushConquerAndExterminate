@@ -7,9 +7,76 @@ using Xunit;
 
 namespace GameCoreLib.Tests;
 
-/// <summary>Checks ordnance orientation against simulation geometry.</summary>
+/// <summary>Checks flight animations and ordnance orientation against simulation geometry.</summary>
 public sealed class ProjectileRenderingTests
 {
+    /// <summary>Checks that only the missile and foam turn with the flight path.</summary>
+    [Theory]
+    [InlineData(55, false)]
+    [InlineData(54, false)]
+    [InlineData(56, true)]
+    [InlineData(49, false)]
+    [InlineData(51, true)]
+    [InlineData(38, false)]
+    public void FlightFramesLoopAndRespectHeading(int weaponId, bool directional)
+    {
+        const float heading = 1.2f;
+        var first = ProjectileAtlas.GetFrame(weaponId, 0, heading);
+        Assert.True(first.HasValue);
+        Assert.Equal(directional ? heading : 0, first.Value.Rotation);
+        Assert.NotEqual(first, ProjectileAtlas.GetFrame(weaponId, 1, heading));
+        Assert.Equal(first, ProjectileAtlas.GetFrame(weaponId, ProjectileAtlas.FrameCount, heading));
+    }
+
+    /// <summary>Checks all six animations for distinct frames and clear borders under texture filtering.</summary>
+    [Fact]
+    public void FlightFramesAreDistinctAndStayInsideTheirCells()
+    {
+        Color[] pixels = ProjectileAtlas.CreatePixels();
+        var frames = new List<Color[]>();
+        foreach (WeaponDefinition weapon in WeaponCatalog.All)
+        {
+            if (ProjectileAtlas.GetFrame(weapon.WeaponId, 0, 0) is null)
+            {
+                continue;
+            }
+
+            for (int tick = 0; tick < ProjectileAtlas.FrameCount; tick++)
+            {
+                var frame = ProjectileAtlas.GetFrame(weapon.WeaponId, tick, 0);
+                Assert.True(frame.HasValue);
+                Color[] cell = ReadFrame(pixels, frame.Value.Source);
+                Assert.Contains(cell, pixel => pixel != Color.Transparent);
+                Assert.DoesNotContain(frames, previous => previous.SequenceEqual(cell));
+                frames.Add(cell);
+
+                if (weapon.WeaponId == 55)
+                {
+                    Assert.All(cell, pixel => Assert.Equal(0, pixel.A));
+                }
+            }
+        }
+
+        Assert.Equal(6 * ProjectileAtlas.FrameCount, frames.Count);
+    }
+
+    /// <summary>Reads one frame and verifies its outermost pixels cannot bleed into a neighbour.</summary>
+    private static Color[] ReadFrame(Color[] pixels, Rectangle source)
+    {
+        var cell = new Color[source.Width * source.Height];
+        for (int y = 0; y < source.Height; y++)
+        {
+            int offset = (source.Top + y) * ProjectileAtlas.Width + source.Left;
+            Array.Copy(pixels, offset, cell, y * source.Width, source.Width);
+            Assert.Equal(Color.Transparent, pixels[offset]);
+            Assert.Equal(Color.Transparent, pixels[offset + source.Width - 1]);
+        }
+
+        Assert.All(cell[..source.Width], pixel => Assert.Equal(Color.Transparent, pixel));
+        Assert.All(cell[^source.Width..], pixel => Assert.Equal(Color.Transparent, pixel));
+        return cell;
+    }
+
     /// <summary>A ballistic rocket climbs, crosses the apex and then dives.</summary>
     [Fact]
     public void SalvoFollowsArc()

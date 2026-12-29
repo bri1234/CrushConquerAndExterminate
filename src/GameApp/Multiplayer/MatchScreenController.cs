@@ -396,7 +396,7 @@ internal sealed class MatchScreenController : ApplicationScreenBase, IDisposable
     {
         if (keyboard.IsNewPress(Keys.Space))
         {
-            _mapController.StopSelectedUnitMovement();
+            _mapController.StopSelection();
         }
 
         if (keyboard.IsNewPress(Keys.Tab))

@@ -99,7 +99,7 @@ contextual tips and upgrade highlights. Hover over a production tile for one sec
 
 | Key | Effect |
 |---|---|
-| `Space` | Stops the selected units where they are |
+| `Space` | Stops selected units and clears rally points on selected production buildings. Selected towers cancel manual attacks and resume automatic defence. |
 | `U` | Unloads every selected transporter; an air transport lands first |
 | `I` `V` `C` `P` `B` `T` `W` | Opens the build category: infantry, vehicles, prototypes, aircraft, buildings, towers, walls |
 | `A` / `M` / `R` | Same as the alliance, message and recycle buttons |

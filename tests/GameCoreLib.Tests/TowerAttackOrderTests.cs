@@ -220,6 +220,65 @@ public sealed class TowerAttackOrderTests
         Assert.Equal(position, tower.AttackGroundPosition);
     }
 
+    /// <summary>Stops sustained ground fire and leaves the tower ready to defend itself.</summary>
+    [Fact]
+    public void StopEndsGroundFireAndRestoresAutomaticDefence()
+    {
+        LockstepGameState state = CreateState();
+        Tower tower = AddTower(state.Map);
+        FixedVector2 position = FixedVector2.FromPixels(352, 160);
+        state.ApplyTick(1, [GameCommand.AttackGround(1, 1, tower.Id, position)]);
+        var combat = new CombatSystem(state.Map);
+        CombatTestTiming.FireNext(combat, tower);
+        uint shots = tower.ShotSequence;
+
+        state.ApplyTick(2, [GameCommand.StopMovement(1, 2, tower.Id)]);
+
+        Assert.Null(tower.AttackGroundPosition);
+        for (int tick = 0; tick < 100; tick++)
+        {
+            combat.AdvanceTick();
+        }
+        Assert.Equal(shots, tower.ShotSequence);
+
+        Infantry enemy = AddUnit(state.Map);
+        CombatTestTiming.FireNext(combat, tower);
+        Assert.Equal(enemy.Id, tower.TargetEntityId);
+    }
+
+    /// <summary>Releases a friendly target when its tower receives a stop command.</summary>
+    [Fact]
+    public void StopEndsForcedAttackOnOwnedUnit()
+    {
+        LockstepGameState state = CreateState();
+        Tower tower = AddTower(state.Map);
+        Infantry target = AddUnit(state.Map, ownerId: 1);
+        state.ApplyTick(1, [GameCommand.Attack(1, 1, tower.Id, target.Id)]);
+        Assert.Equal(target.Id, tower.TargetEntityId);
+
+        state.ApplyTick(2, [GameCommand.StopMovement(1, 2, tower.Id)]);
+
+        Assert.Null(tower.OrderedTargetEntityId);
+        Assert.Null(tower.TargetEntityId);
+    }
+
+    /// <summary>Only the owner of a live operational tower can stop its attack.</summary>
+    [Fact]
+    public void StopRequiresAnOwnedOperationalTower()
+    {
+        LockstepGameState state = CreateState();
+        Tower tower = AddTower(state.Map);
+        GameCommand stop = GameCommand.StopMovement(1, 1, tower.Id);
+
+        Assert.True(state.IsCommandValid(stop));
+        Assert.False(state.IsCommandValid(GameCommand.StopMovement(2, 1, tower.Id)));
+        tower.EnterState(StructureState.Constructing, Fixed64.Zero);
+        Assert.False(state.IsCommandValid(stop));
+        tower.EnterState(StructureState.Operational, Fixed64.FromInt32(1));
+        tower.ApplyDamage(tower.MaximumHitPoints);
+        Assert.False(state.IsCommandValid(stop));
+    }
+
     /// <summary>An anti-air-only tower cannot fire at the ground despite an explicit order.</summary>
     [Fact]
     public void AntiAirTowerDoesNotFireAtGroundTargets()

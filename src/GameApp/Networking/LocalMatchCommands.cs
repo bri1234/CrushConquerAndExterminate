@@ -360,10 +360,10 @@ internal sealed class LocalMatchCommands
     }
 
     /// <summary>
-    /// Submits one deterministic movement stop for every selected owned mobile unit.
+    /// Submits one stop command for each selected mobile unit or tower in identifier order.
     /// </summary>
     /// <param name="localPlayerId">The player issuing the commands.</param>
-    /// <param name="unitIds">The selected mobile unit identifiers.</param>
+    /// <param name="unitIds">The selected mobile unit and tower identifiers.</param>
     internal void SubmitMovementStops(int localPlayerId, IEnumerable<Guid> unitIds)
     {
         ArgumentNullException.ThrowIfNull(unitIds);

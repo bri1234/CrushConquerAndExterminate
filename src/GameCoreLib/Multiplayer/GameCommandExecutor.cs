@@ -486,17 +486,29 @@ internal sealed class GameCommandExecutor
     }
 
     /// <summary>
-    /// Stops one owned mobile unit without clearing any pending entity-targeted action.
+    /// Cancels a tower's manual attack or stops a mobile unit while preserving its pending action.
     /// </summary>
     /// <param name="command">The validated stop-movement command.</param>
     private void ApplyStopMovementCommand(GameCommand command)
     {
         if (!_map.TryGetEntity(command.UnitId, out GameEntity? entity) ||
-            entity is not MobileEntity unit || unit.OwnerId != command.PlayerId)
+            entity is not (MobileEntity or Tower) || entity.OwnerId != command.PlayerId)
         {
             throw new InvalidDataException("A stop command references a unit not owned by its player.");
         }
 
+        if (entity is Tower tower)
+        {
+            if (tower.TargetEntityId == tower.OrderedTargetEntityId)
+            {
+                tower.TargetEntityId = null;
+            }
+
+            tower.ClearAttackOrder();
+            return;
+        }
+
+        var unit = (MobileEntity)entity;
         unit.ClearUnloadRequest();
         unit.ClearRoute();
         if (unit is Vehicle { IsTanker: true } tanker)

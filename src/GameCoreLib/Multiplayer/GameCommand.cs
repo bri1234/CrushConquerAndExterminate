@@ -684,11 +684,11 @@ public readonly record struct GameCommand
             quantity: 0);
 
     /// <summary>
-    /// Creates a command that stops one owned mobile unit without clearing its pending action.
+    /// Stops a mobile unit without clearing its pending action or cancels a tower's manual attack.
     /// </summary>
     /// <param name="playerId">The player issuing the command.</param>
     /// <param name="sequence">The player-local command sequence.</param>
-    /// <param name="unitId">The owned mobile unit to stop.</param>
+    /// <param name="unitId">The owned mobile unit or tower to stop.</param>
     /// <returns>The canonical stop-movement command.</returns>
     public static GameCommand StopMovement(int playerId, uint sequence, Guid unitId) =>
         new(

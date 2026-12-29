@@ -8,6 +8,7 @@ namespace GameCoreLib.Render;
 internal sealed class ProjectileRenderer : IDisposable
 {
     private Texture2D? _atlas;
+    private Texture2D? _flightAtlas;
     private static readonly Color Fire = new(255, 116, 22, 0);
     private static readonly Color Blue = new(46, 160, 255, 0);
 
@@ -68,7 +69,6 @@ internal sealed class ProjectileRenderer : IDisposable
 
         bool bomb = weapon.Kind == ProjectileKind.Bomb;
         bool heavy = weapon.Kind == ProjectileKind.SalvoArc;
-        bool rocket = heavy || weapon.Kind == ProjectileKind.Homing && shot.WeaponId is not (55 or 56);
         if (shadow)
         {
             if (bomb || heavy || !weapon.Flags.HasFlag(WeaponFlags.NoCompanionObject))
@@ -82,7 +82,16 @@ internal sealed class ProjectileRenderer : IDisposable
         Vector3 axis = Heading(shot, weapon.Kind);
         Vector2 direction = ModelAlignment.Project(axis);
         float angle = MathF.Atan2(direction.Y, direction.X);
+        if (ProjectileAtlas.GetFrame(shot.WeaponId, shot.ElapsedTicks, angle) is { } frame)
+        {
+            _flightAtlas ??= ProjectileAtlas.Create(batch.GraphicsDevice);
+            batch.Draw(_flightAtlas, pixel, frame.Source, Color.White, frame.Rotation,
+                new Vector2(ProjectileAtlas.Size / 2), 1f, SpriteEffects.None, 0);
+            return;
+        }
+
         direction = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
+        bool rocket = heavy || weapon.Kind == ProjectileKind.Homing;
         if (rocket)
         {
             int count = quality switch { GraphicsQuality.Low => 3, GraphicsQuality.High => 11, _ => 6 };
@@ -108,10 +117,10 @@ internal sealed class ProjectileRenderer : IDisposable
         }
 
         if (weapon.Kind == ProjectileKind.PlasmaArc || EntityRenderer.UsesAdditiveFlightSprite(shot)
-            || shot.WeaponId is 8 or 18 or 22 or 26 or 29 or 33 or 38 or 43 or 47 or 49 or 51 or 55 or 56 or 68 or 70 or 71 or 78 or 80 or 84 or 87)
+            || shot.WeaponId is 8 or 18 or 22 or 26 or 29 or 33 or 43 or 47 or 68 or 70 or 71 or 78 or 80 or 84 or 87)
         {
-            Color hue = shot.WeaponId is 33 or 38 or 51 or 55 ? new Color(108, 255, 51, 0) : Blue;
-            bool laser = shot.WeaponId is 8 or 49;
+            Color hue = shot.WeaponId == 33 ? new Color(108, 255, 51, 0) : Blue;
+            bool laser = shot.WeaponId == 8;
             Mark(batch, pixel - direction * 5, angle, laser ? 36 : 24, laser ? 4 : 11, hue);
             Mark(batch, pixel, angle, laser ? 21 : 8, laser ? 2 : 7, new Color(218, 253, 255, 0));
             return;
@@ -168,5 +177,9 @@ internal sealed class ProjectileRenderer : IDisposable
     }
 
     /// <summary>Releases the shared masks.</summary>
-    public void Dispose() => _atlas?.Dispose();
+    public void Dispose()
+    {
+        _atlas?.Dispose();
+        _flightAtlas?.Dispose();
+    }
 }

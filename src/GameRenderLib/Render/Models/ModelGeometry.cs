@@ -3,16 +3,19 @@ using Microsoft.Xna.Framework.Graphics;
 namespace GameCoreLib.Render;
 
 /// <summary>Batches depth-tested procedural model faces, narrow beams and soft particles.</summary>
-internal sealed class ModelGeometry(GraphicsDevice device) : IDisposable
+internal sealed class ModelGeometry : IDisposable
 {
     private static readonly Vector3 Eye = new(0, ModelAlignment.SinElevation, ModelAlignment.CosElevation);
     private static readonly Vector3 Up = new(0, ModelAlignment.CosElevation, -ModelAlignment.SinElevation);
-    private readonly BasicEffect _effect = new(device) { VertexColorEnabled = true };
+    private BasicEffect? _effect;
     private readonly List<VertexPositionColor> _faces = [];
     private readonly List<VertexPositionColor> _particles = [];
+    private readonly List<VertexPositionColorTexture> _clouds = [];
     private VertexPositionColor[] _vertices = [];
+    private VertexPositionColorTexture[] _cloudVertices = [];
+    private Texture2D? _atlas;
 
-    internal bool IsEmpty => _faces.Count == 0 && _particles.Count == 0;
+    internal bool IsEmpty => _faces.Count == 0 && _particles.Count == 0 && _clouds.Count == 0;
 
     /// <summary>Appends one solid triangle in world space.</summary>
     internal void Face(Vector3 a, Vector3 b, Vector3 c, Color color)
@@ -42,7 +45,7 @@ internal sealed class ModelGeometry(GraphicsDevice device) : IDisposable
     }
 
     /// <summary>Expands a world-space segment perpendicular to the camera for a stable width.</summary>
-    internal void Beam(Vector3 a, Vector3 b, float width, Color color)
+    internal void Beam(Vector3 a, Vector3 b, float width, Color color, bool translucent = false)
     {
         Vector3 side = Vector3.Cross(b - a, Eye);
         if (side.LengthSquared() < .0001f)
@@ -51,8 +54,32 @@ internal sealed class ModelGeometry(GraphicsDevice device) : IDisposable
         }
 
         side = Vector3.Normalize(side) * (width * .5f);
-        Face(a - side, a + side, b + side, color);
-        Face(a - side, b + side, b - side, color);
+        var target = translucent ? _particles : _faces;
+        target.Add(new(a - side, color));
+        target.Add(new(a + side, color));
+        target.Add(new(b + side, color));
+        target.Add(new(a - side, color));
+        target.Add(new(b + side, color));
+        target.Add(new(b - side, color));
+    }
+
+    /// <summary>Places a soft, irregular cloud in the model depth buffer's coordinate system.</summary>
+    internal void Cloud(Vector3 center, float diameter, float angle, Color tint)
+    {
+        (float sin, float cos) = MathF.SinCos(angle);
+        Vector3 right = (Vector3.UnitX * cos + Up * sin) * (diameter * .5f);
+        Vector3 up = (Up * cos - Vector3.UnitX * sin) * (diameter * .5f);
+        // The cloud mask occupies the top-left quarter of the shared particle atlas.
+        var a = new VertexPositionColorTexture(center - right + up, tint, Vector2.Zero);
+        var b = new VertexPositionColorTexture(center + right + up, tint, new Vector2(.5f, 0));
+        var c = new VertexPositionColorTexture(center + right - up, tint, new Vector2(.5f));
+        var d = new VertexPositionColorTexture(center - right - up, tint, new Vector2(0, .5f));
+        _clouds.Add(a);
+        _clouds.Add(b);
+        _clouds.Add(c);
+        _clouds.Add(a);
+        _clouds.Add(c);
+        _clouds.Add(d);
     }
 
     /// <summary>Fades a billboard from its colored center to a transparent contour.</summary>
@@ -71,39 +98,54 @@ internal sealed class ModelGeometry(GraphicsDevice device) : IDisposable
     }
 
     /// <summary>Draws the opaque site first so dust and light respect its depth.</summary>
-    internal void Flush(Matrix camera)
+    internal void Flush(GraphicsDevice device, Matrix camera)
     {
-        if (_faces.Count == 0 && _particles.Count == 0)
+        if (IsEmpty)
         {
             return;
         }
 
+        _effect ??= new BasicEffect(device) { VertexColorEnabled = true };
         _effect.Projection = camera;
         _effect.CurrentTechnique.Passes[0].Apply();
-        Submit(_faces);
+        Submit(device, _faces, ref _vertices);
         device.DepthStencilState = DepthStencilState.DepthRead;
         device.BlendState = BlendState.AlphaBlend;
-        Submit(_particles);
+        if (_clouds.Count > 0)
+        {
+            _effect.Texture = _atlas ??= ParticleAtlas.Create(device);
+            _effect.TextureEnabled = true;
+            _effect.CurrentTechnique.Passes[0].Apply();
+            Submit(device, _clouds, ref _cloudVertices);
+            _effect.TextureEnabled = false;
+            _effect.CurrentTechnique.Passes[0].Apply();
+        }
+
+        Submit(device, _particles, ref _vertices);
     }
 
     /// <summary>Reuses the largest staging array across sites and frames.</summary>
-    private void Submit(List<VertexPositionColor> vertices)
+    private static void Submit<T>(GraphicsDevice device, List<T> vertices, ref T[] buffer) where T : struct, IVertexType
     {
         if (vertices.Count == 0)
         {
             return;
         }
 
-        if (_vertices.Length < vertices.Count)
+        if (buffer.Length < vertices.Count)
         {
-            _vertices = new VertexPositionColor[vertices.Count * 2];
+            buffer = new T[vertices.Count * 2];
         }
 
-        vertices.CopyTo(_vertices);
-        device.DrawUserPrimitives(PrimitiveType.TriangleList, _vertices, 0, vertices.Count / 3);
+        vertices.CopyTo(buffer);
+        device.DrawUserPrimitives(PrimitiveType.TriangleList, buffer, 0, vertices.Count / 3);
         vertices.Clear();
     }
 
-    /// <summary>Releases the basic effect with the owning model batch.</summary>
-    public void Dispose() => _effect.Dispose();
+    /// <summary>Releases the shader and particle masks with the owning model batch.</summary>
+    public void Dispose()
+    {
+        _atlas?.Dispose();
+        _effect?.Dispose();
+    }
 }

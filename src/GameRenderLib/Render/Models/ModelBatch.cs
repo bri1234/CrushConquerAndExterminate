@@ -41,7 +41,7 @@ internal sealed class ModelBatch : IDisposable
     internal ModelBatch(GraphicsDevice device)
     {
         _device = device;
-        Geometry = new ModelGeometry(device);
+        Geometry = new ModelGeometry();
         _site = new ConstructionSite(Geometry);
         using var resource = typeof(ModelBatch).Assembly.GetManifestResourceStream("Models.mgfxo")!;
         byte[] code = new byte[resource.Length];
@@ -154,7 +154,7 @@ internal sealed class ModelBatch : IDisposable
         }
 
         _pending.Clear();
-        Geometry.Flush(_camera);
+        Geometry.Flush(_device, _camera);
         _flashes.Flush();
     }
 

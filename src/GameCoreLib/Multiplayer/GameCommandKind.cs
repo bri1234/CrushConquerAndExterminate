@@ -45,7 +45,7 @@ public enum GameCommandKind : byte
     /// <summary>Starts reverse construction for an owned operational building.</summary>
     RecycleBuilding,
 
-    /// <summary>Stops one owned mobile unit at its current position.</summary>
+    /// <summary>Stops a mobile unit at its current position or cancels a tower's manual attack.</summary>
     StopMovement,
 
     /// <summary>Pauses one active building upgrade while retaining its progress.</summary>

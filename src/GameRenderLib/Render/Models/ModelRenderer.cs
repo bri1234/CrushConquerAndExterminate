@@ -22,6 +22,7 @@ internal sealed class ModelRenderer : IDisposable
     private Rectangle _area;
     private bool _clearDepth;
     private readonly Dictionary<int, Color> _colors = [];
+    private readonly Dictionary<Guid, Vector3> _repairTargets = [];
     private readonly ConditionalWeakTable<MobileEntity, ModelAnimationController> _animations = new();
     private float _seconds;
     private readonly Texture2D _shadow;
@@ -68,6 +69,7 @@ internal sealed class ModelRenderer : IDisposable
     internal void BeginPass(ModelView view, Rectangle area, GameLevel level, TimeSpan? time, bool airborne = false)
     {
         _seconds = (float)(time?.TotalSeconds ?? 0);
+        _repairTargets.Clear();
         _colors.Clear();
         foreach (GamePlayer player in level.Players)
         {
@@ -117,6 +119,13 @@ internal sealed class ModelRenderer : IDisposable
 
             Vector2 extent = mesh.Calibration.ShadowSize;
             Vector2 offset = mesh.Calibration.Offset;
+            // This pass visits visible models before either the bay or its vehicle can be drawn.
+            if (entity is Vehicle { RepairBayState: RepairBayState.Repairing, RepairBayEntityId: Guid bayId } vehicle)
+            {
+                _repairTargets[bayId] = WorldPoint(EntityRenderer.GetVisualAnchor(vehicle) + offset) +
+                    Vector3.Up * (mesh.Calibration.Top * .85f);
+            }
+
             if (entity is StructureEntity)
             {
                 offset.X = 0;
@@ -192,7 +201,10 @@ internal sealed class ModelRenderer : IDisposable
         }
 
         ConstructionStage stage = ConstructionStage.From(entity);
-        mesh.Pose.Update(entity, _seconds, animation, preview || destruction.HasValue ? 0 : stage.Motion);
+        float time = entity is Building ? BuildingEffectRenderer.LocalTime(entity.Id, _seconds) : _seconds;
+        // The power station's discharge follows the rising half of the coil animation.
+        float poseTime = entity is Building { DefinitionId: 84 } ? time : _seconds;
+        mesh.Pose.Update(entity, poseTime, animation, preview || destruction.HasValue ? 0 : stage.Motion);
         _batch.Add(mesh, entity, world, _colors.GetValueOrDefault(entity.OwnerId, Color.Transparent),
             depthOnly || destruction.HasValue ? null : animation,
             destruction?.Surface ?? stage.ShaderParameters(mesh, origin), destruction);
@@ -204,6 +216,14 @@ internal sealed class ModelRenderer : IDisposable
             }
 
             return true;
+        }
+
+        if (!depthOnly && !preview && entity is Building building)
+        {
+            Vector3? target = building.IsRepairingVehicle && _repairTargets.TryGetValue(building.Id, out Vector3 point)
+                ? point : null;
+            var effects = new BuildingEffectRenderer(Geometry, mesh.Pose, world, time, _view.Quality);
+            effects.Add(building, target);
         }
 
         if (!depthOnly && entity is MobileEntity mobile && animation is not null)

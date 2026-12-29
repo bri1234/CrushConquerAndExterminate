@@ -22,6 +22,7 @@ using GameCoreLib.Buildings;
 using GameCoreLib.Combat;
 using GameCoreLib.Economy;
 using GameCoreLib.Entity;
+using GameCoreLib.Enums;
 using GameCoreLib.Map;
 using GameCoreLib.Multiplayer.Lobby;
 using GameCoreLib.Navigation;
@@ -553,6 +554,21 @@ public sealed partial class LockstepGameState
         return state;
     }
 
+    /// <summary>Checks whether a selected mobile unit or tower can receive a stop command.</summary>
+    /// <param name="playerId">The player issuing the command.</param>
+    /// <param name="unitId">The selected entity identifier.</param>
+    /// <returns>Whether the player owns the entity and can stop it.</returns>
+    public bool CanStopUnit(int playerId, Guid unitId) =>
+        Map.TryGetEntity(unitId, out GameEntity? entity) &&
+        entity.OwnerId == playerId &&
+        entity switch
+        {
+            Tower tower => tower.State == StructureState.Operational && !tower.IsDestroyed,
+            Vehicle { IsDockingAtStructure: true } => false,
+            MobileEntity unit => !unit.IsDormant,
+            _ => false,
+        };
+
     /// <summary>
     /// Determines whether a player command is valid for the current state.
     /// </summary>
@@ -623,11 +639,7 @@ public sealed partial class LockstepGameState
             GameCommandKind.DeployOilExtractor => IsOilExtractorDeploymentCommandValid(command),
             GameCommandKind.DeployHeadquarters => IsHeadquartersDeploymentCommandValid(command),
             GameCommandKind.RecycleBuilding => IsBuildingRecyclingCommandValid(command),
-            GameCommandKind.StopMovement =>
-                Map.TryGetEntity(command.UnitId, out GameEntity? stopEntity) &&
-                stopEntity is MobileEntity stopUnit &&
-                stopUnit.OwnerId == command.PlayerId &&
-                stopUnit is not Vehicle { IsDockingAtStructure: true },
+            GameCommandKind.StopMovement => CanStopUnit(command.PlayerId, command.UnitId),
             GameCommandKind.PauseBuildingUpgrade =>
                 IsPauseBuildingUpgradeCommandValid(command),
             GameCommandKind.AssignTankerTarget => IsTankerTargetCommandValid(command),

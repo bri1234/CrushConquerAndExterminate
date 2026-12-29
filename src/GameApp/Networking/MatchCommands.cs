@@ -125,8 +125,8 @@ internal readonly struct MatchCommands(LocalMatchCommands match, int playerId)
         match.SubmitMoves(playerId, targets);
     }
 
-    /// <summary>Stops movement for the selected owned mobile units.</summary>
-    /// <param name="unitIds">The selected mobile unit identifiers.</param>
+    /// <summary>Stops mobile units and cancels manual tower attacks.</summary>
+    /// <param name="unitIds">The selected mobile unit and tower identifiers.</param>
     internal void SubmitMovementStops(IEnumerable<Guid> unitIds)
     {
         ArgumentNullException.ThrowIfNull(unitIds);

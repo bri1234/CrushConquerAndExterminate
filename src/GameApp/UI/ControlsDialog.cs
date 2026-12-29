@@ -17,7 +17,7 @@ internal sealed class ControlsDialog
         ("Right click / drag", "Deselect or pan"),
         ("Wheel / middle click", "Zoom / reset zoom"),
         ("Ctrl + 0-9 / 0-9", "Assign / recall group"),
-        ("Space", "Stop movement"),
+        ("Space", "Stop movement / cancel tower order"),
         ("U / double click", "Unload selected transports"),
         ("Click selected HQ", "Deploy headquarters"),
         ("Insert + left click", "Select research, then upgrade target"),

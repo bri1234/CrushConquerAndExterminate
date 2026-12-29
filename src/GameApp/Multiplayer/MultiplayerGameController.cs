@@ -976,22 +976,19 @@ internal sealed partial class MultiplayerGameController
     }
 
     /// <summary>
-    /// Stops movement for every selected mobile unit owned by the local player.
+    /// Stops selected units, cancels manual tower attacks and clears producer rally points.
     /// </summary>
-    internal void StopSelectedUnitMovement()
+    internal void StopSelection()
     {
         if (_session?.State is not LockstepGameState state)
         {
             return;
         }
 
-        Guid[] unitIds = state.Map.Entities
-            .OfType<MobileEntity>()
-            .Where(unit =>
-                unit.OwnerId == _session.LocalPlayerId &&
-                _selectedEntityIds.Contains(unit.Id))
-            .Select(unit => unit.Id)
+        Guid[] unitIds = _selectedEntityIds
+            .Where(id => state.CanStopUnit(_session.LocalPlayerId, id))
             .ToArray();
+
         _session.Commands?.SubmitMovementStops(unitIds);
         ClearSelectedProducerRallyPoints();
     }
