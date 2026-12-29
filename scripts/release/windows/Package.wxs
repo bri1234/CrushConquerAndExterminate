@@ -1,0 +1,31 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Crush, Conquer and Exterminate"
+      Manufacturer="CrushConquerAndExterminate contributors"
+      Version="$(ProductVersion)"
+      UpgradeCode="B47E63CD-8CE5-4DF8-8362-4FDCDB02CD52"
+      Scope="perMachine"
+      InstallerVersion="500">
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="CrushConquerAndExterminate">
+        <Files Include="$(PublishDirectory)\**">
+          <Exclude Files="$(PublishDirectory)\GameApp.exe" />
+        </Files>
+        <File Id="GameExecutable" Source="$(PublishDirectory)\GameApp.exe">
+          <Shortcut
+              Id="StartMenuShortcut"
+              Directory="ProgramMenuFolder"
+              Name="Crush, Conquer and Exterminate"
+              Description="Real-time strategy game remake"
+              WorkingDirectory="INSTALLFOLDER" />
+        </File>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Icon Id="GameApp.ico" SourceFile="$(IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="GameApp.ico" />
+  </Package>
+</Wix>

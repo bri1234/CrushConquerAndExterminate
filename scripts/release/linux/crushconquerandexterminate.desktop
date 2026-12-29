@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Crush, Conquer and Exterminate
+Comment=Real-time strategy game remake
+Exec=GameApp
+Icon=crushconquerandexterminate
+Terminal=false
+Categories=Game;StrategyGame;

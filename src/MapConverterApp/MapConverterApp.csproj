@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyTitle>$(Product) - Map Converter</AssemblyTitle>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>../../assets/graphics/ui/icons/Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="README.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Include="../GameToolsUi/*.cs" Link="Ui/%(Filename)%(Extension)" />
+    <Compile Include="../Shared/GameUserPaths.cs" Link="Storage/GameUserPaths.cs" />
+    <PackageReference Include="ImGui.NET" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+    <ProjectReference Include="../GameAssetConversionLib/GameAssetConversionLib.csproj" />
+    <ProjectReference Include="../GameMapGenerationLib/GameMapGenerationLib.csproj" />
+    <ProjectReference Include="../GameRenderLib/GameRenderLib.csproj" />
+  </ItemGroup>
+  <!-- The converter uses the CCE writer but never renders terrain. -->
+  <Target Name="ExcludeTerrainTextures" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+          Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').StartsWith('Terrain'))" />
+    </ItemGroup>
+  </Target>
+</Project>

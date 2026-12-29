@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GameAi.AiBotHelium/GameAi.AiBotHelium.csproj" />
+    <ProjectReference Include="../GameAi.AiBotArgon/GameAi.AiBotArgon.csproj" />
+    <InternalsVisibleTo Include="GameAi.EconomyModel.Validation.Tests" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+    <ProjectReference Include="../GameAi.EconomyModel.Game/GameAi.EconomyModel.Game.csproj" />
+    <ProjectReference Include="../GameAi.EconomyModel.Validation/GameAi.EconomyModel.Validation.csproj" />
+    <ProjectReference Include="../GameAi.AiBotNeon/GameAi.AiBotNeon.csproj" />
+    <ProjectReference Include="../GameRecordingLib/GameRecordingLib.csproj" />
+    <None Update="Configuration/default.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Configuration/headless.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Configuration/strategy.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Configuration/neon-nn1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Configuration/neon-nn1-iteration2.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

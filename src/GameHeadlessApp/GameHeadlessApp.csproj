@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The headless match runner. It drives the deterministic simulation without a
+    window, an audio device, or a network connection, so it must never create a
+    MonoGame game or graphics device. GameRenderLib is referenced only for its
+    original-level import, which produces a GameLevel on the CPU alone, and
+    GameMapGenerationLib for the conversion of singleplayer missions.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameAi.AiBotArgon/GameAi.AiBotArgon.csproj" />
+    <ProjectReference Include="../GameAi.AiBotHelium/GameAi.AiBotHelium.csproj" />
+    <ProjectReference Include="../GameAi.AiBotNeon/GameAi.AiBotNeon.csproj" />
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+    <ProjectReference Include="../GameRenderLib/GameRenderLib.csproj" />
+    <ProjectReference Include="../GameAssetConversionLib/GameAssetConversionLib.csproj" />
+    <ProjectReference Include="../GameMapGenerationLib/GameMapGenerationLib.csproj" />
+    <ProjectReference Include="../GameRecordingLib/GameRecordingLib.csproj" />
+    <ProjectReference Include="../GameReviewLib/GameReviewLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameHeadlessApp.Tests" />
+  </ItemGroup>
+
+</Project>

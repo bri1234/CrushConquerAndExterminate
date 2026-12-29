@@ -1,0 +1,34 @@
+{
+  "Schema": "economy-scenario-1",
+  "Name": "mechanoids-r2000-oil-near",
+  "InitialResources": 2000,
+  "MaximumTicks": 24000,
+  "DecisionIntervalTicks": 10,
+  "MaximumTechnologyLevel": 5,
+  "Buildings": [
+    {
+      "DefinitionId": 74
+    },
+    {
+      "DefinitionId": 89,
+      "Source": 1
+    }
+  ],
+  "Units": {
+    "8": 2
+  },
+  "Sources": [
+    {
+      "Oil": 50000,
+      "TravelTicks": 35
+    },
+    {
+      "Oil": 50000,
+      "TravelTicks": 105
+    },
+    {
+      "Oil": 50000,
+      "TravelTicks": 205
+    }
+  ]
+}

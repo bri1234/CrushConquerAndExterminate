@@ -1,0 +1,7 @@
+{
+  "minimal": { "thinkMs": 2000, "commands": 64, "costPercent": 150, "timePercent": 120 },
+  "low":     { "thinkMs": 1500, "commands": 64, "costPercent": 120, "timePercent": 110 },
+  "normal":  { "thinkMs": 1000, "commands": 64, "costPercent": 100, "timePercent": 100 },
+  "high":    { "thinkMs": 500,  "commands": 64, "costPercent": 90,  "timePercent": 95 },
+  "extreme": { "thinkMs": 250,  "commands": 64, "costPercent": 75,  "timePercent": 85 }
+}

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyTitle>$(Product) - Map Editor</AssemblyTitle>
+    <ApplicationIcon>../../assets/graphics/ui/icons/Icon.ico</ApplicationIcon>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <TieredCompilation>true</TieredCompilation>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="../../assets/models.json" Link="Assets3D/models.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/models/**/*.glb"
+             Link="Assets3D/models/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Include="../GameToolsUi/*.cs" Link="Ui/%(Filename)%(Extension)" />
+    <PackageReference Include="ImGui.NET" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+    <ProjectReference Include="../GameRenderLib/GameRenderLib.csproj" />
+    <ProjectReference Include="../GameDiagnosticsLib/GameDiagnosticsLib.csproj" />
+  </ItemGroup>
+
+</Project>

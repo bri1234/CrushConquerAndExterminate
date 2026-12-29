@@ -1,0 +1,163 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]*.[0-9]*.[0-9]*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  RELEASE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+jobs:
+  validate:
+    name: Validate release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate release tag
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tag must have the form vMAJOR.MINOR.PATCH: $RELEASE_TAG" >&2
+            exit 1
+          fi
+
+  linux:
+    name: Build Linux packages
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install SquashFS tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools
+
+      - name: Build Linux packages
+        shell: bash
+        run: bash scripts/release/build-linux.sh "$GITHUB_WORKSPACE/artifacts/release"
+
+      - name: Upload Linux packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-linux
+          path: |
+            artifacts/release/CrushConquerAndExterminate-Linux-x64.tar.gz
+            artifacts/release/CrushConquerAndExterminate-Linux-x86_64.AppImage
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  windows:
+    name: Build Windows packages
+    needs: validate
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build Windows packages
+        shell: pwsh
+        run: >-
+          ./scripts/release/build-windows.ps1
+          -OutputDirectory "$env:GITHUB_WORKSPACE/artifacts/release"
+          -Version "$env:RELEASE_VERSION"
+
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-windows
+          path: |
+            artifacts/release/CrushConquerAndExterminate-Windows-x64.zip
+            artifacts/release/CrushConquerAndExterminate-Windows-x64.msi
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  macos:
+    name: Build macOS ${{ matrix.architecture }} package
+    needs: validate
+    strategy:
+      matrix:
+        include:
+          - architecture: arm64
+            runner: macos-15
+          - architecture: x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build macOS package
+        shell: bash
+        run: >-
+          bash scripts/release/build-macos.sh
+          "${{ matrix.architecture }}"
+          "$GITHUB_WORKSPACE/artifacts/release"
+          "$RELEASE_VERSION"
+
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-macos-${{ matrix.architecture }}
+          path: artifacts/release/CrushConquerAndExterminate-macOS-${{ matrix.architecture }}-unsigned.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    name: Create draft GitHub Release
+    needs:
+      - linux
+      - windows
+      - macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download platform packages
+        uses: actions/download-artifact@v7
+        with:
+          pattern: release-*
+          path: artifacts/release
+          merge-multiple: true
+
+      - name: Create checksums
+        shell: bash
+        run: bash scripts/release/create-checksums.sh "$GITHUB_WORKSPACE/artifacts/release"
+
+      - name: Create draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$RELEASE_TAG"
+          artifacts/release/*
+          --draft
+          --generate-notes
+          --target "$GITHUB_SHA"

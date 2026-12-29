@@ -1,0 +1,123 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <TieredCompilation>true</TieredCompilation>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/graphics/ui/icons/Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/GameUserPaths.cs" Link="Storage/GameUserPaths.cs" />
+    <Compile Remove="Diagnostics/Terrain/**/*.cs" Condition="'$(Configuration)' != 'Debug'" />
+    <Content Include="../../assets/sounds/**/*.wav" Link="sounds/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/models.json" Link="Assets3D/models.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/models/**/*.glb"
+             Link="Assets3D/models/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../assets/fonts/Roboto-OFL.txt" Link="Content/Roboto-OFL.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Only these independently authored levels are part of the application. -->
+    <BundledMap Include="../../assets/maps/multiplayer/TIDAL REACH.cce" LogicalName="Maps.TIDAL REACH.cce"
+                ApprovedHash="25C9E501BDEBD29DD4EDE4C02AF3B6C615BBDC34076170E79D50CC387AFDD9B8" />
+    <BundledMap Include="../../assets/maps/multiplayer/SUNDER RIDGE.cce" LogicalName="Maps.SUNDER RIDGE.cce"
+                ApprovedHash="AA339822A5D81AF50A81CDCF666D76A9A17B946D400B76E82F138FDC3CAD8F23" />
+    <BundledMap Include="../../assets/maps/multiplayer/IRON ORBIT.cce" LogicalName="Maps.IRON ORBIT.cce"
+                ApprovedHash="CD638E675EE11B1557F1BCADF2801E7C8FA8480C3B092A57C3A61CCD0FF28737" />
+    <BundledMap Include="../../assets/maps/multiplayer/PINE HOLLOW.cce" LogicalName="Maps.PINE HOLLOW.cce"
+                ApprovedHash="3861590AE7DEE4388A58296A50C99AC753FE09B5F20055FEABB69E0D0C6C079F" />
+    <BundledMap Include="../../assets/maps/multiplayer/SALT FLATS.cce" LogicalName="Maps.SALT FLATS.cce"
+                ApprovedHash="0CAC0EE92369E6F59B21DB98A1B6F781B9E30BBFAC7148096823AD4580F94DE0" />
+    <BundledMap Include="../../assets/maps/multiplayer/BRAIDED FORD.cce" LogicalName="Maps.BRAIDED FORD.cce"
+                ApprovedHash="05D6AB4AA56CDDC9DB897E432F62A87440AE3871A78EF69266477E3A998A09F4" />
+    <BundledMap Include="../../assets/maps/multiplayer/MANGROVE KEYS.cce" LogicalName="Maps.MANGROVE KEYS.cce"
+                ApprovedHash="A047A31CA7D55EAE31DA39A4C5110C0FA3C12BEFD7FF40B1F233C0D7C4D12385" />
+    <BundledMap Include="../../assets/maps/multiplayer/FLOODGATE.cce" LogicalName="Maps.FLOODGATE.cce"
+                ApprovedHash="038AA080ABF12AD3F5A33105062A6A32C571277313F9D4CC4057B59532D88016" />
+    <BundledMap Include="../../assets/maps/multiplayer/SCARAB PASS.cce" LogicalName="Maps.SCARAB PASS.cce"
+                ApprovedHash="ECDBF6399F0381520709841C0A28351EE27389818544A6F84D3FA3546DB44743" />
+    <BundledMap Include="../../assets/maps/multiplayer/BROKEN CROWN.cce" LogicalName="Maps.BROKEN CROWN.cce"
+                ApprovedHash="4D9E072A631CCBCEB16BE9D084CC2862DC58C149D890FD3C08F839210EC937EC" />
+    <BundledMap Include="../../assets/maps/multiplayer/RED FAULT.cce" LogicalName="Maps.RED FAULT.cce"
+                ApprovedHash="96EB8F0A883098391331D55F46C1A8C836E252B5FE7021B27B92E1EC0B5567F3" />
+    <BundledMap Include="../../assets/maps/multiplayer/SWITCHYARD.cce" LogicalName="Maps.SWITCHYARD.cce"
+                ApprovedHash="F3E3152176C8A00D1F04CECB8CDCB26AC274483B95276741516158C53F50E9F7" />
+    <BundledMap Include="../../assets/maps/multiplayer/LOCK NINE.cce" LogicalName="Maps.LOCK NINE.cce"
+                ApprovedHash="E9270ED96A351C6362CB1EE526201987959BE4FE42D5B8622C439AA188337C26" />
+    <BundledMap Include="../../assets/maps/multiplayer/BLACK SITE.cce" LogicalName="Maps.BLACK SITE.cce"
+                ApprovedHash="56CE4ED470E2B507795EF41FAC2959BED319A26A3B09BA67DD453E3309A35A24" />
+    <BundledMap Include="../../assets/maps/multiplayer/TWIN LAKES.cce" LogicalName="Maps.TWIN LAKES.cce"
+                ApprovedHash="62DF22C9111FAB541E1CA06318101EDD2696696210F13596B5BFBE31BFF22357" />
+    <BundledMap Include="../../assets/maps/multiplayer/HIGH MEADOW.cce" LogicalName="Maps.HIGH MEADOW.cce"
+                ApprovedHash="DA7B781ACC1A1D1E45C88AB02AF3B4ED92BEEC6BC5DE82165731BC7F259876F5" />
+    <BundledMap Include="../../assets/maps/multiplayer/THORN MAZE.cce" LogicalName="Maps.THORN MAZE.cce"
+                ApprovedHash="38B19EBFF5279D5C304E4F1D4942D22BBD33BB6F1749C634E1C22C0D14DF6090" />
+    <BundledMap Include="../../assets/maps/multiplayer/DUST DEVIL.cce" LogicalName="Maps.DUST DEVIL.cce"
+                ApprovedHash="9AA3632CE01A0C78A4340389F1E3236CFF4DD701BE7FD0DFE14BC2E9C5717F9C" />
+    <BundledMap Include="../../assets/maps/multiplayer/LOST OASIS.cce" LogicalName="Maps.LOST OASIS.cce"
+                ApprovedHash="0795923F292DB79306A1F94681CB18F8A484AFC8ACD880F50643EABD9A915D2E" />
+    <BundledMap Include="../../assets/maps/multiplayer/LONG MARCH.cce" LogicalName="Maps.LONG MARCH.cce"
+                ApprovedHash="A076556DA12771A655C5E604A494BBBADC5D900E29EDB3FBB7C3CE951FD3ED12" />
+    <BundledMap Include="../../assets/maps/multiplayer/REED SOUND.cce" LogicalName="Maps.REED SOUND.cce"
+                ApprovedHash="F3670B4999F5EA290660BF2F09844EDA246BA0B51BE0F15C3D46415D0550FBB3" />
+    <BundledMap Include="../../assets/maps/multiplayer/SPLIT CURRENT.cce" LogicalName="Maps.SPLIT CURRENT.cce"
+                ApprovedHash="BB4B19397BF37860DFE50ED62FED0C3B94D61A2BA6FFAC60870A11AB2430E7F5" />
+    <BundledMap Include="../../assets/maps/multiplayer/COPPER SHELF.cce" LogicalName="Maps.COPPER SHELF.cce"
+                ApprovedHash="F2FC8EA7403E4F0354640FD32BF9B71BBFE53CF58D68A2EB1ACEE525D6F63458" />
+    <BundledMap Include="../../assets/maps/multiplayer/NEEDLE GAP.cce" LogicalName="Maps.NEEDLE GAP.cce"
+                ApprovedHash="D2C24F0DE739CE794AABB788A28EF6D7B32F6E437862F02650C02D565E28CFB3" />
+    <BundledMap Include="../../assets/maps/multiplayer/EAST WHARF.cce" LogicalName="Maps.EAST WHARF.cce"
+                ApprovedHash="30C25BBAAF0C78C4F26505FDC677E7A526FBA9AEC76C710554F93D187BF6607D" />
+    <BundledMap Include="../../assets/maps/multiplayer/OLD FOUNDRY.cce" LogicalName="Maps.OLD FOUNDRY.cce"
+                ApprovedHash="221086272BCB8F82F298D810C76A71EAE6524211572AF0220CDD788B5FDF88E6" />
+    <BundledMap Include="../../assets/maps/multiplayer/FERN VALE.cce" LogicalName="Maps.FERN VALE.cce"
+                ApprovedHash="013FFA7D9BEEBC859B6D629BA51F3D02DF9D83EB765E12423BB61C851B06E465" />
+    <BundledMap Include="../../assets/maps/multiplayer/MOORLAND.cce" LogicalName="Maps.MOORLAND.cce"
+                ApprovedHash="C5B18B543C26FE288FC770E0AD9F83D8815B851C27AEA260C03C632D56668CE6" />
+    <BundledMap Include="../../assets/maps/multiplayer/WADI RUN.cce" LogicalName="Maps.WADI RUN.cce"
+                ApprovedHash="359EDBE970373A3FC4852A190EC9A5894158F5DC07AEB225C845B28396989291" />
+    <BundledMap Include="../../assets/maps/multiplayer/AMBER BASIN.cce" LogicalName="Maps.AMBER BASIN.cce"
+                ApprovedHash="A99EDC92DBFF7F1DD830A830DC6584C9E001ADC5C2F18BCBB07B98394D8722AF" />
+    <EmbeddedResource Include="@(BundledMap)" />
+    <EmbeddedResource Include="../../assets/localization/de.json" LogicalName="Localization.de.json" />
+    <EmbeddedResource Include="../../assets/graphics/ui/icons/Icon.ico">
+      <LogicalName>Icon.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../../assets/graphics/ui/icons/Icon.bmp">
+      <LogicalName>Icon.bmp</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="LiteNetLib" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+    <PackageReference Include="MonoGame.Content.Builder.Task" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GameAi.AiBotArgon/GameAi.AiBotArgon.csproj" />
+    <ProjectReference Include="../GameAi.AiBotHelium/GameAi.AiBotHelium.csproj" />
+    <ProjectReference Include="../GameAi.AiBotNeon/GameAi.AiBotNeon.csproj" />
+    <ProjectReference Include="../GameAi.BuildingPlacement/GameAi.BuildingPlacement.csproj" />
+    <ProjectReference Include="../GameAi.TerrainAnalysis/GameAi.TerrainAnalysis.csproj" />
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+    <ProjectReference Include="../GameRenderLib/GameRenderLib.csproj" />
+    <ProjectReference Include="../GameDiagnosticsLib/GameDiagnosticsLib.csproj" />
+    <ProjectReference Include="../GameRecordingLib/GameRecordingLib.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameApp.Tests" />
+  </ItemGroup>
+  <Target Name="VerifyBundledMaps" BeforeTargets="PrepareForBuild">
+    <GetFileHash Files="@(BundledMap)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="VerifiedBundledMap" />
+    </GetFileHash>
+    <Error Condition="'%(VerifiedBundledMap.FileHash)' != '%(VerifiedBundledMap.ApprovedHash)'"
+           Text="Review the origin of %(VerifiedBundledMap.Identity) before updating its approved checksum." />
+  </Target>
+</Project>

@@ -1,0 +1,13 @@
+{
+  "TrainingSeed": 91315,
+  "TrainingScenarioSeed": 20900101,
+  "ValidationScenarioSeed": 20910101,
+  "FinalScenarioSeed": 20930101,
+  "HiddenUnits": 32,
+  "Epochs": 100,
+  "MaximumTrainingMatches": 256,
+  "MaximumTrainingSeconds": 7200,
+  "TacticalTicks": 2400,
+  "CampTicks": 12000,
+  "OpeningTicks": 60000
+}

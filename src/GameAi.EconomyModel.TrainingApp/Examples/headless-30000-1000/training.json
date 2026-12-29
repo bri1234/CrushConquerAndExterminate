@@ -1,0 +1,238 @@
+{
+  "Samples": 1505,
+  "InitialLoss": 1.0200964234693128,
+  "FinalLoss": 0.08703907821183177,
+  "TrainingFitness": 0.7773371305430947,
+  "Progress": [
+    {
+      "Phase": "reference-seconds",
+      "Iteration": 10,
+      "Value": 17.5611201
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 1,
+      "Value": 0.5143190653398351
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 2,
+      "Value": 0.4134466427366345
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 3,
+      "Value": 0.3391191152745706
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 4,
+      "Value": 0.3057072119146537
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 5,
+      "Value": 0.28889480544303536
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 6,
+      "Value": 0.26708279571340876
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 7,
+      "Value": 0.25803871044085736
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 8,
+      "Value": 0.2795636770897941
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 9,
+      "Value": 0.21823709239900643
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 10,
+      "Value": 0.2082202565585213
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 11,
+      "Value": 0.23850695179279005
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 12,
+      "Value": 0.19781857298502445
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 13,
+      "Value": 0.3178136754142042
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 14,
+      "Value": 0.18155418812461438
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 15,
+      "Value": 0.25293018300483894
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 16,
+      "Value": 0.18965146007202752
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 17,
+      "Value": 0.19294240795179832
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 18,
+      "Value": 0.14426389263966802
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 19,
+      "Value": 0.1399632372986729
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 20,
+      "Value": 0.12873170820735588
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 21,
+      "Value": 0.17819924862367784
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 22,
+      "Value": 0.12030232645950746
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 23,
+      "Value": 0.14814969365133604
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 24,
+      "Value": 0.11780869816278168
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 25,
+      "Value": 0.11257127497241556
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 26,
+      "Value": 0.11476421266639973
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 27,
+      "Value": 0.10022868515621017
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 28,
+      "Value": 0.09541220675626202
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 29,
+      "Value": 0.09109710583664887
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 30,
+      "Value": 0.08703907821183177
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 0,
+      "Value": 0.7141201354008855
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 1,
+      "Value": 0.7221539577859086
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 2,
+      "Value": 0.7257582874466143
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 3,
+      "Value": 0.7338599473324032
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 4,
+      "Value": 0.737026116103768
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 5,
+      "Value": 0.7464467075411456
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 6,
+      "Value": 0.7505075860978798
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 7,
+      "Value": 0.7611956181633862
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 8,
+      "Value": 0.7636959238563442
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 9,
+      "Value": 0.7684535767442366
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 10,
+      "Value": 0.7754195547855189
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 11,
+      "Value": 0.7773371305430947
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 12,
+      "Value": 0.7773371305430947
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 13,
+      "Value": 0.7773371305430947
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 14,
+      "Value": 0.7773371305430947
+    }
+  ]
+}

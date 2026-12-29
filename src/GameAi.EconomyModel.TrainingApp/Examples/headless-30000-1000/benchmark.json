@@ -1,0 +1,115 @@
+{
+  "serial": {
+    "Evaluation": {
+      "Episode": "training-Remnants-1",
+      "Fitness": 0.9152469696969698,
+      "Fulfillment": 1,
+      "MeanFulfillment": 0.7578484848484852,
+      "Income": 12108,
+      "Resources": 8553,
+      "Actions": 51,
+      "Rejections": 0
+    },
+    "Ticks": 30000,
+    "Seconds": 6.29375,
+    "StateHash": 12028398506606991225,
+    "LevelHash": 1807670828605361887,
+    "AiFailures": 0,
+    "Extractors": 1,
+    "Tankers": 2,
+    "Buildings": 6,
+    "MaximumBuildingLevel": 2
+  },
+  "Parallel": [
+    {
+      "Evaluation": {
+        "Episode": "training-Remnants-1",
+        "Fitness": 0.9152469696969698,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.7578484848484852,
+        "Income": 12108,
+        "Resources": 8553,
+        "Actions": 51,
+        "Rejections": 0
+      },
+      "Ticks": 30000,
+      "Seconds": 5.6759627,
+      "StateHash": 12028398506606991225,
+      "LevelHash": 1807670828605361887,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 2,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    },
+    {
+      "Evaluation": {
+        "Episode": "training-Remnants-2",
+        "Fitness": 0.8455916666666666,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.5588333333333333,
+        "Income": 9600,
+        "Resources": 3019,
+        "Actions": 86,
+        "Rejections": 0
+      },
+      "Ticks": 30000,
+      "Seconds": 7.025901,
+      "StateHash": 8215424247153455577,
+      "LevelHash": 5145484583835107055,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 2,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    },
+    {
+      "Evaluation": {
+        "Episode": "training-Remnants-3",
+        "Fitness": 0.8930037037037036,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.6942962962962962,
+        "Income": 8800,
+        "Resources": 5043,
+        "Actions": 60,
+        "Rejections": 0
+      },
+      "Ticks": 30000,
+      "Seconds": 6.1409607,
+      "StateHash": 2317050523912260963,
+      "LevelHash": 1807670828605361887,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 2,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    },
+    {
+      "Evaluation": {
+        "Episode": "training-Remnants-4",
+        "Fitness": 0.8579881481481482,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.5942518518518517,
+        "Income": 11928,
+        "Resources": 4445,
+        "Actions": 97,
+        "Rejections": 0
+      },
+      "Ticks": 30000,
+      "Seconds": 8.1188108,
+      "StateHash": 15173545605588090992,
+      "LevelHash": 1807670828605361887,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 2,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    }
+  ],
+  "ParallelSeconds": 8.1265141,
+  "Workers": 4,
+  "TrainingMatches": 1000,
+  "ComparisonMatches": 38,
+  "EstimatedTotalSeconds": 2435.8796172,
+  "Notes": "Pilot extrapolation; excludes backpropagation and varies with evolving unit counts, pathfinding and contention."
+}

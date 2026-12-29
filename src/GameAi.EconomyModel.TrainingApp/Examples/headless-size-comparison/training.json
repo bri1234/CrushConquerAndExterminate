@@ -1,0 +1,198 @@
+{
+  "Samples": 669,
+  "InitialLoss": 1.2060383490190678,
+  "FinalLoss": 0.12934145836036973,
+  "TrainingFitness": 0.28085424343050985,
+  "Progress": [
+    {
+      "Phase": "reference-seconds",
+      "Iteration": 6,
+      "Value": 6.4783176
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 1,
+      "Value": 0.5321917170487231
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 2,
+      "Value": 0.5210470195922697
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 3,
+      "Value": 0.4129533791618069
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 4,
+      "Value": 0.3179296405048338
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 5,
+      "Value": 0.2444594215027119
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 6,
+      "Value": 0.1868778743345663
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 7,
+      "Value": 0.1743836499541777
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 8,
+      "Value": 0.15892542701013945
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 9,
+      "Value": 0.1539686508051266
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 10,
+      "Value": 0.1802739726679381
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 11,
+      "Value": 0.14383753108381453
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 12,
+      "Value": 0.14616844931390832
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 13,
+      "Value": 0.17684628035828903
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 14,
+      "Value": 0.13279148186619533
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 15,
+      "Value": 0.13193417288034834
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 16,
+      "Value": 0.144162111568062
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 17,
+      "Value": 0.14519154080262384
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 18,
+      "Value": 0.12989216507275034
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 19,
+      "Value": 0.13577030108656718
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 20,
+      "Value": 0.1253380317376161
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 21,
+      "Value": 0.12398326674677687
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 22,
+      "Value": 0.16332217437284513
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 23,
+      "Value": 0.12338225492240187
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 24,
+      "Value": 0.12875616605962975
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 25,
+      "Value": 0.1201656951066282
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 26,
+      "Value": 0.11808837172408615
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 27,
+      "Value": 0.1379303153384654
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 28,
+      "Value": 0.1179872556557501
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 29,
+      "Value": 0.11796289212175257
+    },
+    {
+      "Phase": "imitation-loss",
+      "Iteration": 30,
+      "Value": 0.12934145836036973
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 0,
+      "Value": 0.28085424343050985
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 1,
+      "Value": 0.28085424343050985
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 2,
+      "Value": 0.28085424343050985
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 3,
+      "Value": 0.28085424343050985
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 4,
+      "Value": 0.28085424343050985
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 5,
+      "Value": 0.28085424343050985
+    },
+    {
+      "Phase": "episode-fitness",
+      "Iteration": 6,
+      "Value": 0.28085424343050985
+    }
+  ]
+}

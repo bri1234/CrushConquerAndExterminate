@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Argon depends on the public game-facing AI contract and the shared placement algorithms. -->
+
+  <ItemGroup>
+    <!-- MonoGame value types such as Point appear in the AI support API and do not flow transitively. -->
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameAi.BuildingPlacement/GameAi.BuildingPlacement.csproj" />
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameAi.AiBotArgon.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="AiSettings/argon.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

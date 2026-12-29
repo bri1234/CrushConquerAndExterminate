@@ -1,0 +1,31 @@
+{
+  "Stage": "Registered before all comparison fitting",
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "Control": "Unbalanced original demonstrations and corrections",
+  "Treatment": "Same initial demonstrations; fourfold weight for actor/teacher disagreements in one correction pass, constant sample count per episode",
+  "Architecture": "66 inputs,64 hidden,60 epochs,0 mutation generations",
+  "DevelopmentDecision": {
+    "PairedMeanFitnessTolerance": -0.002,
+    "MeanUrgentMechanoidsDeadlineImprovement": 0.02,
+    "MinimumImprovedSeeds": 2,
+    "MaximumAnySeedUrgentDeadlineRegression": 0.05,
+    "ZeroExecutionFailures": true,
+    "Interpretation": "Promising development direction only; not release acceptance. Report every seed and mean, standard deviation and range. No single historical absolute mean cutoff."
+  },
+  "QualityEntry": "All original per-case/faction/category/execution/recovery validation screens must pass for every treatment seed before any quality assessment. Existing final acceptance and missing-baseline gate unchanged.",
+  "MaximumRollouts": 2500,
+  "MaximumWallSeconds": 5400,
+  "FinalCasesPlayed": 0,
+  "ConfigurationsSha256": {
+    "control-1729.json": "537513533d30b0f9f6cb15d27d85300833da683c8c7e089445e3956cb80babdd",
+    "focused-1729.json": "d896054a8bec01054a1238627c9f452fca6f694cfb3412c31e1d3049191b3741",
+    "control-2718.json": "77982a35490ee3086d9c70bcbd8520fd399d280463b1ffb6bd495cc1ba257751",
+    "focused-2718.json": "a4c7e5bdc608bb0cc0058399dac4cf48fc63895889cc1709293920ac25f8b05e",
+    "control-31415.json": "adfac7a0ba97d409253847c770773d91bb687025d80b12ba0357d6f469a3fc97",
+    "focused-31415.json": "3971123b37e324a1261b257b7e4f4944bfd4e0f4f48705a6ec002012011a673e"
+  }
+}

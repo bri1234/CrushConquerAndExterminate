@@ -1,0 +1,53 @@
+{
+  "Stage": "Registered before calibration or optimization",
+  "RegisteredUtc": "2026-10-30T21:54:56.747622+00:00",
+  "Hypothesis": "A scale calibrated on frozen training decisions can escape the behavioral plateau and improve actual game outcomes without relaxing NN1 constraints.",
+  "Seeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "InputsSha256": {
+    "docs/neon/nn1/iteration6/checkpoints/seed-1729.json": "9f84c8d3d093d9b7cf9482613aeaac96f8fcae06e4f3e8f5cdf90a1c7348fdb9",
+    "docs/neon/nn1/iteration6/checkpoints/seed-2718.json": "29a6a2d8251cfe764313b7e5889cc3d58bcced2ac6a0a58928d64b8b380e71da",
+    "docs/neon/nn1/iteration6/checkpoints/seed-31415.json": "1c1758d1e7e5fae47793f35dc438fe1751d03e180a440b118164ce3a4ff27422"
+  },
+  "Calibration": {
+    "Partition": "training only",
+    "Scales": [
+      0.01,
+      0.04,
+      0.08,
+      0.16,
+      0.32,
+      0.64
+    ],
+    "DirectionsPerScale": 4,
+    "Directions": "Identical seeded Gaussian directions at each scale, matching optimizer generation one; all weights perturbed.",
+    "Selection": "Choose the smallest scale whose pooled changed-choice rate among multi-candidate decisions is at least 0.01 and at most 0.15, and for which at least two seeds have a positive changed-choice rate. If none qualifies, stop after calibration; do not fit or expand the search.",
+    "FinalAndValidationCasesPlayed": 0
+  },
+  "Optimization": {
+    "Generations": 2,
+    "Population": 4,
+    "WorkersPerSeed": 2,
+    "MutationScale": "Selected solely by the registered calibration rule",
+    "Comparison": "Paired against the unchanged initial checkpoints; same reference objective and NN1 screens as iteration 6."
+  },
+  "DevelopmentDecision": {
+    "MinimumPairedMeanValidationImprovement": 0.001,
+    "MinimumImprovedSeeds": 2,
+    "AllSelectedConstraintsPass": true,
+    "ZeroExecutionFailures": true,
+    "AllSavedCheckpointReplaysMatch": true
+  },
+  "MaximumRollouts": 1836,
+  "MaximumWallSeconds": 5400,
+  "FinalCasesPlayed": 0,
+  "NN1Acceptance": "Unchanged; development calibration/selection is not final acceptance and does not replace the missing archived comparison.",
+  "InitialConfigurationsSha256": {
+    "seed-1729.json": "c99b9aec424774c2864c309a1e4b578f1f6dc4b16185e5d97cab22baf35a7e7d",
+    "seed-2718.json": "82a6c03fabcd7b237030322e7d91975c3a23b8a7822bd0769446d4743fd3d384",
+    "seed-31415.json": "f09111744153bc84c5e1c38bc3e0a1867af1e2563d3a2e0fc584ead09f615bb7"
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "Stage": "Registered before intervention execution",
+ "Cases": "Mechanoids saving-urgent training and validation only",
+ "Models": ["iteration3 control", "iteration3 balanced"],
+ "Variants": ["reference", "neural", "identity", "first disagreement before 15000", "teacher disagreements before 6000", "teacher disagreements before 10000", "teacher disagreements before 15000"],
+ "MaximumRollouts": 28,
+ "Purpose": "Measure causal effects of early choices; interventions are diagnostic and never deployed or counted as neural quality",
+ "FinalCasesPlayed": 0
+}

@@ -1,0 +1,87 @@
+{
+  "Stage": "Registered before collection or fitting",
+  "RegisteredUtc": "2026-10-30T22:49:13.144193+00:00",
+  "Seeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "InitialModelsSha256": {
+    "1729": "f7313947877e1851636953c88e014b8861194d83196e271e606deb72b38f694b",
+    "2718": "9e67bb85c2e344bd95b4c0dbb3e3e8bf91f99a66ee17461778264e29944e8120",
+    "31415": "1c1758d1e7e5fae47793f35dc438fe1751d03e180a440b118164ce3a4ff27422"
+  },
+  "Counterexamples": {
+    "1729": {
+      "WeightsHash": "7AF7029622D33FA09E6AEABEE993A4DAE52899EB9211E786AC5E3175103E64F9",
+      "ModelSha256": "a674ea0c81548b2da9836c2b1636a474acce76a6ebe32446e1c1f4406f21ffc3"
+    },
+    "2718": {
+      "WeightsHash": "C5F8EA2A44D2D3FCF89E63BEEDC771304D81199CB143DEE5BA0306255323B6CC",
+      "ModelSha256": "788c34c21146299269bfb6508c8acf9bf0ceae0bd365874b3f20510bdb7aa6cd"
+    },
+    "31415": {
+      "WeightsHash": "AB1CA3295A5D6C8338786668F24C23D503596EA8DF15FDBA246F0FE46F752311",
+      "ModelSha256": "4850a5a06a6b9d54f5b3b112d1844ad5b92fa41c3db1723af2d85fb782f3b450"
+    }
+  },
+  "ConfigurationsSha256": {
+    "finetune-1729.json": "9af3e5e1c048d5d25f13d8ba58f1ced43acd918b0f8af340cf3dbb5969c425e6",
+    "finetune-2718.json": "6929126307c529edb1a6c342fdd3f2a6d3f793b104cf5e44902bf86ee5aac2a1",
+    "finetune-31415.json": "38ca8f70820564c2b276a191e2fbeab10107cf880bb539ecbb653b7e3fc8bc56"
+  },
+  "Fitting": {
+    "WarmStart": true,
+    "Epochs": 5,
+    "LearningRate": 0.001,
+    "Replay": "Actual initial-model choices on the 36 canonical training cases, never teacher replacements.",
+    "Corrections": "Reference labels on the four registered stress cases, on both initial-model and frozen counterexample trajectories. Teacher never drives these trajectories.",
+    "Sampling": "Three replay examples per correction example, shuffled cycles covering every original example at least once; fixed before fitting.",
+    "CheckpointSelection": "One fixed final fit; no epoch selection or hyperparameter retries."
+  },
+  "EntryChecks": {
+    "MinimumReplayAgreement": 0.99,
+    "MinimumStressMistakeReductionFraction": 0.25,
+    "AllTrainingAndValidationConstraintsPass": true,
+    "MaximumSingleSeedValidationRegression": 0.002,
+    "MeanValidationRegressionTolerance": 0.0002,
+    "ZeroExecutionFailures": true,
+    "AllSavedReplaysMatch": true,
+    "Otherwise": "Stop after qualification; retain initial checkpoints and report the failed criteria without another fit.",
+    "ZeroInitialStressMistakes": "Require zero final mistakes; report reduction as 1 when both counts are zero."
+  },
+  "Calibration": {
+    "Scales": [
+      0.01,
+      0.04,
+      0.08,
+      0.16,
+      0.32,
+      0.64
+    ],
+    "DirectionsPerScale": 4,
+    "Rule": "Smallest shared scale with pooled changed-choice rate in [0.01,0.15] separately in each arm, and changes in at least two seeds per arm; training only. Stop if none qualifies."
+  },
+  "Comparison": {
+    "Control": "Iteration-7 selected checkpoints",
+    "Treatment": "Fixed finetuned checkpoints",
+    "Training": "Same 40 augmented training cases in both arms",
+    "Generations": 1,
+    "Population": 4,
+    "Workers": 1,
+    "MutationScale": "Shared calibrated scale",
+    "ValidationAndFinal": "Unchanged; final cases never played"
+  },
+  "DevelopmentDecision": {
+    "MinimumMeanTreatmentMinusControlValidation": 0.001,
+    "MinimumImprovedSeeds": 2,
+    "MaximumSingleSeedRegression": 0.002,
+    "AllSelectedConstraintsPass": true,
+    "ZeroExecutionFailures": true,
+    "AllSavedReplaysMatch": true
+  },
+  "MaximumRollouts": 3600,
+  "MaximumWallSeconds": 5400,
+  "FinalCasesPlayed": 0,
+  "NN1Acceptance": "Unchanged; this development study cannot establish independent final quality or replace the missing archived comparison."
+}

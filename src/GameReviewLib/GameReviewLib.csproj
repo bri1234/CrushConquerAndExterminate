@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Evaluates recorded matches against configured thresholds and
+    aggregates many reviews into a summary. It only reads recordings, so recordings
+    can be evaluated again with other thresholds without simulating anything.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameRecordingLib/GameRecordingLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameReviewLib.Tests" />
+  </ItemGroup>
+
+</Project>

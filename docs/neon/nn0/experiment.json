@@ -1,0 +1,82 @@
+{
+  "Format": "neon-nn0-experiment-1",
+  "Scope": "Baseline and diagnosis only; no fitting, selection or promotion",
+  "Revision": "e4f9ac1cf82008f4b91cad0ce58ad7d9d38c1c60",
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "ScenarioSeed": 20261011,
+  "Partitions": {
+    "Training": {
+      "MapFamily": 0,
+      "SeedOffset": 0
+    },
+    "Validation": {
+      "MapFamily": 1,
+      "SeedOffset": 1000000
+    },
+    "FinalTest": {
+      "MapFamily": 2,
+      "SeedOffset": 2000000
+    }
+  },
+  "DiagnosticPartitions": [
+    "training"
+  ],
+  "FinalTestsRunInNN0": false,
+  "QualityAcceptance": {
+    "StrategyConfiguration": "src/GameAi.EconomyModel.TrainingApp/Configuration/strategy.json",
+    "MinimumMeanImprovement": 0.005,
+    "MaximumCaseRegression": 0.05,
+    "MaximumGroupRegression": 0.02,
+    "MaximumFirstIncomeDelayTicks": 1200,
+    "TrainingSeedsRequired": 3,
+    "ExecutionIssuesMustBeExplained": true,
+    "FinalTestsDoNotSelect": true
+  },
+  "Budgets": {
+    "Workers": 1,
+    "NN0MaximumDiagnosticRollouts": 24,
+    "NN0MaximumTicksPerRollout": 24000,
+    "NN0MaximumWallSeconds": 1800,
+    "FutureQualityBudget": "Measure rollout throughput before registering each milestone run; no automatic large training",
+    "InferenceTarget": {
+      "SteadyP99Milliseconds": 20,
+      "SteadyMaxMilliseconds": 100,
+      "PreparationMeasuredSeparately": true,
+      "DecisionCadence": "Player skill profile",
+      "Commands": "Player skill profile",
+      "RuntimeCutoffUsedForDecisions": false
+    }
+  },
+  "Metrics": [
+    "state hash",
+    "command trace",
+    "model/catalog hashes",
+    "first income tick",
+    "earned income",
+    "external per-goal progress",
+    "losses applied",
+    "execution feedback reason",
+    "income after infrastructure replacement",
+    "steady decision p50/p95/p99/max",
+    "ticks per second"
+  ],
+  "Opponents": {
+    "Argon": "frozen baseline-runtime at recorded revision; no concurrent worktree changes",
+    "Helium": "same frozen runtime; omniscient",
+    "Passive": "synthetic diagnosis"
+  },
+  "Regressions": [
+    "technology-Remnants",
+    "technology-Ashborn",
+    "mixed-army-Remnants",
+    "mixed-army-Ashborn",
+    "recovery-Mechanoids",
+    "replacement-Mechanoids",
+    "growth-Mechanoids"
+  ],
+  "MissingArchivedStrategyArtifacts": "Not found in the main worktree training-runs; regenerate training-partition scenarios from the documented default ScenarioSeed. Do not label these as exact archived model replays."
+}

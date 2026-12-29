@@ -1,0 +1,80 @@
+{
+  "Format": "neon-nn1-experiment-1",
+  "Stage": "Registered before quality fitting/final tests; development uses training/validation only",
+  "BaseRevision": "e4f9ac1cf82008f4b91cad0ce58ad7d9d38c1c60",
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "ScenarioSeed": 20261011,
+  "Configuration": "src/GameAi.EconomyModel.TrainingApp/Configuration/neon-nn1.json",
+  "ConfigurationSha256": "c8a4547db3658658131addc56007d7b700303264ab68794126f06e18484d7873",
+  "Partitions": {
+    "Training": {
+      "MapFamily": 0,
+      "SeedOffset": 0,
+      "CasesPerFaction": 12
+    },
+    "Validation": {
+      "MapFamily": 1,
+      "SeedOffset": 1000000,
+      "CasesPerFaction": 12
+    },
+    "FinalTest": {
+      "MapFamily": 2,
+      "SeedOffset": 2000000,
+      "CasesPerFaction": 12
+    }
+  },
+  "Categories": [
+    "opening",
+    "sustained",
+    "mixed-technology",
+    "expansion-scarcity",
+    "recovery",
+    "saving-urgent",
+    "pause-saturation",
+    "extractor-recovery",
+    "producer-recovery",
+    "research-recovery",
+    "depletion",
+    "useful-tankers"
+  ],
+  "Acceptance": {
+    "MinimumMeanImprovement": 0.005,
+    "MaximumCaseRegression": 0.05,
+    "MaximumGoalOrDeadlineRegression": 0.05,
+    "MaximumFactionOrCategoryMeanRegression": 0.02,
+    "MaximumFirstIncomeDelayTicks": 1200,
+    "NoExecutionFailures": true,
+    "ActualLossesAndNewOperationalReplacements": true,
+    "PostReplacementIncome": true,
+    "PostInfrastructureReplacementRequestedOutput": true,
+    "NaturalExhaustionAndFreshOilDeliveredFromReplacementSource": true,
+    "AllFactionsAndCategories": true,
+    "ExactSavedModelReplay": true,
+    "ExistingBaselineDependentGatesRetained": true,
+    "FinalTestsNeverSelect": true
+  },
+  "Budgets": {
+    "Workers": 1,
+    "QualityMaximumRollouts": 3100,
+    "QualityMaximumWallSeconds": 21600,
+    "DevelopmentMaximumRollouts": 300,
+    "DevelopmentMaximumWallSeconds": 3600,
+    "Estimate": "With two correction passes: up to 3024 rollouts across three seeds including exact final replay, at about 4.7 reference seconds per match about 4 hours plus fitting; allow 6 hours for changing unit counts and contention."
+  },
+  "ArchivedBaseline": {
+    "Status": "Current catalog rejected; do not rewrite model metadata or silently fall back",
+    "Evidence": "docs/neon/nn0/baseline-summary.json",
+    "NumericComparison": "Unavailable unless a justified compatible checkpoint exists; missing comparison cannot count as a passed baseline gate."
+  },
+  "Promotion": "No automatic default promotion; freeze only accepted economic checkpoints before NN2.",
+  "DevelopmentAdaptation": {
+    "Reason": "Plain imitation validation mean 0.729563 and severe scarcity regressions; training/validation only, no final outcomes inspected.",
+    "Change": "Two teacher-correction passes on actor-visited training states; no inference override, unchanged architecture and acceptance margins.",
+    "PipelineEvidence": "training-runs/neon-nn1-20261030-corrections-smoke",
+    "OriginalRegistrationArchive": "training-runs/neon-nn1-20261030-development/quality-registration-initial.json"
+  }
+}

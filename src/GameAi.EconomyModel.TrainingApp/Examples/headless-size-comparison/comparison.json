@@ -1,0 +1,100 @@
+{
+  "Format": "headless-economy-size-comparison-1",
+  "Environment": "GameCoreLib.Headless.HeadlessMatch",
+  "BaselineReport": "../headless-pilot/report.json",
+  "LargeReport": "report.json",
+  "ScenarioSeed": 20261009,
+  "TrainingSeed": 1729,
+  "TrainingCases": 6,
+  "HeldOutCases": 6,
+  "TicksPerMatch": 12000,
+  "TrainingMatchesPerSize": 228,
+  "FinalComparisonMatchesPerSize": 30,
+  "OnlyChangedSetting": "Training.HiddenUnits: 294 -> 588",
+  "IdenticalEpisodes": true,
+  "IdenticalCatalogs": true,
+  "IdenticalRuntimeAssemblies": true,
+  "IdenticalReferenceResults": true,
+  "SavedLargeModelReloadMatches": true,
+  "Runtime": "10.0.9",
+  "ProcessorCount": 4,
+  "Workers": 4,
+  "ReferenceHeldOutFitness": 0.1711510974132001,
+  "Small": {
+    "ParameterCount": 9996,
+    "HiddenUnits": 294,
+    "TrainingSeconds": 88.2894556,
+    "TotalSeconds": 98.2512867,
+    "HeldOutFitness": 0.19915043099470522,
+    "HeldOutFinalFulfillment": 0.22113047010556272,
+    "HeldOutMeanFulfillment": 0.13541624843796238,
+    "HeldOutIncome": 1763.3333333333333,
+    "ImitationFinalLoss": 0.11052450751044754,
+    "TrainingFitness": 0.3004862321048438,
+    "SelectedEqualsImitation": false
+  },
+  "Large": {
+    "ParameterCount": 19992,
+    "HiddenUnits": 588,
+    "TrainingSeconds": 98.9797556,
+    "TotalSeconds": 106.6499169,
+    "HeldOutFitness": 0.19483370071507763,
+    "HeldOutFinalFulfillment": 0.21500587194571347,
+    "HeldOutMeanFulfillment": 0.1336895366912972,
+    "HeldOutIncome": 1760,
+    "ImitationFinalLoss": 0.12934145836036973,
+    "TrainingFitness": 0.28085424343050985,
+    "SelectedEqualsImitation": true
+  },
+  "FitnessDelta": -0.00431673027962759,
+  "FitnessRelativeChange": -0.021675726525253455,
+  "LargeRelativeToReference": 0.13837248875303443,
+  "LargeBetter": 0,
+  "Ties": 4,
+  "LargeWorse": 2,
+  "HeldOutEpisodes": [
+    {
+      "Episode": "held-out-Remnants-1",
+      "Reference": 0.10421937171168688,
+      "Small": 0.10421937171168688,
+      "Large": 0.09235915665792349,
+      "LargeMinusSmall": -0.01186021505376339
+    },
+    {
+      "Episode": "held-out-Remnants-2",
+      "Reference": 0.09026315809887286,
+      "Small": 0.09680676114899195,
+      "Large": 0.08276659452498966,
+      "LargeMinusSmall": -0.014040166624002287
+    },
+    {
+      "Episode": "held-out-Ashborn-1",
+      "Reference": 0.2885018049951815,
+      "Small": 0.3642623413936489,
+      "Large": 0.3642623413936489,
+      "LargeMinusSmall": 0.0
+    },
+    {
+      "Episode": "held-out-Ashborn-2",
+      "Reference": 0.41874550058133686,
+      "Small": 0.4907535650974665,
+      "Large": 0.4907535650974665,
+      "LargeMinusSmall": 0.0
+    },
+    {
+      "Episode": "held-out-Mechanoids-1",
+      "Reference": 0.07387486656881717,
+      "Small": 0.0766793537483043,
+      "Large": 0.0766793537483043,
+      "LargeMinusSmall": 0.0
+    },
+    {
+      "Episode": "held-out-Mechanoids-2",
+      "Reference": 0.05130188252330525,
+      "Small": 0.06218119286813287,
+      "Large": 0.06218119286813287,
+      "LargeMinusSmall": 0.0
+    }
+  ],
+  "Limits": "One learning seed; six previously exposed held-out economic exercises; passive opponent; fixed learning recipe and match budget; timings from separate runs."
+}

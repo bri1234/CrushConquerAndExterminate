@@ -1,0 +1,165 @@
+
+#----------------------------- Global Properties ----------------------------#
+
+/outputDir:bin/$(Platform)
+/intermediateDir:obj/$(Platform)
+/platform:DesktopGL
+/config:
+/profile:Reach
+/compress:False
+
+#-------------------------------- References --------------------------------#
+
+
+#---------------------------------- Content ---------------------------------#
+
+#begin ../../../assets/fonts/DefaultFont.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/build:../../../assets/fonts/DefaultFont.spritefont;DefaultFont.spritefont
+
+#begin ../../../assets/fonts/ResourceFont.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/build:../../../assets/fonts/ResourceFont.spritefont;ResourceFont.spritefont
+
+#begin ../../../assets/graphics/ui/menus/IndustrialBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/menus/IndustrialBackground.png;IndustrialBackground.png
+
+#begin ../../../assets/graphics/ui/sidebar/RemnantsIcons.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/sidebar/RemnantsIcons.png;Sidebar/RemnantsIcons.png
+
+#begin ../../../assets/graphics/ui/sidebar/AshbornIcons.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/sidebar/AshbornIcons.png;Sidebar/AshbornIcons.png
+
+#begin ../../../assets/graphics/ui/sidebar/MechanoidsIcons.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/sidebar/MechanoidsIcons.png;Sidebar/MechanoidsIcons.png
+
+#begin ../../../assets/graphics/ui/icons/MapCursors.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/icons/MapCursors.png;MapCursors.png
+
+#begin ../../../assets/graphics/ui/sidebar/RemnantsBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/sidebar/RemnantsBackground.png;Sidebar/RemnantsBackground.png
+
+#begin ../../../assets/graphics/ui/sidebar/AshbornBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/sidebar/AshbornBackground.png;Sidebar/AshbornBackground.png
+
+#begin ../../../assets/graphics/ui/sidebar/MechanoidsBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=True
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../../assets/graphics/ui/sidebar/MechanoidsBackground.png;Sidebar/MechanoidsBackground.png
+
+#begin ../../../assets/music/music1.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music1.mp3;music/music1.mp3
+
+#begin ../../../assets/music/music2.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music2.mp3;music/music2.mp3
+
+#begin ../../../assets/music/music3.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music3.mp3;music/music3.mp3
+
+#begin ../../../assets/music/music4.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music4.mp3;music/music4.mp3
+
+#begin ../../../assets/music/music5.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music5.mp3;music/music5.mp3
+
+#begin ../../../assets/music/music6.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music6.mp3;music/music6.mp3
+
+#begin ../../../assets/music/music7.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music7.mp3;music/music7.mp3
+
+#begin ../../../assets/music/music8.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music8.mp3;music/music8.mp3
+
+#begin ../../../assets/music/music9.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/build:../../../assets/music/music9.mp3;music/music9.mp3

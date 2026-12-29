@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/GameAi.AiBotArgon/GameAi.AiBotArgon.csproj" />
+    <ProjectReference Include="../../src/GameAi.AiBotHelium/GameAi.AiBotHelium.csproj" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+  </ItemGroup>
+</Project>

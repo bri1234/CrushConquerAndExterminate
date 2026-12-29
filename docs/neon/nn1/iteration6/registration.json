@@ -1,0 +1,45 @@
+{
+  "Stage": "Registered before optimization",
+  "RegisteredUtc": "2026-10-30T21:30:46.398102+00:00",
+  "Hypothesis": "Small bounded weight mutations can improve actual economic outcomes beyond the frozen imitation checkpoints while preserving all NN1 development constraints.",
+  "Seeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "InputsSha256": {
+    "docs/neon/nn1/iteration5/checkpoints/context-1729.json": "9f84c8d3d093d9b7cf9482613aeaac96f8fcae06e4f3e8f5cdf90a1c7348fdb9",
+    "docs/neon/nn1/iteration5/checkpoints/context-2718.json": "29a6a2d8251cfe764313b7e5889cc3d58bcced2ac6a0a58928d64b8b380e71da",
+    "docs/neon/nn1/iteration5/checkpoints/context-31415.json": "1c1758d1e7e5fae47793f35dc438fe1751d03e180a440b118164ce3a4ff27422"
+  },
+  "ConfigurationsSha256": {
+    "seed-1729.json": "ec6b056f69fec01d916b763158b94914519251160158c2e1a038a4de4a9c96d1",
+    "seed-2718.json": "bfce3f7c162088e1c8fd35dfea98cf9516f29231400f20e88dca08a08da5db15",
+    "seed-31415.json": "dee515b1edc32c26822eb87c7e904205acaf44981786cf125b7ca1248abad275"
+  },
+  "Architecture": {
+    "Inputs": 69,
+    "HiddenUnits": 64,
+    "Parameters": 4544
+  },
+  "ImitationFitted": false,
+  "Optimizer": {
+    "Generations": 4,
+    "Population": 4,
+    "MutationScale": 0.01,
+    "WorkersPerSeed": 2,
+    "Selection": "Training fitness among candidates passing unchanged NN1 screens; validation selects strictly improving eligible generation winners and retains the starting model on ties."
+  },
+  "DevelopmentDecision": {
+    "MinimumPairedMeanValidationImprovement": 0.001,
+    "MinimumImprovedSeeds": 2,
+    "AllSelectedTrainingAndValidationConstraintsPass": true,
+    "ZeroExecutionFailures": true,
+    "AllSavedCheckpointReplaysMatch": true
+  },
+  "MaximumRollouts": 2808,
+  "MaximumWallSeconds": 5400,
+  "FinalCasesPlayed": 0,
+  "NN1Acceptance": "Unchanged: final reference improvement >0.005, all quality screens and a valid archived comparison. This development study cannot accept NN1.",
+  "ValidationCaveat": "Validation is used for selection; reported gains are development evidence, not independent generalization estimates."
+}

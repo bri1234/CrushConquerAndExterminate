@@ -1,0 +1,13 @@
+{
+  "Schema": "economy-objective-1",
+  "Objective": {
+    "Requirements": [],
+    "Terms": [
+      {
+        "Measure": "Income",
+        "Weight": 1
+      }
+    ],
+    "Aggregate": "Mean"
+  }
+}

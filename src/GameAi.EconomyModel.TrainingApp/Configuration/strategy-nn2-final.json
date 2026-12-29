@@ -1,0 +1,27 @@
+{
+  "ScenarioSeed": 20261031,
+  "CasesPerFaction": 8,
+  "MaximumTicks": 24000,
+  "DecisionIntervalTicks": 40,
+  "MaximumSamplesPerStrategy": 128,
+  "Acceptance": {
+    "MinimumMeanImprovement": 0.005,
+    "MaximumCaseRegression": 0.05,
+    "MaximumGroupRegression": 0.02,
+    "MaximumFirstIncomeDelayTicks": 1200
+  },
+  "Training": {
+    "Seed": 1729,
+    "HiddenUnits": 32,
+    "Epochs": 60,
+    "LearningRate": 0.02,
+    "Generations": 1,
+    "Population": 4,
+    "MutationScale": 0.08,
+    "Workers": 4
+  },
+  "MaximumTrainingMatches": 256,
+  "MaximumTrainingSeconds": 7200,
+  "FinalScenarioSeed": 20301031,
+  "FundCapabilityExercises": true
+}

@@ -1,0 +1,27 @@
+{
+  "Schema": "economy-scenario-1",
+  "Name": "mechanoids-camp-variant1",
+  "InitialResources": 5000,
+  "MaximumTicks": 40000,
+  "DecisionIntervalTicks": 10,
+  "MaximumTechnologyLevel": 5,
+  "Buildings": [
+    {
+      "DefinitionId": 74
+    },
+    {
+      "DefinitionId": 89,
+      "Source": 1
+    }
+  ],
+  "Sources": [
+    {
+      "Oil": 100000,
+      "TravelTicks": 35
+    },
+    {
+      "Oil": 100000,
+      "TravelTicks": 85
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<Project>
+
+  <!--
+    Central build configuration shared by every project in this repository.
+    Individual projects only declare what actually differs from these defaults.
+  -->
+  <PropertyGroup>
+    <Product>Crush, Conquer and Exterminate</Product>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>

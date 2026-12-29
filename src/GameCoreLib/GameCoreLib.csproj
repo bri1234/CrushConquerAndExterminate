@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The deterministic simulation and its persisted data formats. This project
+    uses MonoGame value types such as Point and Rectangle, but must never
+    reference a graphics device; everything that draws lives in GameRenderLib.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameAssetFormatsLib/GameAssetFormatsLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameCoreLib.Tests" />
+    <InternalsVisibleTo Include="GameSpriteExportApp" />
+    <InternalsVisibleTo Include="GameAi.AiBotArgon.Tests" />
+    <InternalsVisibleTo Include="GameAi.AiBotHelium.Tests" />
+    <InternalsVisibleTo Include="GameAi.AiBotNeon.Tests" />
+    <InternalsVisibleTo Include="GameAi.EconomyModel.Validation" />
+    <InternalsVisibleTo Include="GameRenderLib" />
+    <InternalsVisibleTo Include="GameApp" />
+    <InternalsVisibleTo Include="BundledMaps" />
+    <InternalsVisibleTo Include="ArgonBenchmark" />
+    <InternalsVisibleTo Include="CompareMatches" />
+    <InternalsVisibleTo Include="GameApp.Tests" />
+    <InternalsVisibleTo Include="GameMapGenerationLib" />
+    <InternalsVisibleTo Include="GameMapGenerationLib.Tests" />
+    <InternalsVisibleTo Include="MapEditorApp" />
+    <InternalsVisibleTo Include="GameRecordingLib" />
+    <InternalsVisibleTo Include="GameReviewLib" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,258 @@
+[
+  {
+    "Episode": {
+      "Name": "training-Remnants-1",
+      "Faction": "Remnants",
+      "Seed": 20261009,
+      "Resources": 6595,
+      "UnitTarget": 44,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 11,
+      "Obstacles": true,
+      "ReverseStart": true,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "155BE70587586CBB82326F6041DE59EB7605DEBEB0B779832A17980BF559B1C6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Remnants-2",
+      "Faction": "Remnants",
+      "Seed": 20261011,
+      "Resources": 6819,
+      "UnitTarget": 80,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 8,
+      "Obstacles": false,
+      "ReverseStart": true,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "155BE70587586CBB82326F6041DE59EB7605DEBEB0B779832A17980BF559B1C6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Remnants-3",
+      "Faction": "Remnants",
+      "Seed": 20261013,
+      "Resources": 7043,
+      "UnitTarget": 54,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 10,
+      "Obstacles": true,
+      "ReverseStart": true,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "155BE70587586CBB82326F6041DE59EB7605DEBEB0B779832A17980BF559B1C6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Remnants-4",
+      "Faction": "Remnants",
+      "Seed": 20261015,
+      "Resources": 7267,
+      "UnitTarget": 90,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 12,
+      "Obstacles": true,
+      "ReverseStart": true,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "155BE70587586CBB82326F6041DE59EB7605DEBEB0B779832A17980BF559B1C6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Ashborn-1",
+      "Faction": "Ashborn",
+      "Seed": 20262009,
+      "Resources": 3721,
+      "UnitTarget": 69,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 11,
+      "Obstacles": false,
+      "ReverseStart": false,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "A31C8D8AA26407E04B7B5AA8CC55A10C7F94CB19C9CD3F77BC82123ABCF233E6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Ashborn-2",
+      "Faction": "Ashborn",
+      "Seed": 20262011,
+      "Resources": 3945,
+      "UnitTarget": 44,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 8,
+      "Obstacles": true,
+      "ReverseStart": false,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "A31C8D8AA26407E04B7B5AA8CC55A10C7F94CB19C9CD3F77BC82123ABCF233E6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Ashborn-3",
+      "Faction": "Ashborn",
+      "Seed": 20262013,
+      "Resources": 4169,
+      "UnitTarget": 80,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 10,
+      "Obstacles": true,
+      "ReverseStart": false,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "A31C8D8AA26407E04B7B5AA8CC55A10C7F94CB19C9CD3F77BC82123ABCF233E6"
+  },
+  {
+    "Episode": {
+      "Name": "training-Mechanoids-1",
+      "Faction": "Mechanoids",
+      "Seed": 20263009,
+      "Resources": 5847,
+      "UnitTarget": 95,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 11,
+      "Obstacles": true,
+      "ReverseStart": true,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "550E99A4E4CE9CE0C8F02AFFACAE0FC31A9EABB9A86B97648C6B58C791C09EAE"
+  },
+  {
+    "Episode": {
+      "Name": "training-Mechanoids-2",
+      "Faction": "Mechanoids",
+      "Seed": 20263011,
+      "Resources": 6072,
+      "UnitTarget": 70,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 8,
+      "Obstacles": false,
+      "ReverseStart": true,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "550E99A4E4CE9CE0C8F02AFFACAE0FC31A9EABB9A86B97648C6B58C791C09EAE"
+  },
+  {
+    "Episode": {
+      "Name": "training-Mechanoids-3",
+      "Faction": "Mechanoids",
+      "Seed": 20263013,
+      "Resources": 6296,
+      "UnitTarget": 44,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 10,
+      "Obstacles": false,
+      "ReverseStart": true,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "550E99A4E4CE9CE0C8F02AFFACAE0FC31A9EABB9A86B97648C6B58C791C09EAE"
+  },
+  {
+    "Episode": {
+      "Name": "held-out-Remnants-1",
+      "Faction": "Remnants",
+      "Seed": 20261010,
+      "Resources": 4206,
+      "UnitTarget": 62,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 10,
+      "Obstacles": true,
+      "ReverseStart": false,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "155BE70587586CBB82326F6041DE59EB7605DEBEB0B779832A17980BF559B1C6"
+  },
+  {
+    "Episode": {
+      "Name": "held-out-Remnants-2",
+      "Faction": "Remnants",
+      "Seed": 20261012,
+      "Resources": 4430,
+      "UnitTarget": 97,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 12,
+      "Obstacles": false,
+      "ReverseStart": false,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "155BE70587586CBB82326F6041DE59EB7605DEBEB0B779832A17980BF559B1C6"
+  },
+  {
+    "Episode": {
+      "Name": "held-out-Ashborn-1",
+      "Faction": "Ashborn",
+      "Seed": 20262010,
+      "Resources": 6333,
+      "UnitTarget": 87,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 10,
+      "Obstacles": false,
+      "ReverseStart": true,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "A31C8D8AA26407E04B7B5AA8CC55A10C7F94CB19C9CD3F77BC82123ABCF233E6"
+  },
+  {
+    "Episode": {
+      "Name": "held-out-Ashborn-2",
+      "Faction": "Ashborn",
+      "Seed": 20262012,
+      "Resources": 6557,
+      "UnitTarget": 62,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 12,
+      "Obstacles": true,
+      "ReverseStart": true,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "A31C8D8AA26407E04B7B5AA8CC55A10C7F94CB19C9CD3F77BC82123ABCF233E6"
+  },
+  {
+    "Episode": {
+      "Name": "held-out-Mechanoids-1",
+      "Faction": "Mechanoids",
+      "Seed": 20263010,
+      "Resources": 3459,
+      "UnitTarget": 52,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 10,
+      "Obstacles": true,
+      "ReverseStart": false,
+      "StartingForce": "DeployedBase"
+    },
+    "Catalog": "550E99A4E4CE9CE0C8F02AFFACAE0FC31A9EABB9A86B97648C6B58C791C09EAE"
+  },
+  {
+    "Episode": {
+      "Name": "held-out-Mechanoids-2",
+      "Faction": "Mechanoids",
+      "Seed": 20263012,
+      "Resources": 3683,
+      "UnitTarget": 87,
+      "MaximumTicks": 30000,
+      "DecisionIntervalTicks": 40,
+      "SourceDistance": 12,
+      "Obstacles": false,
+      "ReverseStart": false,
+      "StartingForce": "Standard"
+    },
+    "Catalog": "550E99A4E4CE9CE0C8F02AFFACAE0FC31A9EABB9A86B97648C6B58C791C09EAE"
+  }
+]

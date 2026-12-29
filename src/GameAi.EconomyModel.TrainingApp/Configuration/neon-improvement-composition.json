@@ -1,0 +1,15 @@
+{
+  "Seed": 91424,
+  "TrainingSeed": 20940101,
+  "ValidationSeed": 20950101,
+  "FinalSeed": 20970101,
+  "HiddenUnits": 32,
+  "Epochs": 120,
+  "MaximumMatches": 244,
+  "MaximumSeconds": 6000,
+  "MaximumTicks": 32000,
+  "ChangeTick": 10000,
+  "LossTick": 20000,
+  "InitialResources": 14000,
+  "FundingIncrease": 30000
+}

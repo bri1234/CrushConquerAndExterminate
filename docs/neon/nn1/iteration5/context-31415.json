@@ -1,0 +1,24 @@
+{
+  "ScenarioSeed": 20261011,
+  "TrainingPerFaction": 12,
+  "ValidationPerFaction": 12,
+  "EvaluationPerFaction": 12,
+  "UseRecoveryCurriculum": true,
+  "MaximumTicks": 30000,
+  "DecisionIntervalTicks": 40,
+  "Training": {
+    "Seed": 31415,
+    "HiddenUnits": 64,
+    "Epochs": 60,
+    "LearningRate": 0.02,
+    "Generations": 0,
+    "Population": 4,
+    "MutationScale": 0.04,
+    "Workers": 1,
+    "CorrectionPasses": 1,
+    "FocusCorrections": false,
+    "BalanceActions": false,
+    "MaskUpgradeContext": false
+  },
+  "FinalScenarioSeed": 20271031
+}

@@ -1,0 +1,16 @@
+{
+  "Schema": "build-order-2",
+  "Credit": 0,
+  "MaxOrdersPerProducer": 2,
+  "Steps": [
+    { "Build": "PowerStation" },
+    { "Build": "VehicleFactory" },
+    { "Deploy": "OilExtractor" },
+    { "Produce": "Tanker" },
+    { "Build": "InfantryFactory" },
+    { "Produce": "InfantryType1", "UntilCount": 4 },
+    { "Build": "ResearchBuilding" },
+    { "Upgrade": "VehicleFactory", "ToLevel": 1 }
+  ],
+  "Sustain": ["InfantryType1"]
+}

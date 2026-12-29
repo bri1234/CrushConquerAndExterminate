@@ -1,0 +1,29 @@
+{
+  "Format": "headless-economy-experiment-1",
+  "Environment": "GameCoreLib.Headless.HeadlessMatch",
+  "ParameterCount": 19992,
+  "HiddenUnits": 588,
+  "TrainingFromScratch": true,
+  "TrainingEpisodes": 10,
+  "TrainingEpisodesByFaction": {
+    "Remnants": 4,
+    "Ashborn": 3,
+    "Mechanoids": 3
+  },
+  "HeldOutEpisodes": 6,
+  "TicksPerMatch": 30000,
+  "TrainingMatches": 1000,
+  "ReferenceMatches": 10,
+  "InitialNeuralMatches": 10,
+  "MutationMatches": 980,
+  "Generations": 14,
+  "Population": 7,
+  "ExpectedTrainingTicks": 30000000,
+  "FinalComparisonMatches": 38,
+  "GameRuntime": "training-runs/headless-runtime-final-20261009",
+  "TrainingRuntime": "training-runs/headless-runtime-30000-1000-20261009",
+  "RuntimeNote": "Original game and trainer assemblies; configuration host rebuilt to support an explicit total training-episode count. All thirteen dependency hashes are unchanged.",
+  "Run": "training-runs/headless-30000-1000-20261009",
+  "BaselineModel": "../headless-size-comparison/model.json",
+  "ComparisonNote": "Evaluate the previous larger model using the same 30,000-tick episodes; original 12,000-tick scores are not directly comparable."
+}

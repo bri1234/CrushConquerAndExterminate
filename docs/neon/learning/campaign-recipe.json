@@ -1,0 +1,19 @@
+{
+  "Reference": "19C5A20515A437B021E382FBAC946CCB32D1DEC2F3900313DE53D53FEE5F47FA",
+  "Combat": {
+    "Approach": 23,
+    "Focus": 8,
+    "Raid": 0,
+    "Cohesion": 0,
+    "Finish": 0
+  },
+  "Army": {
+    "Assemble": 0,
+    "Economy": 0,
+    "Vehicles": 0,
+    "Infantry": 0,
+    "Support": 0,
+    "Motorized": 28
+  },
+  "Candidate": "C447CC9DB1C3BE6692D27F30505C0D2D80B2C72B3D04CFCD903240906FE20321"
+}

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Everything that needs a graphics device: texture creation, sprite and level
+    rendering, and the original-asset import pipeline. Keeping this out of
+    GameCoreLib lets the compiler enforce that the deterministic simulation
+    never depends on rendering.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+    <PackageReference Include="SharpGLTF.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+    <ProjectReference Include="../GameAssetFormatsLib/GameAssetFormatsLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Render/Terrain/Terrain.mgfxo" LogicalName="Terrain.mgfxo" />
+    <Content Include="../../assets/graphics/terrain/**/*.png" Link="Terrain/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Render/Models/Models.mgfxo" LogicalName="Models.mgfxo" />
+    <EmbeddedResource Include="../../assets/graphics/ui/icons/TerrainAttributeIcons.png"
+                      LogicalName="Shared.TerrainAttributeIcons.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameCoreLib.Tests" />
+    <InternalsVisibleTo Include="GameSpriteExportApp" />
+    <InternalsVisibleTo Include="GameSpriteExportApp.Tests" />
+    <InternalsVisibleTo Include="GameApp" />
+    <InternalsVisibleTo Include="GameApp.Tests" />
+    <InternalsVisibleTo Include="MapEditorApp" />
+  </ItemGroup>
+
+</Project>

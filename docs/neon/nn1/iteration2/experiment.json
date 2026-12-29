@@ -1,0 +1,102 @@
+{
+  "Format": "neon-nn1-experiment-2",
+  "RegisteredUtc": "2026-10-30T15:38:41.169846+00:00",
+  "Stage": "Registered before any iteration-2 fitting; fresh final cases must remain unplayed until checkpoint selection ends",
+  "PreviousExperiment": "docs/neon/nn1/experiment.json",
+  "PreviousFinalPartition": "Historical regression evidence only; excluded from new fitting and quality claims",
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "DevelopmentSeed": 1729,
+  "Configuration": "src/GameAi.EconomyModel.TrainingApp/Configuration/neon-nn1-iteration2.json",
+  "ConfigurationSha256": "6e53363db74826d7b6d585216ee82d9825c6c0c5657739bd73ae6d4f338474b0",
+  "DevelopmentConfiguration": "docs/neon/nn1/iteration2/development.json",
+  "DevelopmentConfigurationSha256": "c276bba4f87342cd5e2fafcff0d3a9a1c1d425f5638f1df0f9d7e221259729c0",
+  "Partitions": {
+    "Training": {
+      "ScenarioSeed": 20261011,
+      "MapFamily": 0,
+      "SeedOffset": 0,
+      "CasesPerFaction": 12
+    },
+    "Validation": {
+      "ScenarioSeed": 20261011,
+      "MapFamily": 1,
+      "SeedOffset": 1000000,
+      "CasesPerFaction": 12
+    },
+    "FinalTest": {
+      "ScenarioSeed": 20271031,
+      "MapFamily": 2,
+      "SeedOffset": 2000000,
+      "CasesPerFaction": 12
+    }
+  },
+  "Architecture": {
+    "Encoder": "economy-features-3",
+    "Features": 66,
+    "HiddenUnits": 64,
+    "Parameters": 4352,
+    "Candidates": "economy-candidates-2",
+    "Inference": "Neural ranking only; no teacher override; unchanged shortlist and admission"
+  },
+  "DevelopmentHypothesis": "Present purchasing power for infrastructure, queued/pending fleet coverage and current deadlines across all candidates reduce early spending that starves oil investment. This hypothesis is inferred from development traces and is not yet a measured improvement.",
+  "DevelopmentGate": {
+    "MinimumValidationMeanVersusPreviousSeed1729": 0.7626150239431351,
+    "MaximumValidationUrgentOrScarcityDeadlineRegressionVersusReference": 0.05,
+    "ZeroExecutionFailures": true,
+    "Decision": "If this fixed feature experiment fails development, report failure and stop before new final tests; further adaptive fitting requires another registration."
+  },
+  "Acceptance": {
+    "MinimumMeanImprovement": 0.005,
+    "MaximumCaseRegression": 0.05,
+    "MaximumGoalOrDeadlineRegression": 0.05,
+    "MaximumFactionOrCategoryMeanRegression": 0.02,
+    "MaximumFirstIncomeDelayTicks": 1200,
+    "NoExecutionFailures": true,
+    "ActualLossesAndNewOperationalReplacements": true,
+    "PostReplacementIncome": true,
+    "PostInfrastructureReplacementRequestedOutput": true,
+    "NaturalExhaustionAndFreshOilDeliveredFromReplacementSource": true,
+    "AllFactionsAndCategories": true,
+    "ExactSavedModelReplay": true,
+    "ExistingBaselineDependentGatesRetained": true,
+    "FinalTestsNeverSelect": true
+  },
+  "ArchivedBaseline": {
+    "Status": "Current catalog rejected; do not rewrite model metadata or silently fall back",
+    "Evidence": "docs/neon/nn0/baseline-summary.json",
+    "NumericComparison": "Unavailable unless a justified compatible checkpoint exists; missing comparison cannot count as a passed baseline gate."
+  },
+  "Budgets": {
+    "Workers": 1,
+    "DiagnosisMaximumRollouts": 48,
+    "DevelopmentMaximumRollouts": 540,
+    "DevelopmentMaximumWallSeconds": 5400,
+    "QualityMaximumRollouts": 3100,
+    "QualityMaximumWallSeconds": 21600,
+    "TotalMaximumRollouts": 3700,
+    "TotalMaximumWallSeconds": 28800,
+    "QualityEstimate": "At most 3024 rollouts with unchanged mutation/correction settings plus 36 prespecified recorded neural replays; development at most 468 rollouts."
+  },
+  "QualityReplayCases": {
+    "Categories": [
+      "depletion",
+      "research-recovery"
+    ],
+    "Factions": [
+      "Remnants",
+      "Ashborn",
+      "Mechanoids"
+    ],
+    "Repetitions": 2,
+    "TrainingSeeds": [
+      1729,
+      2718,
+      31415
+    ]
+  },
+  "Promotion": "No default promotion; no NN2 before accepted frozen economy; missing embedded comparison stays a failed gate."
+}

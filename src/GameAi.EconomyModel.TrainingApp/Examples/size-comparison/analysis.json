@@ -1,0 +1,120 @@
+{
+  "Method": "10,000 paired bootstrap resamples of training seeds and test cases, stratified by faction; seed 54803.",
+  "Caution": "Exploratory percentile intervals; only three training seeds and one fixed task distribution. No checkpoint selection uses these results.",
+  "DistinctTestCases": 60,
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "Widths": [
+    {
+      "HiddenUnits": 16,
+      "DifferenceVsSmallest": 0.0,
+      "IntervalVsSmallest": [
+        0.0,
+        0.0
+      ],
+      "DifferenceVsReference": -0.026473225379152476,
+      "IntervalVsReference": [
+        -0.08130524251932025,
+        0.014148776829826706
+      ],
+      "ByFaction": {
+        "Remnants": {
+          "Neural": 0.5341497635115713,
+          "Reference": 0.5293057562201008
+        },
+        "Ashborn": {
+          "Neural": 0.40413289392881,
+          "Reference": 0.4390636439869934
+        },
+        "Mechanoids": {
+          "Neural": 0.2026640630449723,
+          "Reference": 0.2519969964157172
+        }
+      }
+    },
+    {
+      "HiddenUnits": 64,
+      "DifferenceVsSmallest": -0.009795693000716643,
+      "IntervalVsSmallest": [
+        -0.07244324187511804,
+        0.04642831529693658
+      ],
+      "DifferenceVsReference": -0.03626891837986912,
+      "IntervalVsReference": [
+        -0.08445174201613022,
+        0.0016064564839108131
+      ],
+      "ByFaction": {
+        "Remnants": {
+          "Neural": 0.5369083181312406,
+          "Reference": 0.5293057562201008
+        },
+        "Ashborn": {
+          "Neural": 0.3719722537606574,
+          "Reference": 0.4390636439869934
+        },
+        "Mechanoids": {
+          "Neural": 0.202679069591306,
+          "Reference": 0.2519969964157172
+        }
+      }
+    },
+    {
+      "HiddenUnits": 256,
+      "DifferenceVsSmallest": -0.023983880035400473,
+      "IntervalVsSmallest": [
+        -0.09106893376816085,
+        0.0426239314817677
+      ],
+      "DifferenceVsReference": -0.05045710541455295,
+      "IntervalVsReference": [
+        -0.09791960882400712,
+        -0.009287800126499907
+      ],
+      "ByFaction": {
+        "Remnants": {
+          "Neural": 0.5215986852080604,
+          "Reference": 0.5293057562201008
+        },
+        "Ashborn": {
+          "Neural": 0.3503565940172086,
+          "Reference": 0.4390636439869934
+        },
+        "Mechanoids": {
+          "Neural": 0.19703980115388342,
+          "Reference": 0.2519969964157172
+        }
+      }
+    },
+    {
+      "HiddenUnits": 1024,
+      "DifferenceVsSmallest": -0.004617664758698792,
+      "IntervalVsSmallest": [
+        -0.0463018122010957,
+        0.041952921130453465
+      ],
+      "DifferenceVsReference": -0.031090890137851268,
+      "IntervalVsReference": [
+        -0.06488901797504139,
+        -0.0023107394096295803
+      ],
+      "ByFaction": {
+        "Remnants": {
+          "Neural": 0.5294967248785132,
+          "Reference": 0.5293057562201008
+        },
+        "Ashborn": {
+          "Neural": 0.3948996320854622,
+          "Reference": 0.4390636439869934
+        },
+        "Mechanoids": {
+          "Neural": 0.20269736924528198,
+          "Reference": 0.2519969964157172
+        }
+      }
+    }
+  ]
+}

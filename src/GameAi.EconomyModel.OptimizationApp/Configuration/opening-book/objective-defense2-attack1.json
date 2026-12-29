@@ -1,0 +1,33 @@
+{
+  "Schema": "economy-objective-1",
+  "Objective": {
+    "Requirements": [
+      {
+        "Measure": "Buildings",
+        "Select": "TowerLevel2",
+        "Count": 2,
+        "Deadline": 7200
+      },
+      {
+        "Measure": "Buildings",
+        "Select": "TowerLevel2",
+        "Count": 4,
+        "Deadline": 14400
+      },
+      {
+        "Measure": "ProducedUnits",
+        "Select": "CombatUnits",
+        "Value": "Cost",
+        "Count": 2500,
+        "Deadline": 9600
+      }
+    ],
+    "Terms": [
+      {
+        "Measure": "Income",
+        "Weight": 1
+      }
+    ],
+    "Aggregate": "Mean"
+  }
+}

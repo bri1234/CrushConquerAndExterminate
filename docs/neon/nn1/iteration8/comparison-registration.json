@@ -1,0 +1,58 @@
+{
+  "Stage": "Registered before stress screening and optimization",
+  "RegisteredUtc": "2026-10-30T22:22:13.748769+00:00",
+  "StressGrid": {
+    "Faction": "Mechanoids",
+    "Categories": [
+      "expansion-scarcity",
+      "saving-urgent"
+    ],
+    "Resources": [
+      3500,
+      6500
+    ],
+    "SourceDistances": [
+      8,
+      12
+    ],
+    "MapFamily": 0,
+    "SeedOffset": 100000,
+    "OtherFields": "Copied from original training category, never from validation/final cases."
+  },
+  "CaseSelection": "Require reference case checks and all three iteration-7 selected models to pass case checks with fitness difference >= -0.02. At least one rejected diagnostic model must fail a case check or regress by more than 0.02. Take the first two eligible names per category, sorted ordinally. Require both categories, otherwise stop after screening.",
+  "ScreenModels": [
+    "selected-1729",
+    "selected-2718",
+    "selected-31415",
+    "rejected-2718",
+    "rejected-31415"
+  ],
+  "Comparison": {
+    "Seeds": [
+      1729,
+      2718,
+      31415
+    ],
+    "Control": "Original training partition",
+    "Treatment": "Original training plus selected stress cases",
+    "InitialModels": "Iteration-7 selected checkpoints, identical per seed across arms",
+    "Generations": 1,
+    "Population": 4,
+    "MutationScale": 0.16,
+    "WorkersPerRun": 1,
+    "ValidationAndFinalPartitions": "Unchanged; final not played"
+  },
+  "DevelopmentDecision": {
+    "MeanTreatmentMinusControlValidation": "strictly positive",
+    "MinimumImprovedSeeds": 1,
+    "MaximumSingleSeedValidationRegression": 0.002,
+    "AllSelectedConstraintsPass": true,
+    "ZeroExecutionFailures": true,
+    "AllSavedCheckpointReplaysMatch": true
+  },
+  "MaximumStressScreenRollouts": 48,
+  "MaximumOptimizationRollouts": 2544,
+  "FinalCasesPlayed": 0,
+  "MaximumWallSeconds": 5400,
+  "NN1Acceptance": "Unchanged; successful development does not replace final qualification or the archived comparison."
+}

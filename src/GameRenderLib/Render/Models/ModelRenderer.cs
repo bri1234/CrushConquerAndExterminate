@@ -1,0 +1,284 @@
+using System.Runtime.CompilerServices;
+using GameCoreLib.Entity;
+using GameCoreLib.Combat.Destruction;
+using GameCoreLib.Enums;
+using GameCoreLib.Map;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace GameCoreLib.Render;
+
+/// <summary>Parameters needed to resume the active map sprite batch after a model pass.</summary>
+internal readonly record struct ModelView(float Zoom, RasterizerState Rasterizer,
+    GraphicsQuality Quality = GraphicsQuality.Medium, Color Background = default, TerrainRenderer? Terrain = null);
+
+/// <summary>Projects rigid GLB models onto the same map plane as the sprite renderer.</summary>
+internal sealed class ModelRenderer : IDisposable
+{
+    private readonly ModelCache _cache;
+    private readonly GraphicsDevice _device;
+    private readonly ModelBatch _batch;
+    private readonly RasterizerState _rasterizer = new() { CullMode = CullMode.None, ScissorTestEnable = true };
+    private ModelView _view;
+    private Rectangle _area;
+    private bool _clearDepth;
+    private readonly Dictionary<int, Color> _colors = [];
+    private readonly ConditionalWeakTable<MobileEntity, ModelAnimationController> _animations = new();
+    private float _seconds;
+    private readonly Texture2D _shadow;
+
+    /// <summary>Reads asset paths once per level. Unavailable models use a diagnostic mesh.</summary>
+    internal ModelRenderer(GraphicsDevice device)
+    {
+        _cache = new ModelCache(device, Path.Combine(AppContext.BaseDirectory, "Assets3D"));
+        _device = device;
+        _batch = new ModelBatch(device);
+        _shadow = CreateShadow(device);
+    }
+
+    /// <summary>Builds a soft contact shadow once, shared by all ground models.</summary>
+    private static Texture2D CreateShadow(GraphicsDevice device)
+    {
+        const int size = 64;
+        var pixels = new Color[size * size];
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            Vector2 point = (new Vector2(i % size, i / size) + new Vector2(0.5f)) / size * 2 - Vector2.One;
+            pixels[i] = Color.Black * (0.55f * Math.Max(0, 1 - point.LengthSquared()));
+        }
+
+        var shadow = new Texture2D(device, size, size);
+        shadow.SetData(pixels);
+        return shadow;
+    }
+
+    /// <summary>Resolves units, structures and aircraft wrecks by stable definition.</summary>
+    private ModelMesh? Resolve(GameEntity entity)
+    {
+        int id = entity switch
+        {
+            MobileEntity unit => unit.DefinitionId,
+            StructureEntity building => building.DefinitionId,
+            FallingAircraftWreckEntity wreck => wreck.DefinitionId,
+            _ => -1,
+        };
+        return id < 0 ? null : _cache.Resolve(id, entity, _view.Zoom);
+    }
+
+    /// <summary>Starts an independent depth range for the ground or aircraft layer.</summary>
+    internal void BeginPass(ModelView view, Rectangle area, GameLevel level, TimeSpan? time, bool airborne = false)
+    {
+        _seconds = (float)(time?.TotalSeconds ?? 0);
+        _colors.Clear();
+        foreach (GamePlayer player in level.Players)
+        {
+            _colors[player.Id] = PlayerColors.Get(player.ColorIndex);
+        }
+
+        _view = view;
+        _area = area;
+        _clearDepth = true;
+        _cache.SetQuality(view.Quality);
+        _batch.Begin(view.Zoom, view.Quality, airborne);
+    }
+
+    /// <summary>Draws only visible ground casters before the first map layer is submitted.</summary>
+    internal void PrepareLighting(ModelView view, Rectangle area, GameLevel level, TimeSpan? time,
+        IReadOnlyList<GameEntity> entities)
+    {
+        BeginPass(view, area, level, time);
+        foreach (GameEntity entity in entities)
+        {
+            if (!EntityRenderer.IsDrawnAboveMap(entity))
+            {
+                TryQueue(entity, depthOnly: true);
+            }
+        }
+
+        _batch.PrepareLighting(view.Background);
+    }
+
+    /// <summary>Draws contact shadows at ground anchors, including those of airborne units.</summary>
+    internal void DrawShadows(SpriteBatch batch, IReadOnlyList<GameEntity> entities)
+    {
+        foreach (GameEntity entity in entities)
+        {
+            if (entity is not (MobileEntity or StructureEntity or FallingAircraftWreckEntity))
+            {
+                continue;
+            }
+
+            Vector2 anchor = (entity is MobileEntity mobile
+                ? MobileEntityVisualAnchorResolver.ResolveGroundAnchor(mobile).ToVector2()
+                : entity.Position.ToVector2()) - _area.Location.ToVector2();
+            if (OutsideView(anchor) || Resolve(entity) is not ModelMesh mesh)
+            {
+                continue;
+            }
+
+            Vector2 extent = mesh.Calibration.ShadowSize;
+            Vector2 offset = mesh.Calibration.Offset;
+            if (entity is StructureEntity)
+            {
+                offset.X = 0;
+            }
+
+            float strength = .35f + .65f * ConstructionStage.From(entity).HeightFraction;
+            strength *= 1 - (DestructionStage.From(entity, mesh.Calibration)?.Progress ?? 0);
+            batch.Draw(_shadow, anchor + offset, null, Color.White * strength, 0,
+                new Vector2(32), extent / 64, SpriteEffects.None, 0);
+        }
+    }
+
+    /// <summary>Retains a border for tall structures and overhanging weapons.</summary>
+    private bool OutsideView(Vector2 point) =>
+        point.X < -256 || point.Y < -256 || point.X > _area.Width + 256 || point.Y > _area.Height + 256;
+
+    /// <summary>Effects and projectile shadows are separate from the owner's model.</summary>
+    internal static bool IsModelLayer(GroundRenderItem item) =>
+        !item.IsPreview && item.Kind == GroundRenderItemKind.Entity;
+
+    /// <summary>Queues each visible model once, including its animated attachments.</summary>
+    internal bool TryQueue(GameEntity entity, bool depthOnly = false, bool preview = false)
+    {
+        if (entity is TechBunker bunker)
+        {
+            if (!depthOnly && !OutsideView(bunker.Position.ToVector2() - _area.Location.ToVector2()))
+            {
+                MapObjects.Bunker(Geometry, bunker, WorldPoint(bunker.Position.ToVector2()));
+            }
+
+            return true;
+        }
+
+        if (entity is not (MobileEntity or StructureEntity or FallingAircraftWreckEntity))
+        {
+            return false;
+        }
+
+        Vector2 anchor = EntityRenderer.GetVisualAnchor(entity) - _area.Location.ToVector2();
+        if (OutsideView(anchor))
+        {
+            return true;
+        }
+
+        if (entity is DamageableEntity { DestructionPhase: DestructionPhase.Complete })
+        {
+            return true;
+        }
+
+        if (Resolve(entity) is not ModelMesh mesh)
+        {
+            if (!depthOnly)
+            {
+                MapObjects.Missing(Geometry, WorldPoint(EntityRenderer.GetVisualAnchor(entity)),
+                    _colors.GetValueOrDefault(entity.OwnerId));
+            }
+
+            return true;
+        }
+
+        float yaw = ModelPose.BodyYaw(entity);
+        Vector2 center = _device.Viewport.Bounds.Size.ToVector2() / (2 * _view.Zoom);
+        Vector3 origin = ModelAlignment.Ground(anchor + mesh.Calibration.Offset - center);
+        var destruction = DestructionStage.From(entity, mesh.Calibration);
+        Matrix world = Matrix.CreateScale(mesh.Calibration.Scale) * (destruction?.Transform ?? Matrix.Identity)
+            * Matrix.CreateRotationY(yaw)
+            * Matrix.CreateTranslation(origin);
+        ModelAnimationController? animation = null;
+        if (entity is MobileEntity unit)
+        {
+            animation = _animations.GetOrCreateValue(unit);
+            animation.Advance(unit, mesh.Calibration.Scale, _seconds);
+        }
+
+        ConstructionStage stage = ConstructionStage.From(entity);
+        mesh.Pose.Update(entity, _seconds, animation, preview || destruction.HasValue ? 0 : stage.Motion);
+        _batch.Add(mesh, entity, world, _colors.GetValueOrDefault(entity.OwnerId, Color.Transparent),
+            depthOnly || destruction.HasValue ? null : animation,
+            destruction?.Surface ?? stage.ShaderParameters(mesh, origin), destruction);
+        if (destruction is { } death)
+        {
+            if (!depthOnly && entity is StructureEntity or Vehicle)
+            {
+                death.AddDust(Geometry, origin, mesh.Calibration, _view.Quality);
+            }
+
+            return true;
+        }
+
+        if (!depthOnly && entity is MobileEntity mobile && animation is not null)
+        {
+            if (mobile.DefinitionId is >= 133 and <= 141)
+            {
+                PrototypeMount.Add(Geometry, mobile, mesh.Calibration, origin,
+                    _colors.GetValueOrDefault(mobile.OwnerId), animation, _seconds);
+            }
+
+            if (mobile.IsPreparingSuicide && SuicidePreparationCatalog.TryGet(mobile.DefinitionId, out _, out int ticks))
+            {
+                float t = mobile.SuicidePreparationElapsedTicks / (float)ticks;
+                Vector3 charge = origin + Vector3.Up * (mesh.Calibration.Top * .65f);
+                Geometry.Puff(charge, 10 + 26 * t, new Color(255, 65, 12, 0) * (.7f + .3f * MathF.Sin(30 * t)));
+                Geometry.Puff(charge, 4 + 8 * t, new Color(255, 215, 83, 0));
+            }
+        }
+
+        if (!depthOnly && stage.Progress < 1)
+        {
+            _batch.AddSite(mesh, origin, yaw, stage, _seconds, _view.Quality);
+        }
+
+        return true;
+    }
+
+    /// <summary>Converts a map location into the current camera's centered model space.</summary>
+    internal Vector3 WorldPoint(Vector2 mapPoint) => ModelAlignment.Ground(mapPoint -
+        _area.Location.ToVector2() - _device.Viewport.Bounds.Size.ToVector2() / (2 * _view.Zoom));
+
+    internal ModelGeometry Geometry => _batch.Geometry;
+
+    /// <summary>Uses the finished, stationary LOD0 mesh without enrolling it in shadow passes.</summary>
+    internal void DrawPreview(SpriteBatch batch, StructureEntity building, bool valid)
+    {
+        Flush(batch);
+        if (TryQueue(building, preview: true))
+        {
+            Flush(batch, valid);
+        }
+    }
+
+    /// <summary>Draws a run of models before the next sprite, preserving the map scissor and zoom.</summary>
+    internal void Flush(SpriteBatch batch, bool? preview = null)
+    {
+        if (_batch.IsEmpty)
+        {
+            return;
+        }
+
+        batch.End();
+        if (_clearDepth)
+        {
+            _device.Clear(ClearOptions.DepthBuffer, Color.Transparent, 1, 0);
+            _clearDepth = false;
+        }
+
+        _device.RasterizerState = _rasterizer;
+        _device.DepthStencilState = DepthStencilState.Default;
+        _device.BlendState = BlendState.Opaque;
+        _device.SamplerStates[0] = SamplerState.LinearWrap;
+
+        _batch.Flush(preview);
+        batch.Begin(samplerState: _view.Terrain is null ? SamplerState.PointClamp : SamplerState.LinearClamp,
+            rasterizerState: _view.Rasterizer,
+            transformMatrix: Matrix.CreateScale(_view.Zoom));
+    }
+
+    /// <summary>Releases the per-level GPU cache.</summary>
+    public void Dispose()
+    {
+        _cache.Dispose();
+        _shadow.Dispose();
+        _batch.Dispose();
+        _rasterizer.Dispose();
+    }
+}

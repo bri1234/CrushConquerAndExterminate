@@ -1,0 +1,9 @@
+{
+  "Schema": "economy-objective-1",
+  "Objective": {
+    "Requirements": [
+      { "Measure": "Buildings", "Select": "PowerStation", "Count": 2 }
+    ],
+    "Terms": []
+  }
+}

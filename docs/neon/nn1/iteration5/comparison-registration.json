@@ -1,0 +1,46 @@
+{
+  "Stage": "Registered before fitting",
+  "Hypothesis": "Explicit upgrade target roles and current tanker technology distinguish conversion spending from prerequisites and sustained saving.",
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "Control": "69 inputs with final three masked during fitting and inference",
+  "Treatment": "Same 69-input architecture with upgrade context active",
+  "NewInputs": {
+    "66": "Upgrade target grants a tanker (conversion structure)",
+    "67": "Upgrade target produces tankers",
+    "68": "Owned production and weapons prerequisites permit tanker production, irrespective of money or queue occupancy"
+  },
+  "Architecture": {
+    "Inputs": 69,
+    "HiddenUnits": 64,
+    "Parameters": 4544,
+    "Epochs": 60,
+    "CorrectionPasses": 1,
+    "Generations": 0
+  },
+  "Sampling": "Original demonstrations and corrections, no action or disagreement balancing",
+  "BudgetMatching": "Same reference cases, epochs and rollout budgets; correction sample totals can differ with actor trajectories and are reported.",
+  "DevelopmentDecision": {
+    "PairedMeanFitnessTolerance": -0.002,
+    "MeanUrgentMechanoidsDeadlineImprovement": 0.02,
+    "MinimumImprovedSeeds": 2,
+    "MaximumAnySeedUrgentDeadlineRegression": 0.05,
+    "ZeroExecutionFailures": true,
+    "Meaning": "Promising development direction, not release acceptance. Report mean, sample standard deviation and range for all three seeds."
+  },
+  "QualityEntry": "All unchanged NN1 per-case, goal, deadline, faction, category, execution and recovery screens must pass in every treatment seed. Final acceptance and missing archived comparison remain unchanged.",
+  "MaximumRollouts": 2500,
+  "MaximumWallSeconds": 5400,
+  "FinalCasesPlayed": 0,
+  "ConfigurationsSha256": {
+    "masked-1729.json": "df6abb8f4d63cd6080b8b9fd082db64d2e9c612f91978c9e58b3b22bbcac7233",
+    "context-1729.json": "95e3466cadcc6ad2081d1e94a53180db576663ffb8a00790cd9cd41ef8bbc72e",
+    "masked-2718.json": "48eacc38bacfb532539f1920b523d542dbdff06dd39a44080c04474e8843cdc7",
+    "context-2718.json": "c5c0db5fadb32a364b90f78c11f78192c8ad7df6264cc09f78fe1399669a9f80",
+    "masked-31415.json": "7ed34c7dd1a7207c6f7e9355ab8d4da4b761a969d8d3c3e885fb53432ebb2c42",
+    "context-31415.json": "a8d430e480aee5d1f7f699682a4b3ef55d303a989383eef6500881acd79f72a8"
+  }
+}

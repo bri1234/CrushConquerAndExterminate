@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GameAi.BuildingPlacement/GameAi.BuildingPlacement.csproj" />
+    <ProjectReference Include="../GameAi.EconomyModel/GameAi.EconomyModel.csproj" />
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+  </ItemGroup>
+</Project>

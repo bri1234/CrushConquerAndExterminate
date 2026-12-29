@@ -1,0 +1,32 @@
+{
+  "Widths": [
+    16,
+    64,
+    256,
+    1024
+  ],
+  "Seeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "BaseConfiguration": {
+    "ScenarioSeed": 20261009,
+    "TrainingPerFaction": 4,
+    "EvaluationPerFaction": 20,
+    "MaximumTicks": 24000,
+    "DecisionIntervalTicks": 40,
+    "Training": {
+      "Seed": 1729,
+      "HiddenUnits": 16,
+      "Epochs": 30,
+      "LearningRate": 0.02,
+      "Generations": 8,
+      "Population": 8,
+      "MutationScale": 0.08,
+      "Workers": 4
+    }
+  },
+  "Selection": "Every run is reported; held-out results never select weights.",
+  "Timing": "Sequential runs, four training workers, one frozen Release build."
+}

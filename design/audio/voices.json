@@ -1,0 +1,42 @@
+{
+  "remnants-command": {
+    "description": "A confident female military dispatcher in her forties, resonant low alto. Crisp, calm, focused field reports. Concise and urgent.",
+    "reference": "Zentrale an alle Gruppen. Die Brücke ist gesichert. Rückt weiter nach Norden vor."
+  },
+  "remnants-rookie": {
+    "description": "Young adult male infantry scout. Bright and slightly breathless mid range voice, casual and energetic. Short confident calls.",
+    "reference": "Ich bin direkt am Tor. Hier ist alles ruhig. Wir können weiterziehen."
+  },
+  "remnants-veteran": {
+    "description": "Male career sergeant in his fifties. Rough bass, measured clipped consonants. Decisive and seasoned.",
+    "reference": "Der Konvoi ist in Stellung. Haltet die Straße frei. Ich sichere den Rückweg."
+  },
+  "ashborn-command": {
+    "description": "Weathered female elder. Dark husky contralto, commanding tribal proclamation. Intense and alert, no theatrics.",
+    "reference": "Hört auf meine Worte! Unser Stamm wird auch diese Nacht überstehen."
+  },
+  "ashborn-rookie": {
+    "description": "Young scrappy male raider. Raspy and slightly nasal, impulsive, defiant. Speaks quickly with a wicked grin.",
+    "reference": "Ich kenn einen Weg durch die Schlucht. Kommt mit! Wer zuerst da ist, kriegt die Beute."
+  },
+  "ashborn-veteran": {
+    "description": "Large middle aged male war chief. Very deep gravelly rasp. Growling, forceful delivery with proud confidence.",
+    "reference": "Ihr kennt das Zeichen! Wenn die Sonne sinkt, gehört dieses Tal uns."
+  },
+  "mechanoids-command": {
+    "description": "An extremely precise female computer announcer. Smooth, cool and detached, clipped phrasing. Steady narrow pitch range.",
+    "reference": "Zentrale Steuerung. Diagnose abgeschlossen. Alle Sektoren melden regulären Betrieb."
+  },
+  "mechanoids-rookie": {
+    "description": "Androgynous young adult synthetic assistant, bright and clear, concise responses with flat inflection and a steady tempo.",
+    "reference": "Datenstrom stabil. Sensoren sind bereit. Verarbeite neue Koordinaten."
+  },
+  "mechanoids-veteran": {
+    "description": "Deep masculine machine operator. Cold metallic low voice. Smooth, even rhythm, minimal emotion.",
+    "reference": "Kontrolle übernommen. Zielanalyse beendet. Starte die nächste Phase."
+  },
+  "bunker": {
+    "description": "Adult male security officer with neutral accent. Very dry, clipped delivery, mid-low pitch, commanding and sardonic.",
+    "reference": "Hier spricht die Wache. Zugang genehmigt. Öffnet die Schleuse und haltet euch bereit."
+  }
+}

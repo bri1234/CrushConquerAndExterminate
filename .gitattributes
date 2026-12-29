@@ -1,0 +1,6 @@
+# Keep the Linux release scripts runnable in a shared Windows and WSL checkout.
+/build-release.sh text eol=lf
+/scripts/release/build-linux.sh text eol=lf
+/scripts/release/verify-package-content.sh text eol=lf
+/scripts/release/linux/AppRun text eol=lf
+/build-release.bat text eol=crlf

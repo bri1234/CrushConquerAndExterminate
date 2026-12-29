@@ -1,0 +1,2482 @@
+[
+  {
+    "name": "OrionX",
+    "faction": "Bunker",
+    "type": "Aircraft",
+    "lods": [
+      "models/Bunker/Aircraft/OrionX/OrionX_LOD0.glb",
+      "models/Bunker/Aircraft/OrionX/OrionX_LOD1.glb",
+      "models/Bunker/Aircraft/OrionX/OrionX_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.221865,
+      "offsetX": -0.5,
+      "offsetY": 6.612121,
+      "diameter": 85.423386,
+      "shadowWidth": 93.96573,
+      "shadowHeight": 54.251137,
+      "bottom": 1.2617935,
+      "top": 29.399778
+    }
+  },
+  {
+    "name": "SkyFerry",
+    "faction": "Bunker",
+    "type": "Aircraft",
+    "lods": [
+      "models/Bunker/Aircraft/SkyFerry/SkyFerry_LOD0.glb",
+      "models/Bunker/Aircraft/SkyFerry/SkyFerry_LOD1.glb",
+      "models/Bunker/Aircraft/SkyFerry/SkyFerry_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.516975,
+      "offsetX": 1,
+      "offsetY": 4.5623198,
+      "diameter": 156.85817,
+      "shadowWidth": 132.11858,
+      "shadowHeight": 99.61832,
+      "bottom": 0.655332,
+      "top": 52.69636
+    }
+  },
+  {
+    "name": "Pteranodon",
+    "faction": "Ashborn",
+    "type": "Aircraft",
+    "lods": [
+      "models/Ashborn/Aircraft/Pteranodon/Pteranodon_LOD0.glb",
+      "models/Ashborn/Aircraft/Pteranodon/Pteranodon_LOD1.glb",
+      "models/Ashborn/Aircraft/Pteranodon/Pteranodon_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 17.119408,
+      "offsetX": 0.0625003,
+      "offsetY": 28.90161,
+      "diameter": 70.06006,
+      "shadowWidth": 51.30039,
+      "shadowHeight": 44.494114,
+      "bottom": 3.71383,
+      "top": 46.032784
+    }
+  },
+  {
+    "name": "Floater",
+    "faction": "Ashborn",
+    "type": "Aircraft",
+    "lods": [
+      "models/Ashborn/Aircraft/Floater/Floater_LOD0.glb",
+      "models/Ashborn/Aircraft/Floater/Floater_LOD1.glb",
+      "models/Ashborn/Aircraft/Floater/Floater_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.768562,
+      "offsetX": 0.375,
+      "offsetY": 8.480291,
+      "diameter": 102.276306,
+      "shadowWidth": 104.0436,
+      "shadowHeight": 64.95418,
+      "bottom": 0.96695036,
+      "top": 68.47328
+    }
+  },
+  {
+    "name": "WaspBomber",
+    "faction": "Ashborn",
+    "type": "Aircraft",
+    "lods": [
+      "models/Ashborn/Aircraft/WaspBomber/WaspBomber_LOD0.glb",
+      "models/Ashborn/Aircraft/WaspBomber/WaspBomber_LOD1.glb",
+      "models/Ashborn/Aircraft/WaspBomber/WaspBomber_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.782768,
+      "offsetX": 0.06250018,
+      "offsetY": 24.513153,
+      "diameter": 81.963394,
+      "shadowWidth": 90.15974,
+      "shadowHeight": 37.037575,
+      "bottom": 17.630703,
+      "top": 38.630047
+    }
+  },
+  {
+    "name": "SkyHunter",
+    "faction": "Mechanoids",
+    "type": "Aircraft",
+    "lods": [
+      "models/Mechanoids/Aircraft/SkyHunter/SkyHunter_LOD0.glb",
+      "models/Mechanoids/Aircraft/SkyHunter/SkyHunter_LOD1.glb",
+      "models/Mechanoids/Aircraft/SkyHunter/SkyHunter_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.044289,
+      "offsetX": 0.18749982,
+      "offsetY": 6.107842,
+      "diameter": 35.527077,
+      "shadowWidth": 36.543545,
+      "shadowHeight": 22.562723,
+      "bottom": 1.8970373,
+      "top": 14.747825
+    }
+  },
+  {
+    "name": "CropDusterBomber",
+    "faction": "Mechanoids",
+    "type": "Aircraft",
+    "lods": [
+      "models/Mechanoids/Aircraft/CropDusterBomber/CropDusterBomber_LOD0.glb",
+      "models/Mechanoids/Aircraft/CropDusterBomber/CropDusterBomber_LOD1.glb",
+      "models/Mechanoids/Aircraft/CropDusterBomber/CropDusterBomber_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.510965,
+      "offsetX": 3.2782555E-07,
+      "offsetY": 9.962105,
+      "diameter": 83.595116,
+      "shadowWidth": 91.95463,
+      "shadowHeight": 44.1047,
+      "bottom": 4.967922,
+      "top": 29.194607
+    }
+  },
+  {
+    "name": "TransportDome",
+    "faction": "Mechanoids",
+    "type": "Aircraft",
+    "lods": [
+      "models/Mechanoids/Aircraft/TransportDome/TransportDome_LOD0.glb",
+      "models/Mechanoids/Aircraft/TransportDome/TransportDome_LOD1.glb",
+      "models/Mechanoids/Aircraft/TransportDome/TransportDome_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.06615,
+      "offsetX": 0.24999937,
+      "offsetY": 17.434958,
+      "diameter": 111.22495,
+      "shadowWidth": 101.7165,
+      "shadowHeight": 70.63733,
+      "bottom": 6.8955116,
+      "top": 59.68903
+    }
+  },
+  {
+    "name": "Falcon",
+    "faction": "Remnants",
+    "type": "Aircraft",
+    "lods": [
+      "models/Remnants/Aircraft/Falcon/Falcon_LOD0.glb",
+      "models/Remnants/Aircraft/Falcon/Falcon_LOD1.glb",
+      "models/Remnants/Aircraft/Falcon/Falcon_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.711468,
+      "offsetX": 0.12499985,
+      "offsetY": 6.6790986,
+      "diameter": 56.731026,
+      "shadowWidth": 61.84407,
+      "shadowHeight": 36.02904,
+      "bottom": 4.011361,
+      "top": 17.628214
+    }
+  },
+  {
+    "name": "Airlifter",
+    "faction": "Remnants",
+    "type": "Aircraft",
+    "lods": [
+      "models/Remnants/Aircraft/Airlifter/Airlifter_LOD0.glb",
+      "models/Remnants/Aircraft/Airlifter/Airlifter_LOD1.glb",
+      "models/Remnants/Aircraft/Airlifter/Airlifter_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.581364,
+      "offsetX": 0.1875,
+      "offsetY": 0.35952497,
+      "diameter": 123.26223,
+      "shadowWidth": 135.58846,
+      "shadowHeight": 67.42393,
+      "bottom": 1.234015,
+      "top": 35.22199
+    }
+  },
+  {
+    "name": "Condor",
+    "faction": "Remnants",
+    "type": "Aircraft",
+    "lods": [
+      "models/Remnants/Aircraft/Condor/Condor_LOD0.glb",
+      "models/Remnants/Aircraft/Condor/Condor_LOD1.glb",
+      "models/Remnants/Aircraft/Condor/Condor_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.037802,
+      "offsetX": 1.1920929E-07,
+      "offsetY": 14.131169,
+      "diameter": 77.25702,
+      "shadowWidth": 84.98272,
+      "shadowHeight": 31.341894,
+      "bottom": 6.1342726,
+      "top": 24.106977
+    }
+  },
+  {
+    "name": "Colossus",
+    "faction": "Bunker",
+    "type": "Vehicle",
+    "lods": [
+      "models/Bunker/Vehicle/Colossus/Colossus_LOD0.glb",
+      "models/Bunker/Vehicle/Colossus/Colossus_LOD1.glb",
+      "models/Bunker/Vehicle/Colossus/Colossus_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.784227,
+      "offsetX": -0.062500104,
+      "offsetY": 29.122057,
+      "diameter": 76.971176,
+      "shadowWidth": 43.519104,
+      "shadowHeight": 21.677296,
+      "bottom": 0,
+      "top": 76.971176
+    }
+  },
+  {
+    "name": "Mechanoid",
+    "faction": "Bunker",
+    "type": "Vehicle",
+    "lods": [
+      "models/Bunker/Vehicle/Mechanoid/Mechanoid_LOD0.glb",
+      "models/Bunker/Vehicle/Mechanoid/Mechanoid_LOD1.glb",
+      "models/Bunker/Vehicle/Mechanoid/Mechanoid_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.93137,
+      "offsetX": 0.062499806,
+      "offsetY": 17.60967,
+      "diameter": 64.730995,
+      "shadowWidth": 71.204094,
+      "shadowHeight": 23.977474,
+      "bottom": 0,
+      "top": 57.573154
+    }
+  },
+  {
+    "name": "PlasmaTank",
+    "faction": "Bunker",
+    "type": "Vehicle",
+    "lods": [
+      "models/Bunker/Vehicle/PlasmaTank/PlasmaTank_LOD0.glb",
+      "models/Bunker/Vehicle/PlasmaTank/PlasmaTank_LOD1.glb",
+      "models/Bunker/Vehicle/PlasmaTank/PlasmaTank_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.270702,
+      "offsetX": -1.7881393E-07,
+      "offsetY": 10.825009,
+      "diameter": 91.95569,
+      "shadowWidth": 63.500797,
+      "shadowHeight": 58.399708,
+      "bottom": 0,
+      "top": 24.127697
+    }
+  },
+  {
+    "name": "GuardDroid",
+    "faction": "Bunker",
+    "type": "Vehicle",
+    "lods": [
+      "models/Bunker/Vehicle/GuardDroid/GuardDroid_LOD0.glb",
+      "models/Bunker/Vehicle/GuardDroid/GuardDroid_LOD1.glb",
+      "models/Bunker/Vehicle/GuardDroid/GuardDroid_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.308622,
+      "offsetX": 0.062499553,
+      "offsetY": 11.889911,
+      "diameter": 73.71045,
+      "shadowWidth": 76.096565,
+      "shadowHeight": 46.812424,
+      "bottom": 0,
+      "top": 30.835955
+    }
+  },
+  {
+    "name": "Crinoid",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/Crinoid/Crinoid_LOD0.glb",
+      "models/Ashborn/Vehicle/Crinoid/Crinoid_LOD1.glb",
+      "models/Ashborn/Vehicle/Crinoid/Crinoid_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 17.777401,
+      "offsetX": -1.8626451E-08,
+      "offsetY": 4.10262,
+      "diameter": 44.89835,
+      "shadowWidth": 49.04848,
+      "shadowHeight": 28.514282,
+      "bottom": 0,
+      "top": 18.64072
+    }
+  },
+  {
+    "name": "WarMastodon",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/WarMastodon/WarMastodon_LOD0.glb",
+      "models/Ashborn/Vehicle/WarMastodon/WarMastodon_LOD1.glb",
+      "models/Ashborn/Vehicle/WarMastodon/WarMastodon_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.826988,
+      "offsetX": 0.06250018,
+      "offsetY": 8.273446,
+      "diameter": 76.11944,
+      "shadowWidth": 51.00476,
+      "shadowHeight": 48.34234,
+      "bottom": 0,
+      "top": 46.35176
+    }
+  },
+  {
+    "name": "MegaBeetle",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/MegaBeetle/MegaBeetle_LOD0.glb",
+      "models/Ashborn/Vehicle/MegaBeetle/MegaBeetle_LOD1.glb",
+      "models/Ashborn/Vehicle/MegaBeetle/MegaBeetle_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.408726,
+      "offsetX": -0.56250095,
+      "offsetY": 17.439186,
+      "diameter": 107.18364,
+      "shadowWidth": 86.432625,
+      "shadowHeight": 68.070755,
+      "bottom": 0,
+      "top": 36.151848
+    }
+  },
+  {
+    "name": "MobileDerrick",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/MobileDerrick/MobileDerrick_LOD0.glb",
+      "models/Ashborn/Vehicle/MobileDerrick/MobileDerrick_LOD1.glb",
+      "models/Ashborn/Vehicle/MobileDerrick/MobileDerrick_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.110666,
+      "offsetX": 0.0625,
+      "offsetY": 8.990459,
+      "diameter": 66.23279,
+      "shadowWidth": 72.85607,
+      "shadowHeight": 34.076176,
+      "bottom": -0.4126703,
+      "top": 59.004696
+    }
+  },
+  {
+    "name": "MobileClanHall",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/MobileClanHall/MobileClanHall_LOD0.glb",
+      "models/Ashborn/Vehicle/MobileClanHall/MobileClanHall_LOD1.glb",
+      "models/Ashborn/Vehicle/MobileClanHall/MobileClanHall_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.016098,
+      "offsetX": 0.12499999,
+      "offsetY": 15.674953,
+      "diameter": 69.11714,
+      "shadowWidth": 76.028854,
+      "shadowHeight": 32.51825,
+      "bottom": 0,
+      "top": 67.78612
+    }
+  },
+  {
+    "name": "MissileCrab",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/MissileCrab/MissileCrab_LOD0.glb",
+      "models/Ashborn/Vehicle/MissileCrab/MissileCrab_LOD1.glb",
+      "models/Ashborn/Vehicle/MissileCrab/MissileCrab_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.626606,
+      "offsetX": -0.25000042,
+      "offsetY": 12.5891485,
+      "diameter": 92.358734,
+      "shadowWidth": 90.41778,
+      "shadowHeight": 58.655674,
+      "bottom": 0,
+      "top": 50.254997
+    }
+  },
+  {
+    "name": "WarHippo",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/WarHippo/WarHippo_LOD0.glb",
+      "models/Ashborn/Vehicle/WarHippo/WarHippo_LOD1.glb",
+      "models/Ashborn/Vehicle/WarHippo/WarHippo_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.408575,
+      "offsetX": 0,
+      "offsetY": 10.632656,
+      "diameter": 73.39251,
+      "shadowWidth": 48.909454,
+      "shadowHeight": 46.610504,
+      "bottom": 0,
+      "top": 49.749805
+    }
+  },
+  {
+    "name": "BullAntTanker",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/BullAntTanker/BullAntTanker_LOD0.glb",
+      "models/Ashborn/Vehicle/BullAntTanker/BullAntTanker_LOD1.glb",
+      "models/Ashborn/Vehicle/BullAntTanker/BullAntTanker_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.674105,
+      "offsetX": -0.31250003,
+      "offsetY": 8.304392,
+      "diameter": 57.533405,
+      "shadowWidth": 56.115635,
+      "shadowHeight": 36.53862,
+      "bottom": -0.14279637,
+      "top": 40.612953
+    }
+  },
+  {
+    "name": "DireWolf",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/DireWolf/DireWolf_LOD0.glb",
+      "models/Ashborn/Vehicle/DireWolf/DireWolf_LOD1.glb",
+      "models/Ashborn/Vehicle/DireWolf/DireWolf_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 17.34531,
+      "offsetX": -0.062499784,
+      "offsetY": 4.5399685,
+      "diameter": 39.90952,
+      "shadowWidth": 16.048723,
+      "shadowHeight": 25.34595,
+      "bottom": 0,
+      "top": 26.568707
+    }
+  },
+  {
+    "name": "Interceptor",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/Interceptor/Interceptor_LOD0.glb",
+      "models/Mechanoids/Vehicle/Interceptor/Interceptor_LOD1.glb",
+      "models/Mechanoids/Vehicle/Interceptor/Interceptor_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.26852,
+      "offsetX": 0.93749994,
+      "offsetY": 11.68074,
+      "diameter": 41.761307,
+      "shadowWidth": 37.88294,
+      "shadowHeight": 17.719109,
+      "bottom": 5.8331275,
+      "top": 47.594433
+    }
+  },
+  {
+    "name": "ArcStrider",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/ArcStrider/ArcStrider_LOD0.glb",
+      "models/Mechanoids/Vehicle/ArcStrider/ArcStrider_LOD1.glb",
+      "models/Mechanoids/Vehicle/ArcStrider/ArcStrider_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.638477,
+      "offsetX": 0.5,
+      "offsetY": 0.9988738,
+      "diameter": 62.244026,
+      "shadowWidth": 63.774773,
+      "shadowHeight": 39.530266,
+      "bottom": 0,
+      "top": 21.63508
+    }
+  },
+  {
+    "name": "PlasmaFortress",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/PlasmaFortress/PlasmaFortress_LOD0.glb",
+      "models/Mechanoids/Vehicle/PlasmaFortress/PlasmaFortress_LOD1.glb",
+      "models/Mechanoids/Vehicle/PlasmaFortress/PlasmaFortress_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.979,
+      "offsetX": -0.3125001,
+      "offsetY": 12.94055,
+      "diameter": 45.083397,
+      "shadowWidth": 37.717354,
+      "shadowHeight": 26.383106,
+      "bottom": 5.046928,
+      "top": 50.130325
+    }
+  },
+  {
+    "name": "MobileOilbot",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/MobileOilbot/MobileOilbot_LOD0.glb",
+      "models/Mechanoids/Vehicle/MobileOilbot/MobileOilbot_LOD1.glb",
+      "models/Mechanoids/Vehicle/MobileOilbot/MobileOilbot_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.650438,
+      "offsetX": -0.06250006,
+      "offsetY": 28.631214,
+      "diameter": 67.52328,
+      "shadowWidth": 74.275604,
+      "shadowHeight": 29.888111,
+      "bottom": 0,
+      "top": 61.744396
+    }
+  },
+  {
+    "name": "MobileBarn",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/MobileBarn/MobileBarn_LOD0.glb",
+      "models/Mechanoids/Vehicle/MobileBarn/MobileBarn_LOD1.glb",
+      "models/Mechanoids/Vehicle/MobileBarn/MobileBarn_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.8127,
+      "offsetX": -0.06249988,
+      "offsetY": 9.358917,
+      "diameter": 64.15358,
+      "shadowWidth": 63.16303,
+      "shadowHeight": 40.742996,
+      "bottom": 0,
+      "top": 39.673004
+    }
+  },
+  {
+    "name": "Radiator",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/Radiator/Radiator_LOD0.glb",
+      "models/Mechanoids/Vehicle/Radiator/Radiator_LOD1.glb",
+      "models/Mechanoids/Vehicle/Radiator/Radiator_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 26.56694,
+      "offsetX": -0.5000001,
+      "offsetY": 18.864285,
+      "diameter": 38.079937,
+      "shadowWidth": 41.88793,
+      "shadowHeight": 24.18401,
+      "bottom": 5.901086,
+      "top": 43.98102
+    }
+  },
+  {
+    "name": "Tankbot",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/Tankbot/Tankbot_LOD0.glb",
+      "models/Mechanoids/Vehicle/Tankbot/Tankbot_LOD1.glb",
+      "models/Mechanoids/Vehicle/Tankbot/Tankbot_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.265804,
+      "offsetX": 7.450581E-09,
+      "offsetY": 13.210934,
+      "diameter": 44.244255,
+      "shadowWidth": 48.668682,
+      "shadowHeight": 27.984741,
+      "bottom": 0,
+      "top": 29.792036
+    }
+  },
+  {
+    "name": "Patrolbot",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/Patrolbot/Patrolbot_LOD0.glb",
+      "models/Mechanoids/Vehicle/Patrolbot/Patrolbot_LOD1.glb",
+      "models/Mechanoids/Vehicle/Patrolbot/Patrolbot_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.334116,
+      "offsetX": -1.6391277E-07,
+      "offsetY": 10.332081,
+      "diameter": 41.82912,
+      "shadowWidth": 46.012035,
+      "shadowHeight": 18.931135,
+      "bottom": 0.48180938,
+      "top": 21.343212
+    }
+  },
+  {
+    "name": "OilHauler",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/OilHauler/OilHauler_LOD0.glb",
+      "models/Mechanoids/Vehicle/OilHauler/OilHauler_LOD1.glb",
+      "models/Mechanoids/Vehicle/OilHauler/OilHauler_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.654339,
+      "offsetX": 7.4505806E-08,
+      "offsetY": 10.949326,
+      "diameter": 39.804142,
+      "shadowWidth": 37.168373,
+      "shadowHeight": 25.279026,
+      "bottom": -0.21301892,
+      "top": 22.536211
+    }
+  },
+  {
+    "name": "ViperTank",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/ViperTank/ViperTank_LOD0.glb",
+      "models/Remnants/Vehicle/ViperTank/ViperTank_LOD1.glb",
+      "models/Remnants/Vehicle/ViperTank/ViperTank_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.888721,
+      "offsetX": 0.0625,
+      "offsetY": 5.3619423,
+      "diameter": 41.654797,
+      "shadowWidth": 40.070873,
+      "shadowHeight": 26.45435,
+      "bottom": 0,
+      "top": 22.451115
+    }
+  },
+  {
+    "name": "Ironclad",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/Ironclad/Ironclad_LOD0.glb",
+      "models/Remnants/Vehicle/Ironclad/Ironclad_LOD1.glb",
+      "models/Remnants/Vehicle/Ironclad/Ironclad_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.179665,
+      "offsetX": 1.4901161E-07,
+      "offsetY": 9.412882,
+      "diameter": 66.5138,
+      "shadowWidth": 62.8482,
+      "shadowHeight": 42.241936,
+      "bottom": 0,
+      "top": 34.650364
+    }
+  },
+  {
+    "name": "Behemoth",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/Behemoth/Behemoth_LOD0.glb",
+      "models/Remnants/Vehicle/Behemoth/Behemoth_LOD1.glb",
+      "models/Remnants/Vehicle/Behemoth/Behemoth_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.914766,
+      "offsetX": 0.062499702,
+      "offsetY": 5.334346,
+      "diameter": 62.17,
+      "shadowWidth": 67.18151,
+      "shadowHeight": 39.48325,
+      "bottom": 0,
+      "top": 36.890297
+    }
+  },
+  {
+    "name": "ATV",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/ATV/ATV_LOD0.glb",
+      "models/Remnants/Vehicle/ATV/ATV_LOD1.glb",
+      "models/Remnants/Vehicle/ATV/ATV_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.825836,
+      "offsetX": 7.450581E-09,
+      "offsetY": 9.187317,
+      "diameter": 37.426735,
+      "shadowWidth": 41.130074,
+      "shadowHeight": 23.769169,
+      "bottom": 0.13447307,
+      "top": 22.899422
+    }
+  },
+  {
+    "name": "DirtBike",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/DirtBike/DirtBike_LOD0.glb",
+      "models/Remnants/Vehicle/DirtBike/DirtBike_LOD1.glb",
+      "models/Remnants/Vehicle/DirtBike/DirtBike_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.64384,
+      "offsetX": 0.062499717,
+      "offsetY": 5.6383915,
+      "diameter": 49.457237,
+      "shadowWidth": 24.713902,
+      "shadowHeight": 31.409565,
+      "bottom": 0,
+      "top": 19.96132
+    }
+  },
+  {
+    "name": "HoverBuggy",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/HoverBuggy/HoverBuggy_LOD0.glb",
+      "models/Remnants/Vehicle/HoverBuggy/HoverBuggy_LOD1.glb",
+      "models/Remnants/Vehicle/HoverBuggy/HoverBuggy_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.385849,
+      "offsetX": 0.12499983,
+      "offsetY": 8.205896,
+      "diameter": 47.40326,
+      "shadowWidth": 22.836441,
+      "shadowHeight": 30.105114,
+      "bottom": 5.091192,
+      "top": 20.125303
+    }
+  },
+  {
+    "name": "MobileDrillRig",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/MobileDrillRig/MobileDrillRig_LOD0.glb",
+      "models/Remnants/Vehicle/MobileDrillRig/MobileDrillRig_LOD1.glb",
+      "models/Remnants/Vehicle/MobileDrillRig/MobileDrillRig_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.160633,
+      "offsetX": 0,
+      "offsetY": 7.8680606,
+      "diameter": 61.212894,
+      "shadowWidth": 47.236675,
+      "shadowHeight": 38.875412,
+      "bottom": 0,
+      "top": 27.146843
+    }
+  },
+  {
+    "name": "MobileOutpost",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/MobileOutpost/MobileOutpost_LOD0.glb",
+      "models/Remnants/Vehicle/MobileOutpost/MobileOutpost_LOD1.glb",
+      "models/Remnants/Vehicle/MobileOutpost/MobileOutpost_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.16668,
+      "offsetX": 3.5762787E-07,
+      "offsetY": 8.189971,
+      "diameter": 78.80708,
+      "shadowWidth": 82.861275,
+      "shadowHeight": 50.04922,
+      "bottom": 0,
+      "top": 47.025627
+    }
+  },
+  {
+    "name": "OilTanker",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/OilTanker/OilTanker_LOD0.glb",
+      "models/Remnants/Vehicle/OilTanker/OilTanker_LOD1.glb",
+      "models/Remnants/Vehicle/OilTanker/OilTanker_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.724928,
+      "offsetX": 0.06249985,
+      "offsetY": 6.177224,
+      "diameter": 53.205326,
+      "shadowWidth": 38.767128,
+      "shadowHeight": 33.78992,
+      "bottom": 0.69665784,
+      "top": 24.160873
+    }
+  },
+  {
+    "name": "BarrageCraft",
+    "faction": "Remnants",
+    "type": "Vehicle",
+    "lods": [
+      "models/Remnants/Vehicle/BarrageCraft/BarrageCraft_LOD0.glb",
+      "models/Remnants/Vehicle/BarrageCraft/BarrageCraft_LOD1.glb",
+      "models/Remnants/Vehicle/BarrageCraft/BarrageCraft_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.653774,
+      "offsetX": 0.062499687,
+      "offsetY": 16.755585,
+      "diameter": 80.93981,
+      "shadowWidth": 65.05498,
+      "shadowHeight": 51.403683,
+      "bottom": 8.803554,
+      "top": 38.23354
+    }
+  },
+  {
+    "name": "BloodAltar",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/BloodAltar/BloodAltar_LOD0.glb",
+      "models/Ashborn/Building/BloodAltar/BloodAltar_LOD1.glb",
+      "models/Ashborn/Building/BloodAltar/BloodAltar_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.115774,
+      "offsetX": -2,
+      "offsetY": 14.846573,
+      "diameter": 128.73381,
+      "shadowWidth": 118.90357,
+      "shadowHeight": 72.564354,
+      "bottom": 0,
+      "top": 129.50395
+    }
+  },
+  {
+    "name": "BeastEnclosure",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/BeastEnclosure/BeastEnclosure_LOD0.glb",
+      "models/Ashborn/Building/BeastEnclosure/BeastEnclosure_LOD1.glb",
+      "models/Ashborn/Building/BeastEnclosure/BeastEnclosure_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.21731,
+      "offsetX": 3.8251896,
+      "offsetY": 18.83176,
+      "diameter": 137.68372,
+      "shadowWidth": 151.45209,
+      "shadowHeight": 83.34074,
+      "bottom": 0,
+      "top": 71.16815
+    }
+  },
+  {
+    "name": "ClanHall",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/ClanHall/ClanHall_LOD0.glb",
+      "models/Ashborn/Building/ClanHall/ClanHall_LOD1.glb",
+      "models/Ashborn/Building/ClanHall/ClanHall_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.097963,
+      "offsetX": 4.403114,
+      "offsetY": 23.706682,
+      "diameter": 151.29044,
+      "shadowWidth": 154.04343,
+      "shadowHeight": 96.08233,
+      "bottom": 0,
+      "top": 92.813484
+    }
+  },
+  {
+    "name": "PowerPlant",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/PowerPlant/PowerPlant_LOD0.glb",
+      "models/Ashborn/Building/PowerPlant/PowerPlant_LOD1.glb",
+      "models/Ashborn/Building/PowerPlant/PowerPlant_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.995728,
+      "offsetX": -3.2060018,
+      "offsetY": 35.743767,
+      "diameter": 109.11086,
+      "shadowWidth": 120.02195,
+      "shadowHeight": 63.323826,
+      "bottom": 0,
+      "top": 81.244606
+    }
+  },
+  {
+    "name": "WarriorHall",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/WarriorHall/WarriorHall_LOD0.glb",
+      "models/Ashborn/Building/WarriorHall/WarriorHall_LOD1.glb",
+      "models/Ashborn/Building/WarriorHall/WarriorHall_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.052944,
+      "offsetX": -6.293373,
+      "offsetY": 12.181501,
+      "diameter": 116.91238,
+      "shadowWidth": 117.97058,
+      "shadowHeight": 74.24933,
+      "bottom": 0,
+      "top": 54.63013
+    }
+  },
+  {
+    "name": "HealingTent",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/HealingTent/HealingTent_LOD0.glb",
+      "models/Ashborn/Building/HealingTent/HealingTent_LOD1.glb",
+      "models/Ashborn/Building/HealingTent/HealingTent_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.852304,
+      "offsetX": -5.683142,
+      "offsetY": 15.975512,
+      "diameter": 141.85779,
+      "shadowWidth": 156.04356,
+      "shadowHeight": 86.988686,
+      "bottom": 0,
+      "top": 49.386112
+    }
+  },
+  {
+    "name": "Derrick",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/Derrick/Derrick_LOD0.glb",
+      "models/Ashborn/Building/Derrick/Derrick_LOD1.glb",
+      "models/Ashborn/Building/Derrick/Derrick_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.995045,
+      "offsetX": 1.231503,
+      "offsetY": 16.658066,
+      "diameter": 107.26407,
+      "shadowWidth": 113.70742,
+      "shadowHeight": 68.12183,
+      "bottom": 0,
+      "top": 86.23542
+    }
+  },
+  {
+    "name": "BigPig",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/BigPig/BigPig_LOD0.glb",
+      "models/Ashborn/Building/BigPig/BigPig_LOD1.glb",
+      "models/Ashborn/Building/BigPig/BigPig_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 17.915733,
+      "offsetX": -1.5,
+      "offsetY": 10.779155,
+      "diameter": 50.75923,
+      "shadowWidth": 34.185524,
+      "shadowHeight": 32.236443,
+      "bottom": 0,
+      "top": 32.90067
+    }
+  },
+  {
+    "name": "Forge",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/Forge/Forge_LOD0.glb",
+      "models/Ashborn/Building/Forge/Forge_LOD1.glb",
+      "models/Ashborn/Building/Forge/Forge_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.949755,
+      "offsetX": -4.2020917,
+      "offsetY": 24.69529,
+      "diameter": 86.79971,
+      "shadowWidth": 95.47968,
+      "shadowHeight": 52.069187,
+      "bottom": 0,
+      "top": 85.79324
+    }
+  },
+  {
+    "name": "AlchemyHall",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/AlchemyHall/AlchemyHall_LOD0.glb",
+      "models/Ashborn/Building/AlchemyHall/AlchemyHall_LOD1.glb",
+      "models/Ashborn/Building/AlchemyHall/AlchemyHall_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.156445,
+      "offsetX": -1.0227536,
+      "offsetY": 19.099974,
+      "diameter": 85.16643,
+      "shadowWidth": 93.26414,
+      "shadowHeight": 54.087948,
+      "bottom": 0,
+      "top": 68.53353
+    }
+  },
+  {
+    "name": "PigPen",
+    "faction": "Ashborn",
+    "type": "Building",
+    "lods": [
+      "models/Ashborn/Building/PigPen/PigPen_LOD0.glb",
+      "models/Ashborn/Building/PigPen/PigPen_LOD1.glb",
+      "models/Ashborn/Building/PigPen/PigPen_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.679632,
+      "offsetX": 5.5884786,
+      "offsetY": 4.7619133,
+      "diameter": 123.25701,
+      "shadowWidth": 112.12506,
+      "shadowHeight": 78.27872,
+      "bottom": 0,
+      "top": 70.23551
+    }
+  },
+  {
+    "name": "PowerUnit",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/PowerUnit/PowerUnit_LOD0.glb",
+      "models/Mechanoids/Building/PowerUnit/PowerUnit_LOD1.glb",
+      "models/Mechanoids/Building/PowerUnit/PowerUnit_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.429848,
+      "offsetX": -0.6074785,
+      "offsetY": 9.3686905,
+      "diameter": 132.52214,
+      "shadowWidth": 145.77435,
+      "shadowHeight": 61.518936,
+      "bottom": 0,
+      "top": 100.8162
+    }
+  },
+  {
+    "name": "WeaponControl",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/WeaponControl/WeaponControl_LOD0.glb",
+      "models/Mechanoids/Building/WeaponControl/WeaponControl_LOD1.glb",
+      "models/Mechanoids/Building/WeaponControl/WeaponControl_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.929478,
+      "offsetX": 1.5,
+      "offsetY": 12.665362,
+      "diameter": 91.72856,
+      "shadowWidth": 93.29216,
+      "shadowHeight": 58.25546,
+      "bottom": 0,
+      "top": 53.381126
+    }
+  },
+  {
+    "name": "MacrounitFactory",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/MacrounitFactory/MacrounitFactory_LOD0.glb",
+      "models/Mechanoids/Building/MacrounitFactory/MacrounitFactory_LOD1.glb",
+      "models/Mechanoids/Building/MacrounitFactory/MacrounitFactory_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.662207,
+      "offsetX": -3.2061677,
+      "offsetY": 14.380049,
+      "diameter": 107.5754,
+      "shadowWidth": 110.67121,
+      "shadowHeight": 68.31956,
+      "bottom": 0,
+      "top": 54.856438
+    }
+  },
+  {
+    "name": "Oilbot",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/Oilbot/Oilbot_LOD0.glb",
+      "models/Mechanoids/Building/Oilbot/Oilbot_LOD1.glb",
+      "models/Mechanoids/Building/Oilbot/Oilbot_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.320278,
+      "offsetX": 3.3792386,
+      "offsetY": 27.005964,
+      "diameter": 94.900635,
+      "shadowWidth": 104.3907,
+      "shadowHeight": 40.78041,
+      "bottom": 0,
+      "top": 73.5846
+    }
+  },
+  {
+    "name": "LogicCore",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/LogicCore/LogicCore_LOD0.glb",
+      "models/Mechanoids/Building/LogicCore/LogicCore_LOD1.glb",
+      "models/Mechanoids/Building/LogicCore/LogicCore_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.875645,
+      "offsetX": -0.27920792,
+      "offsetY": 3.0246363,
+      "diameter": 105.34419,
+      "shadowWidth": 114.54393,
+      "shadowHeight": 66.90255,
+      "bottom": 0,
+      "top": 35.0739
+    }
+  },
+  {
+    "name": "Barn",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/Barn/Barn_LOD0.glb",
+      "models/Mechanoids/Building/Barn/Barn_LOD1.glb",
+      "models/Mechanoids/Building/Barn/Barn_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.168373,
+      "offsetX": 1.5,
+      "offsetY": 29.28984,
+      "diameter": 113.46297,
+      "shadowWidth": 117.04339,
+      "shadowHeight": 72.05866,
+      "bottom": 0,
+      "top": 111.95219
+    }
+  },
+  {
+    "name": "MaintenanceDepot",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/MaintenanceDepot/MaintenanceDepot_LOD0.glb",
+      "models/Mechanoids/Building/MaintenanceDepot/MaintenanceDepot_LOD1.glb",
+      "models/Mechanoids/Building/MaintenanceDepot/MaintenanceDepot_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.726397,
+      "offsetX": -4.776984,
+      "offsetY": 28.37008,
+      "diameter": 124.50868,
+      "shadowWidth": 136.95955,
+      "shadowHeight": 75.081924,
+      "bottom": 0,
+      "top": 70.5941
+    }
+  },
+  {
+    "name": "Windmill",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/Windmill/Windmill_LOD0.glb",
+      "models/Mechanoids/Building/Windmill/Windmill_LOD1.glb",
+      "models/Mechanoids/Building/Windmill/Windmill_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.615171,
+      "offsetX": 2.6842456,
+      "offsetY": 7.183916,
+      "diameter": 80.2279,
+      "shadowWidth": 55.408695,
+      "shadowHeight": 18.085728,
+      "bottom": 0,
+      "top": 80.2279
+    }
+  },
+  {
+    "name": "WindTurbine",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/WindTurbine/WindTurbine_LOD0.glb",
+      "models/Mechanoids/Building/WindTurbine/WindTurbine_LOD1.glb",
+      "models/Mechanoids/Building/WindTurbine/WindTurbine_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.037228,
+      "offsetX": 0,
+      "offsetY": 20.357012,
+      "diameter": 82.15297,
+      "shadowWidth": 90.36827,
+      "shadowHeight": 51.830456,
+      "bottom": 0,
+      "top": 68.082954
+    }
+  },
+  {
+    "name": "Barracks",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/Barracks/Barracks_LOD0.glb",
+      "models/Remnants/Building/Barracks/Barracks_LOD1.glb",
+      "models/Remnants/Building/Barracks/Barracks_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.858137,
+      "offsetX": 7.591958,
+      "offsetY": 29.820131,
+      "diameter": 82.25841,
+      "shadowWidth": 90.48425,
+      "shadowHeight": 50.125793,
+      "bottom": 0,
+      "top": 51.581272
+    }
+  },
+  {
+    "name": "DrillRig",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/DrillRig/DrillRig_LOD0.glb",
+      "models/Remnants/Building/DrillRig/DrillRig_LOD1.glb",
+      "models/Remnants/Building/DrillRig/DrillRig_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.31477,
+      "offsetX": 8.758711,
+      "offsetY": 18.458286,
+      "diameter": 76.14534,
+      "shadowWidth": 83.75987,
+      "shadowHeight": 44.05987,
+      "bottom": 0,
+      "top": 65.88748
+    }
+  },
+  {
+    "name": "ResearchLab",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/ResearchLab/ResearchLab_LOD0.glb",
+      "models/Remnants/Building/ResearchLab/ResearchLab_LOD1.glb",
+      "models/Remnants/Building/ResearchLab/ResearchLab_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.3353,
+      "offsetX": 5.257148,
+      "offsetY": 19.429499,
+      "diameter": 96.90919,
+      "shadowWidth": 106.600105,
+      "shadowHeight": 43.223145,
+      "bottom": 0,
+      "top": 77.112625
+    }
+  },
+  {
+    "name": "PowerStation",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/PowerStation/PowerStation_LOD0.glb",
+      "models/Remnants/Building/PowerStation/PowerStation_LOD1.glb",
+      "models/Remnants/Building/PowerStation/PowerStation_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.531717,
+      "offsetX": 13.944555,
+      "offsetY": 24.616852,
+      "diameter": 128.2988,
+      "shadowWidth": 108.9335,
+      "shadowHeight": 81.480675,
+      "bottom": 0,
+      "top": 52.12342
+    }
+  },
+  {
+    "name": "MachineShop",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/MachineShop/MachineShop_LOD0.glb",
+      "models/Remnants/Building/MachineShop/MachineShop_LOD1.glb",
+      "models/Remnants/Building/MachineShop/MachineShop_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.505909,
+      "offsetX": 4.482288,
+      "offsetY": 24.333658,
+      "diameter": 125.72722,
+      "shadowWidth": 138.29994,
+      "shadowHeight": 70.14582,
+      "bottom": 0,
+      "top": 66.447655
+    }
+  },
+  {
+    "name": "RepairBay",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/RepairBay/RepairBay_LOD0.glb",
+      "models/Remnants/Building/RepairBay/RepairBay_LOD1.glb",
+      "models/Remnants/Building/RepairBay/RepairBay_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.169298,
+      "offsetX": 38.907143,
+      "offsetY": 16.109734,
+      "diameter": 132.16907,
+      "shadowWidth": 119.07114,
+      "shadowHeight": 83.93863,
+      "bottom": 0,
+      "top": 64.67146
+    }
+  },
+  {
+    "name": "SolarCollector",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/SolarCollector/SolarCollector_LOD0.glb",
+      "models/Remnants/Building/SolarCollector/SolarCollector_LOD1.glb",
+      "models/Remnants/Building/SolarCollector/SolarCollector_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.872557,
+      "offsetX": -2.5,
+      "offsetY": 17.565922,
+      "diameter": 58.424427,
+      "shadowWidth": 51.116505,
+      "shadowHeight": 29.512125,
+      "bottom": 0,
+      "top": 58.921997
+    }
+  },
+  {
+    "name": "Outpost",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/Outpost/Outpost_LOD0.glb",
+      "models/Remnants/Building/Outpost/Outpost_LOD1.glb",
+      "models/Remnants/Building/Outpost/Outpost_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.210606,
+      "offsetX": 16.199234,
+      "offsetY": 29.968868,
+      "diameter": 115.094635,
+      "shadowWidth": 112.65437,
+      "shadowHeight": 61.524693,
+      "bottom": 0,
+      "top": 115.18827
+    }
+  },
+  {
+    "name": "ThermalExchanger",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/ThermalExchanger/ThermalExchanger_LOD0.glb",
+      "models/Remnants/Building/ThermalExchanger/ThermalExchanger_LOD1.glb",
+      "models/Remnants/Building/ThermalExchanger/ThermalExchanger_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.43748,
+      "offsetX": 0.9216249,
+      "offsetY": 12.4171915,
+      "diameter": 111.99465,
+      "shadowWidth": 123.19412,
+      "shadowHeight": 55.36359,
+      "bottom": 0,
+      "top": 29.574493
+    }
+  },
+  {
+    "name": "Armoury",
+    "faction": "Remnants",
+    "type": "Building",
+    "lods": [
+      "models/Remnants/Building/Armoury/Armoury_LOD0.glb",
+      "models/Remnants/Building/Armoury/Armoury_LOD1.glb",
+      "models/Remnants/Building/Armoury/Armoury_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.896362,
+      "offsetX": 7.134699,
+      "offsetY": 20.11049,
+      "diameter": 82.77808,
+      "shadowWidth": 91.05589,
+      "shadowHeight": 49.619545,
+      "bottom": 0,
+      "top": 82.31198
+    }
+  },
+  {
+    "name": "BazookaBattery",
+    "faction": "Ashborn",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Ashborn/DefenseTower/BazookaBattery/BazookaBattery_LOD0.glb",
+      "models/Ashborn/DefenseTower/BazookaBattery/BazookaBattery_LOD1.glb",
+      "models/Ashborn/DefenseTower/BazookaBattery/BazookaBattery_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.213438,
+      "offsetX": -2.2317865,
+      "offsetY": 2.2466373,
+      "diameter": 46.424015,
+      "shadowWidth": 47.44174,
+      "shadowHeight": 27.974022,
+      "bottom": 0,
+      "top": 46.433277
+    }
+  },
+  {
+    "name": "TheWorm",
+    "faction": "Ashborn",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Ashborn/DefenseTower/TheWorm/TheWorm_LOD0.glb",
+      "models/Ashborn/DefenseTower/TheWorm/TheWorm_LOD1.glb",
+      "models/Ashborn/DefenseTower/TheWorm/TheWorm_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.705265,
+      "offsetX": -0.5,
+      "offsetY": 6.810355,
+      "diameter": 58.777306,
+      "shadowWidth": 64.65504,
+      "shadowHeight": 35.938244,
+      "bottom": 0,
+      "top": 52.287994
+    }
+  },
+  {
+    "name": "BoneCrusher",
+    "faction": "Ashborn",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Ashborn/DefenseTower/BoneCrusher/BoneCrusher_LOD0.glb",
+      "models/Ashborn/DefenseTower/BoneCrusher/BoneCrusher_LOD1.glb",
+      "models/Ashborn/DefenseTower/BoneCrusher/BoneCrusher_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.788866,
+      "offsetX": 0.8788287,
+      "offsetY": 3.1020412,
+      "diameter": 39.283283,
+      "shadowWidth": 35.95496,
+      "shadowHeight": 22.39584,
+      "bottom": 0,
+      "top": 40.902214
+    }
+  },
+  {
+    "name": "SoulEater",
+    "faction": "Ashborn",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Ashborn/DefenseTower/SoulEater/SoulEater_LOD0.glb",
+      "models/Ashborn/DefenseTower/SoulEater/SoulEater_LOD1.glb",
+      "models/Ashborn/DefenseTower/SoulEater/SoulEater_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.644009,
+      "offsetX": -0.5,
+      "offsetY": 4.6769295,
+      "diameter": 74.0496,
+      "shadowWidth": 64.618126,
+      "shadowHeight": 39.839237,
+      "bottom": 0,
+      "top": 74.0496
+    }
+  },
+  {
+    "name": "LightningGenerator",
+    "faction": "Mechanoids",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Mechanoids/DefenseTower/LightningGenerator/LightningGenerator_LOD0.glb",
+      "models/Mechanoids/DefenseTower/LightningGenerator/LightningGenerator_LOD1.glb",
+      "models/Mechanoids/DefenseTower/LightningGenerator/LightningGenerator_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.558113,
+      "offsetX": -0.5,
+      "offsetY": 20.182384,
+      "diameter": 56.60377,
+      "shadowWidth": 62.26415,
+      "shadowHeight": 35.948223,
+      "bottom": 0,
+      "top": 52.93976
+    }
+  },
+  {
+    "name": "SeedTurret",
+    "faction": "Mechanoids",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Mechanoids/DefenseTower/SeedTurret/SeedTurret_LOD0.glb",
+      "models/Mechanoids/DefenseTower/SeedTurret/SeedTurret_LOD1.glb",
+      "models/Mechanoids/DefenseTower/SeedTurret/SeedTurret_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 17.857449,
+      "offsetX": 5.082246,
+      "offsetY": 5.884224,
+      "diameter": 45.008545,
+      "shadowWidth": 39.155685,
+      "shadowHeight": 28.584265,
+      "bottom": 0,
+      "top": 37.905567
+    }
+  },
+  {
+    "name": "PodCannon",
+    "faction": "Mechanoids",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Mechanoids/DefenseTower/PodCannon/PodCannon_LOD0.glb",
+      "models/Mechanoids/DefenseTower/PodCannon/PodCannon_LOD1.glb",
+      "models/Mechanoids/DefenseTower/PodCannon/PodCannon_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 23.501402,
+      "offsetX": 0.7675798,
+      "offsetY": 1.1684217,
+      "diameter": 87.13948,
+      "shadowWidth": 80.36631,
+      "shadowHeight": 55.341003,
+      "bottom": 0,
+      "top": 40.169342
+    }
+  },
+  {
+    "name": "SolarIntensifier",
+    "faction": "Mechanoids",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Mechanoids/DefenseTower/SolarIntensifier/SolarIntensifier_LOD0.glb",
+      "models/Mechanoids/DefenseTower/SolarIntensifier/SolarIntensifier_LOD1.glb",
+      "models/Mechanoids/DefenseTower/SolarIntensifier/SolarIntensifier_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.019205,
+      "offsetX": -0.048114218,
+      "offsetY": 2.9465342,
+      "diameter": 33.94396,
+      "shadowWidth": 36.66397,
+      "shadowHeight": 21.557308,
+      "bottom": 0,
+      "top": 31.38125
+    }
+  },
+  {
+    "name": "AntiAircraftTower",
+    "faction": "Remnants",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Remnants/DefenseTower/AntiAircraftTower/AntiAircraftTower_LOD0.glb",
+      "models/Remnants/DefenseTower/AntiAircraftTower/AntiAircraftTower_LOD1.glb",
+      "models/Remnants/DefenseTower/AntiAircraftTower/AntiAircraftTower_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.067196,
+      "offsetX": 3.46986,
+      "offsetY": -0.24135208,
+      "diameter": 44.232178,
+      "shadowWidth": 48.655396,
+      "shadowHeight": 25.43745,
+      "bottom": 0,
+      "top": 41.222622
+    }
+  },
+  {
+    "name": "CannonTower",
+    "faction": "Remnants",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Remnants/DefenseTower/CannonTower/CannonTower_LOD0.glb",
+      "models/Remnants/DefenseTower/CannonTower/CannonTower_LOD1.glb",
+      "models/Remnants/DefenseTower/CannonTower/CannonTower_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 17.470636,
+      "offsetX": 4.5404387,
+      "offsetY": -7.133277,
+      "diameter": 53.716076,
+      "shadowWidth": 35.755188,
+      "shadowHeight": 34.114292,
+      "bottom": 0,
+      "top": 42.107807
+    }
+  },
+  {
+    "name": "LaserDestroyer",
+    "faction": "Remnants",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Remnants/DefenseTower/LaserDestroyer/LaserDestroyer_LOD0.glb",
+      "models/Remnants/DefenseTower/LaserDestroyer/LaserDestroyer_LOD1.glb",
+      "models/Remnants/DefenseTower/LaserDestroyer/LaserDestroyer_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.369282,
+      "offsetX": 1,
+      "offsetY": -3.3778172,
+      "diameter": 72.818886,
+      "shadowWidth": 78.75235,
+      "shadowHeight": 46.246204,
+      "bottom": 0,
+      "top": 52.444878
+    }
+  },
+  {
+    "name": "SentryGun",
+    "faction": "Remnants",
+    "type": "DefenseTower",
+    "lods": [
+      "models/Remnants/DefenseTower/SentryGun/SentryGun_LOD0.glb",
+      "models/Remnants/DefenseTower/SentryGun/SentryGun_LOD1.glb",
+      "models/Remnants/DefenseTower/SentryGun/SentryGun_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.545952,
+      "offsetX": 1.6311452,
+      "offsetY": -3.958702,
+      "diameter": 42.585,
+      "shadowWidth": 36.35693,
+      "shadowHeight": 27.045107,
+      "bottom": 0,
+      "top": 30.187925
+    }
+  },
+  {
+    "name": "Bonebreaker",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/Bonebreaker/Bonebreaker_LOD0.glb",
+      "models/Ashborn/Infantry/Bonebreaker/Bonebreaker_LOD1.glb",
+      "models/Ashborn/Infantry/Bonebreaker/Bonebreaker_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.439224,
+      "offsetX": 0.25000018,
+      "offsetY": 1.7904319,
+      "diameter": 28.457893,
+      "shadowWidth": 17.346977,
+      "shadowHeight": 18.073189,
+      "bottom": 0,
+      "top": 21.867329
+    }
+  },
+  {
+    "name": "Berzerker",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/Berzerker/Berzerker_LOD0.glb",
+      "models/Ashborn/Infantry/Berzerker/Berzerker_LOD1.glb",
+      "models/Ashborn/Infantry/Berzerker/Berzerker_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.561071,
+      "offsetX": 0.1875001,
+      "offsetY": 1.4916084,
+      "diameter": 38.94362,
+      "shadowWidth": 13.166794,
+      "shadowHeight": 17.901464,
+      "bottom": 0,
+      "top": 38.94362
+    }
+  },
+  {
+    "name": "SpiritArcher",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/SpiritArcher/SpiritArcher_LOD0.glb",
+      "models/Ashborn/Infantry/SpiritArcher/SpiritArcher_LOD1.glb",
+      "models/Ashborn/Infantry/SpiritArcher/SpiritArcher_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.47422,
+      "offsetX": 0.37500006,
+      "offsetY": -0.2426871,
+      "diameter": 42.91228,
+      "shadowWidth": 23.517197,
+      "shadowHeight": 13.490057,
+      "bottom": 0,
+      "top": 42.91228
+    }
+  },
+  {
+    "name": "Martyr",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/Martyr/Martyr_LOD0.glb",
+      "models/Ashborn/Infantry/Martyr/Martyr_LOD1.glb",
+      "models/Ashborn/Infantry/Martyr/Martyr_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.611883,
+      "offsetX": 0.06249988,
+      "offsetY": 3.9168265,
+      "diameter": 29.897673,
+      "shadowWidth": 15.893179,
+      "shadowHeight": 8.742206,
+      "bottom": 0,
+      "top": 29.897673
+    }
+  },
+  {
+    "name": "Tinkerer",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/Tinkerer/Tinkerer_LOD0.glb",
+      "models/Ashborn/Infantry/Tinkerer/Tinkerer_LOD1.glb",
+      "models/Ashborn/Infantry/Tinkerer/Tinkerer_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.562742,
+      "offsetX": -0.12500015,
+      "offsetY": 0.18126035,
+      "diameter": 29.617641,
+      "shadowWidth": 32.579407,
+      "shadowHeight": 8.022977,
+      "bottom": 0,
+      "top": 23.076805
+    }
+  },
+  {
+    "name": "Pyromaniac",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/Pyromaniac/Pyromaniac_LOD0.glb",
+      "models/Ashborn/Infantry/Pyromaniac/Pyromaniac_LOD1.glb",
+      "models/Ashborn/Infantry/Pyromaniac/Pyromaniac_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.044056,
+      "offsetX": 0,
+      "offsetY": 3.2272072,
+      "diameter": 25.933184,
+      "shadowWidth": 23.815067,
+      "shadowHeight": 11.773722,
+      "bottom": 0,
+      "top": 25.933184
+    }
+  },
+  {
+    "name": "Rioter",
+    "faction": "Ashborn",
+    "type": "Infantry",
+    "lods": [
+      "models/Ashborn/Infantry/Rioter/Rioter_LOD0.glb",
+      "models/Ashborn/Infantry/Rioter/Rioter_LOD1.glb",
+      "models/Ashborn/Infantry/Rioter/Rioter_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.62027,
+      "offsetX": 0.31250003,
+      "offsetY": 1.403803,
+      "diameter": 31.397133,
+      "shadowWidth": 17.333412,
+      "shadowHeight": 11.401044,
+      "bottom": 0,
+      "top": 31.397133
+    }
+  },
+  {
+    "name": "PodLauncher",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/PodLauncher/PodLauncher_LOD0.glb",
+      "models/Mechanoids/Infantry/PodLauncher/PodLauncher_LOD1.glb",
+      "models/Mechanoids/Infantry/PodLauncher/PodLauncher_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.976006,
+      "offsetX": -1.1920929E-07,
+      "offsetY": 3.9334183,
+      "diameter": 31.707596,
+      "shadowWidth": 22.459639,
+      "shadowHeight": 7.241545,
+      "bottom": 0,
+      "top": 31.707596
+    }
+  },
+  {
+    "name": "Detonator",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/Detonator/Detonator_LOD0.glb",
+      "models/Mechanoids/Infantry/Detonator/Detonator_LOD1.glb",
+      "models/Mechanoids/Infantry/Detonator/Detonator_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.48932,
+      "offsetX": 0.125,
+      "offsetY": 7.4184513,
+      "diameter": 24.664139,
+      "shadowWidth": 27.130554,
+      "shadowHeight": 15.663833,
+      "bottom": 1.8972762,
+      "top": 25.98881
+    }
+  },
+  {
+    "name": "Seeder",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/Seeder/Seeder_LOD0.glb",
+      "models/Mechanoids/Infantry/Seeder/Seeder_LOD1.glb",
+      "models/Mechanoids/Infantry/Seeder/Seeder_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.129433,
+      "offsetX": -0.12500018,
+      "offsetY": 6.570808,
+      "diameter": 35.581623,
+      "shadowWidth": 30.404646,
+      "shadowHeight": 8.535113,
+      "bottom": 0,
+      "top": 35.581623
+    }
+  },
+  {
+    "name": "SporeMissile",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/SporeMissile/SporeMissile_LOD0.glb",
+      "models/Mechanoids/Infantry/SporeMissile/SporeMissile_LOD1.glb",
+      "models/Mechanoids/Infantry/SporeMissile/SporeMissile_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 18.705055,
+      "offsetX": -1.4901161E-07,
+      "offsetY": 12.905317,
+      "diameter": 42.169037,
+      "shadowWidth": 46.38594,
+      "shadowHeight": 14.1149645,
+      "bottom": 0,
+      "top": 42.005272
+    }
+  },
+  {
+    "name": "Steriliser",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/Steriliser/Steriliser_LOD0.glb",
+      "models/Mechanoids/Infantry/Steriliser/Steriliser_LOD1.glb",
+      "models/Mechanoids/Infantry/Steriliser/Steriliser_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.263945,
+      "offsetX": -0.25000006,
+      "offsetY": 5.360498,
+      "diameter": 42.513893,
+      "shadowWidth": 46.76528,
+      "shadowHeight": 18.478893,
+      "bottom": 0,
+      "top": 40.91422
+    }
+  },
+  {
+    "name": "RepairDrone",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/RepairDrone/RepairDrone_LOD0.glb",
+      "models/Mechanoids/Infantry/RepairDrone/RepairDrone_LOD1.glb",
+      "models/Mechanoids/Infantry/RepairDrone/RepairDrone_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.202362,
+      "offsetX": -0.12500013,
+      "offsetY": 7.7414865,
+      "diameter": 44.161724,
+      "shadowWidth": 39.682064,
+      "shadowHeight": 9.933009,
+      "bottom": 0,
+      "top": 44.161724
+    }
+  },
+  {
+    "name": "WeedKiller",
+    "faction": "Mechanoids",
+    "type": "Infantry",
+    "lods": [
+      "models/Mechanoids/Infantry/WeedKiller/WeedKiller_LOD0.glb",
+      "models/Mechanoids/Infantry/WeedKiller/WeedKiller_LOD1.glb",
+      "models/Mechanoids/Infantry/WeedKiller/WeedKiller_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.972855,
+      "offsetX": 0.24999991,
+      "offsetY": 3.6846957,
+      "diameter": 40.350403,
+      "shadowWidth": 40.482384,
+      "shadowHeight": 12.995519,
+      "bottom": -0.03862853,
+      "top": 40.311775
+    }
+  },
+  {
+    "name": "Flamer",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/Flamer/Flamer_LOD0.glb",
+      "models/Remnants/Infantry/Flamer/Flamer_LOD1.glb",
+      "models/Remnants/Infantry/Flamer/Flamer_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.188332,
+      "offsetX": 0.37500006,
+      "offsetY": 2.9677207,
+      "diameter": 26.07411,
+      "shadowWidth": 16.063967,
+      "shadowHeight": 9.094417,
+      "bottom": 0,
+      "top": 26.07411
+    }
+  },
+  {
+    "name": "Grenadier",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/Grenadier/Grenadier_LOD0.glb",
+      "models/Remnants/Infantry/Grenadier/Grenadier_LOD1.glb",
+      "models/Remnants/Infantry/Grenadier/Grenadier_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.179617,
+      "offsetX": -0.37499997,
+      "offsetY": 3.6338758,
+      "diameter": 27.791044,
+      "shadowWidth": 16.230528,
+      "shadowHeight": 5.0106573,
+      "bottom": 0,
+      "top": 27.791044
+    }
+  },
+  {
+    "name": "Kamikaze",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/Kamikaze/Kamikaze_LOD0.glb",
+      "models/Remnants/Infantry/Kamikaze/Kamikaze_LOD1.glb",
+      "models/Remnants/Infantry/Kamikaze/Kamikaze_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.104662,
+      "offsetX": 0.25000006,
+      "offsetY": 3.0441608,
+      "diameter": 28.414112,
+      "shadowWidth": 16.510406,
+      "shadowHeight": 6.209404,
+      "bottom": 0,
+      "top": 28.414112
+    }
+  },
+  {
+    "name": "LaserRifleman",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/LaserRifleman/LaserRifleman_LOD0.glb",
+      "models/Remnants/Infantry/LaserRifleman/LaserRifleman_LOD1.glb",
+      "models/Remnants/Infantry/LaserRifleman/LaserRifleman_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.40897,
+      "offsetX": 0.12500003,
+      "offsetY": -0.15446115,
+      "diameter": 31.153862,
+      "shadowWidth": 19.305002,
+      "shadowHeight": 9.42563,
+      "bottom": 0,
+      "top": 31.153862
+    }
+  },
+  {
+    "name": "MachineGunner",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/MachineGunner/MachineGunner_LOD0.glb",
+      "models/Remnants/Infantry/MachineGunner/MachineGunner_LOD1.glb",
+      "models/Remnants/Infantry/MachineGunner/MachineGunner_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.92538,
+      "offsetX": 0.18749988,
+      "offsetY": 2.278548,
+      "diameter": 25.367798,
+      "shadowWidth": 14.700588,
+      "shadowHeight": 9.704711,
+      "bottom": 0,
+      "top": 25.367798
+    }
+  },
+  {
+    "name": "Rocketeer",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/Rocketeer/Rocketeer_LOD0.glb",
+      "models/Remnants/Infantry/Rocketeer/Rocketeer_LOD1.glb",
+      "models/Remnants/Infantry/Rocketeer/Rocketeer_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.533056,
+      "offsetX": 0.12500012,
+      "offsetY": 0.9041914,
+      "diameter": 29.12591,
+      "shadowWidth": 15.454745,
+      "shadowHeight": 8.242636,
+      "bottom": 0,
+      "top": 29.12591
+    }
+  },
+  {
+    "name": "Technician",
+    "faction": "Remnants",
+    "type": "Infantry",
+    "lods": [
+      "models/Remnants/Infantry/Technician/Technician_LOD0.glb",
+      "models/Remnants/Infantry/Technician/Technician_LOD1.glb",
+      "models/Remnants/Infantry/Technician/Technician_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.176523,
+      "offsetX": 0.062499873,
+      "offsetY": 1.8525488,
+      "diameter": 25.966509,
+      "shadowWidth": 16.030212,
+      "shadowHeight": 6.6835303,
+      "bottom": 0,
+      "top": 25.966509
+    }
+  },
+  {
+    "name": "ThunderFence",
+    "faction": "Ashborn",
+    "type": "Barrier",
+    "lods": [
+      "models/Ashborn/Barrier/ThunderFence/ThunderFence_LOD0.glb",
+      "models/Ashborn/Barrier/ThunderFence/ThunderFence_LOD1.glb",
+      "models/Ashborn/Barrier/ThunderFence/ThunderFence_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.248343,
+      "offsetX": 0.7424998,
+      "offsetY": 0.05819702,
+      "diameter": 60.511116,
+      "shadowWidth": 52.8297,
+      "shadowHeight": 13.136189,
+      "bottom": 0,
+      "top": 60.513428
+    }
+  },
+  {
+    "name": "Bugzapper",
+    "faction": "Mechanoids",
+    "type": "Barrier",
+    "lods": [
+      "models/Mechanoids/Barrier/Bugzapper/Bugzapper_LOD0.glb",
+      "models/Mechanoids/Barrier/Bugzapper/Bugzapper_LOD1.glb",
+      "models/Mechanoids/Barrier/Bugzapper/Bugzapper_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.119995,
+      "offsetX": -1,
+      "offsetY": 3.6971607,
+      "diameter": 57.530025,
+      "shadowWidth": 54.954796,
+      "shadowHeight": 31.728165,
+      "bottom": 0,
+      "top": 57.530025
+    }
+  },
+  {
+    "name": "ForceWall",
+    "faction": "Remnants",
+    "type": "Barrier",
+    "lods": [
+      "models/Remnants/Barrier/ForceWall/ForceWall_LOD0.glb",
+      "models/Remnants/Barrier/ForceWall/ForceWall_LOD1.glb",
+      "models/Remnants/Barrier/ForceWall/ForceWall_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 19.003487,
+      "offsetX": 0,
+      "offsetY": 1.6966362,
+      "diameter": 47.37963,
+      "shadowWidth": 42.924755,
+      "shadowHeight": 24.581352,
+      "bottom": 0,
+      "top": 48.78658
+    }
+  },
+  {
+    "name": "AshbornLargeChassis",
+    "faction": "Ashborn",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Ashborn/PrototypeChassis/AshbornLargeChassis/AshbornLargeChassis_LOD0.glb",
+      "models/Ashborn/PrototypeChassis/AshbornLargeChassis/AshbornLargeChassis_LOD1.glb",
+      "models/Ashborn/PrototypeChassis/AshbornLargeChassis/AshbornLargeChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.82228,
+      "offsetX": 0.37500015,
+      "offsetY": 13.868914,
+      "diameter": 108.69088,
+      "shadowWidth": 82.58628,
+      "shadowHeight": 69.02798,
+      "bottom": 0,
+      "top": 38.853313
+    }
+  },
+  {
+    "name": "AshbornSmallChassis",
+    "faction": "Ashborn",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Ashborn/PrototypeChassis/AshbornSmallChassis/AshbornSmallChassis_LOD0.glb",
+      "models/Ashborn/PrototypeChassis/AshbornSmallChassis/AshbornSmallChassis_LOD1.glb",
+      "models/Ashborn/PrototypeChassis/AshbornSmallChassis/AshbornSmallChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.41372,
+      "offsetX": -0.062499985,
+      "offsetY": 7.3991923,
+      "diameter": 42.775974,
+      "shadowWidth": 39.491455,
+      "shadowHeight": 27.166393,
+      "bottom": 0,
+      "top": 27.238226
+    }
+  },
+  {
+    "name": "AshbornMediumChassis",
+    "faction": "Ashborn",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Ashborn/PrototypeChassis/AshbornMediumChassis/AshbornMediumChassis_LOD0.glb",
+      "models/Ashborn/PrototypeChassis/AshbornMediumChassis/AshbornMediumChassis_LOD1.glb",
+      "models/Ashborn/PrototypeChassis/AshbornMediumChassis/AshbornMediumChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.730474,
+      "offsetX": -0.2500003,
+      "offsetY": 12.558077,
+      "diameter": 77.2704,
+      "shadowWidth": 67.34855,
+      "shadowHeight": 49.073296,
+      "bottom": 0,
+      "top": 33.336876
+    }
+  },
+  {
+    "name": "MechanoidsLargeChassis",
+    "faction": "Mechanoids",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Mechanoids/PrototypeChassis/MechanoidsLargeChassis/MechanoidsLargeChassis_LOD0.glb",
+      "models/Mechanoids/PrototypeChassis/MechanoidsLargeChassis/MechanoidsLargeChassis_LOD1.glb",
+      "models/Mechanoids/PrototypeChassis/MechanoidsLargeChassis/MechanoidsLargeChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.26903,
+      "offsetX": 0,
+      "offsetY": 11.855735,
+      "diameter": 55.433926,
+      "shadowWidth": 56.751522,
+      "shadowHeight": 35.205273,
+      "bottom": 0,
+      "top": 28.402792
+    }
+  },
+  {
+    "name": "MechanoidsSmallChassis",
+    "faction": "Mechanoids",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Mechanoids/PrototypeChassis/MechanoidsSmallChassis/MechanoidsSmallChassis_LOD0.glb",
+      "models/Mechanoids/PrototypeChassis/MechanoidsSmallChassis/MechanoidsSmallChassis_LOD1.glb",
+      "models/Mechanoids/PrototypeChassis/MechanoidsSmallChassis/MechanoidsSmallChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.825502,
+      "offsetX": -2.4586916E-07,
+      "offsetY": 8.139557,
+      "diameter": 34.382526,
+      "shadowWidth": 29.014055,
+      "shadowHeight": 21.835838,
+      "bottom": 0,
+      "top": 22.629667
+    }
+  },
+  {
+    "name": "MechanoidsMediumChassis",
+    "faction": "Mechanoids",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Mechanoids/PrototypeChassis/MechanoidsMediumChassis/MechanoidsMediumChassis_LOD0.glb",
+      "models/Mechanoids/PrototypeChassis/MechanoidsMediumChassis/MechanoidsMediumChassis_LOD1.glb",
+      "models/Mechanoids/PrototypeChassis/MechanoidsMediumChassis/MechanoidsMediumChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 23.001684,
+      "offsetX": 0,
+      "offsetY": 11.341295,
+      "diameter": 57.380886,
+      "shadowWidth": 63.118977,
+      "shadowHeight": 30.311642,
+      "bottom": 0,
+      "top": 25.005724
+    }
+  },
+  {
+    "name": "RemnantsLargeChassis",
+    "faction": "Remnants",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Remnants/PrototypeChassis/RemnantsLargeChassis/RemnantsLargeChassis_LOD0.glb",
+      "models/Remnants/PrototypeChassis/RemnantsLargeChassis/RemnantsLargeChassis_LOD1.glb",
+      "models/Remnants/PrototypeChassis/RemnantsLargeChassis/RemnantsLargeChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 22.089157,
+      "offsetX": 0.125,
+      "offsetY": 11.5388365,
+      "diameter": 71.75322,
+      "shadowWidth": 75.25114,
+      "shadowHeight": 45.569412,
+      "bottom": 0,
+      "top": 28.53221
+    }
+  },
+  {
+    "name": "RemnantsSmallChassis",
+    "faction": "Remnants",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Remnants/PrototypeChassis/RemnantsSmallChassis/RemnantsSmallChassis_LOD0.glb",
+      "models/Remnants/PrototypeChassis/RemnantsSmallChassis/RemnantsSmallChassis_LOD1.glb",
+      "models/Remnants/PrototypeChassis/RemnantsSmallChassis/RemnantsSmallChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.02931,
+      "offsetX": -0.125,
+      "offsetY": 5.9223166,
+      "diameter": 40.226692,
+      "shadowWidth": 44.249363,
+      "shadowHeight": 23.600767,
+      "bottom": 0,
+      "top": 17.095749
+    }
+  },
+  {
+    "name": "RemnantsMediumChassis",
+    "faction": "Remnants",
+    "type": "PrototypeChassis",
+    "lods": [
+      "models/Remnants/PrototypeChassis/RemnantsMediumChassis/RemnantsMediumChassis_LOD0.glb",
+      "models/Remnants/PrototypeChassis/RemnantsMediumChassis/RemnantsMediumChassis_LOD1.glb",
+      "models/Remnants/PrototypeChassis/RemnantsMediumChassis/RemnantsMediumChassis_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.479649,
+      "offsetX": 0.0625,
+      "offsetY": 12.23314,
+      "diameter": 60.931473,
+      "shadowWidth": 61.847202,
+      "shadowHeight": 38.696682,
+      "bottom": 0,
+      "top": 25.054583
+    }
+  },
+  {
+    "name": "PitScorpion",
+    "faction": "Ashborn",
+    "type": "Vehicle",
+    "lods": [
+      "models/Ashborn/Vehicle/PitScorpion/PitScorpion_LOD0.glb",
+      "models/Ashborn/Vehicle/PitScorpion/PitScorpion_LOD1.glb",
+      "models/Ashborn/Vehicle/PitScorpion/PitScorpion_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 20.42751,
+      "offsetX": -0.12499967,
+      "offsetY": 5.5843124,
+      "diameter": 41.75427,
+      "shadowWidth": 45.54754,
+      "shadowHeight": 26.517523,
+      "bottom": -0.058458794,
+      "top": 29.43099
+    }
+  },
+  {
+    "name": "MicrounitFactory",
+    "faction": "Mechanoids",
+    "type": "Building",
+    "lods": [
+      "models/Mechanoids/Building/MicrounitFactory/MicrounitFactory_LOD0.glb",
+      "models/Mechanoids/Building/MicrounitFactory/MicrounitFactory_LOD1.glb",
+      "models/Mechanoids/Building/MicrounitFactory/MicrounitFactory_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 24.251944,
+      "offsetX": 3.7079802,
+      "offsetY": 0.45638275,
+      "diameter": 100.2539,
+      "shadowWidth": 110.27929,
+      "shadowHeight": 60.035152,
+      "bottom": -0.57989174,
+      "top": 76.61971
+    }
+  },
+  {
+    "name": "GrimReaper",
+    "faction": "Mechanoids",
+    "type": "Vehicle",
+    "lods": [
+      "models/Mechanoids/Vehicle/GrimReaper/GrimReaper_LOD0.glb",
+      "models/Mechanoids/Vehicle/GrimReaper/GrimReaper_LOD1.glb",
+      "models/Mechanoids/Vehicle/GrimReaper/GrimReaper_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 21.016438,
+      "offsetX": -0.12499961,
+      "offsetY": 7.662677,
+      "diameter": 72.76127,
+      "shadowWidth": 75.023926,
+      "shadowHeight": 46.20961,
+      "bottom": -0.39816347,
+      "top": 38.563816
+    }
+  },
+  {
+    "name": "SkeletalWall",
+    "faction": "Ashborn",
+    "type": "Wall",
+    "lods": [
+      "models/Ashborn/Wall/SkeletalWall/SkeletalWall_LOD0.glb",
+      "models/Ashborn/Wall/SkeletalWall/SkeletalWall_LOD1.glb",
+      "models/Ashborn/Wall/SkeletalWall/SkeletalWall_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 27.203634,
+      "offsetX": 0,
+      "offsetY": 6.095605,
+      "diameter": 43.525814,
+      "shadowWidth": 47.878395,
+      "shadowHeight": 27.642605,
+      "bottom": 0,
+      "top": 34.35619
+    }
+  },
+  {
+    "name": "BoundaryFence",
+    "faction": "Mechanoids",
+    "type": "Wall",
+    "lods": [
+      "models/Mechanoids/Wall/BoundaryFence/BoundaryFence_LOD0.glb",
+      "models/Mechanoids/Wall/BoundaryFence/BoundaryFence_LOD1.glb",
+      "models/Mechanoids/Wall/BoundaryFence/BoundaryFence_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 27.406492,
+      "offsetX": 1,
+      "offsetY": -6.065265,
+      "diameter": 43.850384,
+      "shadowWidth": 48.235424,
+      "shadowHeight": 27.848734,
+      "bottom": 0,
+      "top": 14.636711
+    }
+  },
+  {
+    "name": "Barricade",
+    "faction": "Remnants",
+    "type": "Wall",
+    "lods": [
+      "models/Remnants/Wall/Barricade/Barricade_LOD0.glb",
+      "models/Remnants/Wall/Barricade/Barricade_LOD1.glb",
+      "models/Remnants/Wall/Barricade/Barricade_LOD2.glb"
+    ],
+    "calibration": {
+      "scale": 23.706154,
+      "offsetX": 0,
+      "offsetY": -6.3106523,
+      "diameter": 37.929844,
+      "shadowWidth": 41.722828,
+      "shadowHeight": 24.088686,
+      "bottom": 0,
+      "top": 26.421337
+    }
+  }
+]

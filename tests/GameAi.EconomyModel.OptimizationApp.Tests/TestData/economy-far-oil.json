@@ -1,0 +1,13 @@
+{
+  "Schema": "economy-scenario-1",
+  "Name": "far-oil",
+  "InitialResources": 6000,
+  "MaximumTicks": 12000,
+  "Buildings": [
+    { "DefinitionId": 72 }
+  ],
+  "Sources": [
+    { "Oil": 100000, "TravelTicks": 135 },
+    { "Oil": 30000, "TravelTicks": 65 }
+  ]
+}

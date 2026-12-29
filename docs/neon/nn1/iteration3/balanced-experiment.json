@@ -1,0 +1,19 @@
+{
+  "Stage": "Registered before balanced fitting",
+  "Hypothesis": "Square-root action-frequency sampling within each episode improves scarce investment decisions at unchanged sample, epoch and rollout budgets.",
+  "ObservedDemonstrations": {
+    "production": 1589,
+    "wait": 498,
+    "upgrade": 119,
+    "tanker": 93,
+    "station": 39,
+    "extractor": 36
+  },
+  "ConfigurationSha256": "2cb6ee6361995c89c9a6d97b0739812c5bf25a3c721439e754c8f6623aaba233",
+  "Control": "development.json",
+  "Seed": 1729,
+  "MaximumRollouts": 540,
+  "MaximumWallSeconds": 5400,
+  "Acceptance": "Same NN1 regression limits and validation mean >= 0.7626150239431351; no final cases or model promotion.",
+  "NextStep": "If both pilots fail, retain reports and diagnose failures before another registered fit."
+}

@@ -1,0 +1,14 @@
+{
+  "Seed": 6262,
+  "TrainingSeed": 20600101,
+  "ValidationSeed": 20610101,
+  "FinalSeed": 20630101,
+  "HiddenUnits": 24,
+  "Epochs": 120,
+  "MaximumMatches": 256,
+  "MaximumSeconds": 7200,
+  "MaximumTicks": 22000,
+  "InitialResources": 26000,
+  "FinalMapFamily": 3,
+  "ValidationMapFamily": 1
+}

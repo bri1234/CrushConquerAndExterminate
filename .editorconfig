@@ -1,0 +1,70 @@
+# Analyzer configuration for the repository.
+#
+# The build itself does not enable .NET analyzers; these entries configure the
+# diagnostics reported by external analysis runs (Roslynator) and by the IDE.
+# Every suppression below records why the rule does not apply here, so that an
+# analysis report only contains findings that are worth acting on.
+
+root = true
+
+[*.cs]
+
+# Keep control flow explicit and give each statement its own line.
+csharp_prefer_braces = true:suggestion
+csharp_preserve_single_line_blocks = false
+csharp_preserve_single_line_statements = false
+
+# CA1859: prefer concrete collection types over interfaces.
+# The definition catalogs are process-wide shared state, and the read-only
+# interfaces are the guarantee that nobody writes into them. The remaining hits
+# are parameters that deliberately declare read-only intent. None of them sit in
+# a per-frame code path, so devirtualization buys nothing here.
+dotnet_diagnostic.CA1859.severity = none
+
+# CA1873: avoid potentially expensive logging arguments.
+# All reported call sites are cold paths: application start, asset loading,
+# session setup and teardown, and music track changes. The reported cost is
+# boxing a single value into the logger parameter array.
+dotnet_diagnostic.CA1873.severity = none
+
+[tests/**.cs]
+
+# CA1861: prefer static readonly fields over constant array arguments.
+# In tests the constant arrays are the expected values of a single assertion.
+# Extracting them into fields separates the expectation from the assertion and
+# saves one allocation per test run.
+dotnet_diagnostic.CA1861.severity = none
+
+# xUnit2032: prefer Assert.IsType with an exact-match flag.
+# That overload does not exist in xunit 2.9.3, which this repository pins.
+# Remove this entry when xunit is upgraded.
+dotnet_diagnostic.xUnit2032.severity = none
+
+[src/GameApp/UI/{SdlTextClipboard,DisplayScaleProvider}.cs]
+
+# SYSLIB1054 and CA2101: prefer LibraryImport over DllImport.
+# The source-generated marshalling stubs require AllowUnsafeBlocks for the whole
+# GameApp project. Releases are published self-contained and explicitly
+# non-trimmed without AOT, and these functions run on paste and on window DPI
+# changes, so neither the trimming nor the performance benefit applies. The
+# string parameters already declare explicit UTF-8 marshalling, which is what
+# CA2101 asks for.
+dotnet_diagnostic.SYSLIB1054.severity = none
+dotnet_diagnostic.CA2101.severity = none
+
+# CA1822: mark members as static.
+# The rule stays active for the simulation code, where private helpers that do
+# not touch instance state are worth changing. It is disabled for the sections
+# below, where the reported members are public or internal geometry getters of
+# renderer types: their instance form is part of the type's API, and making them
+# static only moves every call site onto the type name.
+[src/GameApp/{UI,Multiplayer}/**.cs]
+dotnet_diagnostic.CA1822.severity = none
+
+[src/GameCoreLib/Buildings/BuildingTransformationAnimation.cs]
+dotnet_diagnostic.CA1822.severity = none
+
+# The private helper of this importer is static; the rule now reports its public
+# caller, which cannot become static without breaking every call site.
+[src/GameRenderLib/SpriteFiles/GameSpriteImporter.cs]
+dotnet_diagnostic.CA1822.severity = none

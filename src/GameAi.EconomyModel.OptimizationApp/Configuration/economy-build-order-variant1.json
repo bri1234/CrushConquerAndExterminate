@@ -1,0 +1,28 @@
+{
+  "Schema": "build-order-2",
+  "Credit": 0,
+  "MaxOrdersPerProducer": 2,
+  "Steps": [
+    { "Build": "VehicleFactory" },
+    { "Build": "PowerStation" },
+    { "Build": "ResearchBuilding" },
+    { "Produce": "VehicleType2", "UntilCount": 8 },
+    { "Build": "WeaponsBuilding" },
+    { "Upgrade": "PowerStation", "ToLevel": 2 },
+    { "Upgrade": "WeaponsBuilding", "ToLevel": 2 },
+    { "Build": "TowerLevel2", "UntilCount": 2 },
+    { "Upgrade": "VehicleFactory", "ToLevel": 2 },
+    { "Produce": "Tanker", "UntilCount": 2 },
+    { "Deploy": "OilExtractor", "UntilCount": 2 },
+    { "Build": "PowerStation" },
+    { "Build": "InfantryFactory" },
+    { "Produce": "InfantryType6", "UntilCount": 4 },
+    { "Upgrade": "VehicleFactory", "ToLevel": 5 },
+    { "Upgrade": "PowerStation", "ToLevel": 5 },
+    { "Upgrade": "PowerStation", "ToLevel": 5, "Buildings": 2 },
+    { "Build": "TowerLevel2", "UntilCount": 4 },
+    { "Produce": "VehicleType7", "UntilCount": 3 },
+    { "Produce": "Tanker", "UntilCount": 6 }
+  ],
+  "Sustain": ["VehicleType7"]
+}

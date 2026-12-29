@@ -1,0 +1,132 @@
+id	voice	de	en
+0	remnants-command	Die Anlage steht.	Structure in place.
+1	remnants-command	Wir haben ein Gebäude verloren.	We've lost a building.
+2	remnants-command	Abriss beendet.	Demolition complete.
+3	remnants-command	Angriff auf unsere Basis!	Our base is under fire!
+4	remnants-command	Der Feind bekommt Nachschub.	Enemy reinforcements inbound.
+5	remnants-command	Die Ölreserven sinken.	Oil reserves are running low.
+6	remnants-command	Die Quelle ist versiegt.	The well has run dry.
+7	remnants-command	Unsere Verstärkung ist da.	Our reinforcements are here.
+8	remnants-command	Feuer auf unseren Bohrturm!	Our drilling rig is taking fire!
+9	remnants-command	Der Bohrturm ist gefallen.	We've lost the rig.
+10	remnants-command	Forschung ausgesetzt.	Research on hold.
+11	remnants-command	Forschungsergebnis liegt vor.	Research is complete.
+12	remnants-command	Das Labor startet die Arbeit.	The lab is up and running.
+13	remnants-rookie	Ich greife an!	Moving to attack!
+14	remnants-rookie	Hab sie im Visier!	Got them in my sights!
+15	remnants-rookie	Feuer frei!	Open fire!
+16	remnants-rookie	Jetzt sind sie dran!	Let's take them down!
+17	remnants-rookie	Ich bin verwundet!	I'm hit!
+18	remnants-rookie	Wir liegen unter Feuer!	We're taking fire!
+19	remnants-rookie	Mach ich!	Will do!
+20	remnants-rookie	Bin schon unterwegs.	On my way.
+21	remnants-rookie	Kein Problem!	No problem!
+22	remnants-rookie	Alles klar!	You got it!
+23	remnants-rookie	Schickt uns Hilfe!	Send us backup!
+24	remnants-rookie	Bin bereit.	Ready here.
+25	remnants-rookie	Ja, Chef?	Yes, chief?
+26	remnants-rookie	Was gibt's?	What's up?
+27	remnants-rookie	Was ist jetzt los?	What's going on?
+28	remnants-veteran	Ziel im Blick.	Target in sight.
+29	remnants-veteran	Wird erledigt.	Consider it done.
+30	remnants-veteran	Ich übernehme das.	I'll handle this.
+31	remnants-veteran	Kontakt mit dem Feind!	Enemy contact!
+32	remnants-veteran	Wir rücken aus.	Moving out.
+33	remnants-veteran	Geht klar.	Understood.
+34	remnants-veteran	Ich bin dran.	I'm on it.
+35	remnants-veteran	Position wird bezogen.	Taking position.
+36	remnants-veteran	Melde mich zum Dienst.	Reporting for duty.
+37	remnants-veteran	Höre Sie.	Go ahead.
+38	remnants-veteran	Ihre Befehle?	Your orders?
+39	remnants-veteran	Stehe bereit.	Standing by.
+40	remnants-command	Noch mehr Feinde im Anmarsch!	More hostiles approaching!
+41	ashborn-command	Der Bau ist fertig.	Our hall is ready!
+42	ashborn-command	Ein Bau ist gefallen.	We lost a hall!
+43	ashborn-command	Der Staub holt es zurück.	Back to the dust.
+44	ashborn-command	Sie stürmen unser Lager!	They storm our camp!
+45	ashborn-command	Ich sehe die Eindringlinge.	I see the intruders.
+46	ashborn-command	Das Erdblut wird knapp.	The earth's blood runs low.
+47	ashborn-command	Kein Tropfen mehr im Boden.	Not a drop left in the earth.
+48	ashborn-command	Der Stamm schickt Krieger.	The tribe sends warriors.
+49	ashborn-command	Sie greifen den Blutsauger an!	They strike our blood pump!
+50	ashborn-command	Unser Blutsauger ist zerbrochen.	Our blood pump is broken.
+51	ashborn-command	Das Ritual ruht.	The ritual is on hold.
+52	ashborn-command	Die Ahnen haben geantwortet.	The ancestors have spoken.
+53	ashborn-command	Wir rufen die Ahnen an.	We call upon the ancestors.
+54	ashborn-rookie	Auf sie mit Gebrüll!	Let them hear us roar!
+55	ashborn-rookie	Mach's gut!	Say goodbye!
+56	ashborn-rookie	Ich pack sie mir!	I'll get them!
+57	ashborn-rookie	Mitten rein!	Straight into them!
+58	ashborn-rookie	Das tut weh!	That hurts!
+59	ashborn-rookie	Sie sind über uns her!	They're all over us!
+60	ashborn-rookie	Das schaff ich.	I can manage.
+61	ashborn-rookie	Na, meinetwegen.	If I must.
+62	ashborn-rookie	Ich lauf ja schon!	I'm moving!
+63	ashborn-rookie	Auf geht's!	Off we go!
+64	ashborn-rookie	Wir sind zu wenige!	We're outnumbered!
+65	ashborn-rookie	Was denn?	What is it?
+66	ashborn-rookie	Wie bitte?	Come again?
+67	ashborn-rookie	Bin schon hier.	Right here.
+68	ashborn-rookie	Rufst du mich?	You called?
+69	ashborn-veteran	Keiner entkommt!	None shall escape!
+70	ashborn-veteran	Ha, leichte Beute!	Ha! Easy prey!
+71	ashborn-veteran	Zeigt ihnen die Zähne!	Show them our teeth!
+72	ashborn-veteran	Sie haben mich erwischt!	They got me!
+73	ashborn-veteran	Wie du willst.	As you wish.
+74	ashborn-veteran	Dann mal los!	Let's get going!
+75	ashborn-veteran	Dein Wort gilt.	Your word is law.
+76	ashborn-veteran	Ich geh vor.	I'll take the lead.
+77	ashborn-veteran	Sprich, Häuptling.	Speak, chief.
+78	ashborn-veteran	Was steht an?	What's next?
+79	ashborn-veteran	Wer ruft mich?	Who calls me?
+80	ashborn-veteran	Ich lausche.	I'm listening.
+81	ashborn-command	Feinde am Horizont!	Enemies on the horizon!
+82	mechanoids-command	Gebäudesystem aktiviert.	Structure activated.
+83	mechanoids-command	Gebäudesignal verloren.	Structure signal lost.
+84	mechanoids-command	Baumaterial zurückgewonnen.	Building materials recovered.
+85	mechanoids-command	Warnung. Basis unter Beschuss.	Warning. Base under attack.
+86	mechanoids-command	Fremdsignal erkannt.	Hostile signal detected.
+87	mechanoids-command	Ölstand unter Grenzwert.	Oil below threshold.
+88	mechanoids-command	Ölquelle leer.	Oil source empty.
+89	mechanoids-command	Weitere Einheiten verbunden.	Additional units connected.
+90	mechanoids-command	Förderstation unter Beschuss.	Extraction unit under fire.
+91	mechanoids-command	Förderstation ausgefallen.	Extraction unit offline.
+92	mechanoids-command	Entwicklung angehalten.	Development suspended.
+93	mechanoids-command	Erweiterung installiert.	Upgrade installed.
+94	mechanoids-command	Erweiterung gestartet.	Upgrade initiated.
+95	mechanoids-rookie	Ziel bestätigt.	Target confirmed.
+96	mechanoids-rookie	Angriffsmodus aktiv.	Attack mode active.
+97	mechanoids-rookie	Ziel wird entfernt.	Removing target.
+98	mechanoids-rookie	Waffen bereit.	Weapons ready.
+99	mechanoids-rookie	Schaden registriert.	Damage detected.
+100	mechanoids-rookie	Feindeinwirkung erkannt.	Hostile fire detected.
+101	mechanoids-rookie	Wechsle Position.	Changing position.
+102	mechanoids-rookie	Transfer läuft.	Transfer underway.
+103	mechanoids-rookie	Route empfangen.	Path received.
+104	mechanoids-rookie	Motor läuft.	Engine online.
+105	mechanoids-rookie	Zusatzkräfte anfordern.	Requesting support.
+106	mechanoids-rookie	Verbindung steht.	Link established.
+107	mechanoids-rookie	Kanal offen.	Channel open.
+108	mechanoids-rookie	Einheit aktiv.	Unit active.
+109	mechanoids-rookie	Warte auf Eingabe.	Awaiting input.
+110	mechanoids-veteran	Ziel wird neutralisiert.	Neutralizing target.
+111	mechanoids-veteran	Bedrohung beseitigen.	Remove threat.
+112	mechanoids-veteran	Kampfprotokoll aktiv.	Combat protocol active.
+113	mechanoids-veteran	Kritischer Systemfehler.	Critical system failure.
+114	mechanoids-veteran	Auftrag bestätigt.	Task confirmed.
+115	mechanoids-veteran	Starte Ausführung.	Executing command.
+116	mechanoids-veteran	Route berechnet.	Path calculated.
+117	mechanoids-veteran	Prozess läuft.	Process running.
+118	mechanoids-veteran	Befehl erwartet.	Awaiting command.
+119	mechanoids-veteran	Eingabe erforderlich.	Input required.
+120	mechanoids-veteran	Anfrage an mich?	Query for me?
+121	mechanoids-veteran	Schnittstelle bereit.	Interface ready.
+122	mechanoids-command	Neue Feindsignale im Sektor.	New hostile signals in sector.
+138	bunker	Ziel markiert.	Target marked.
+139	bunker	Anvisierung aktiv.	Target locked.
+140	bunker	Alle Systeme laufen.	All systems operational.
+141	bunker	Freigabe erteilt.	Clearance granted.
+142	bunker	Befehl akzeptiert.	Command accepted.
+143	bunker	Kurs bestätigt.	Course confirmed.
+144	bunker	Volle Feuerkraft!	Full firepower!
+145	bunker	Was war das denn?	What was that?

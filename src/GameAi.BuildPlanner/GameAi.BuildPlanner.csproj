@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameAi.BuildPlanner.Tests" />
+    <ProjectReference Include="../GameAi.EconomyModel/GameAi.EconomyModel.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyTitle>$(Product) - Build-Order Optimization</AssemblyTitle>
+    <ApplicationIcon>../../assets/graphics/ui/icons/Icon.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../GameToolsUi/*.cs" Link="Ui/%(Filename)%(Extension)" />
+    <PackageReference Include="ImGui.NET" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+    <None Update="Configuration/*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameAi.EconomyModel.OptimizationApp.Tests" />
+    <ProjectReference Include="../GameAi.BuildPlanner/GameAi.BuildPlanner.csproj" />
+    <ProjectReference Include="../GameAi.EconomyModel.Game/GameAi.EconomyModel.Game.csproj" />
+  </ItemGroup>
+
+</Project>

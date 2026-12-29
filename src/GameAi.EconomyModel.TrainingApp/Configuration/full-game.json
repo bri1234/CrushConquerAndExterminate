@@ -1,0 +1,14 @@
+{
+  "Seed": 7272,
+  "TrainingSeed": 20700101,
+  "ValidationSeed": 20710101,
+  "FinalSeed": 20730101,
+  "FinalMapFamily": 3,
+  "MaximumMatches": 195,
+  "MaximumSeconds": 6000,
+  "MaximumTicks": 40000,
+  "ContestTicks": 24000,
+  "RaidTick": 6000,
+  "InitialResources": 26000,
+  "MutationScale": 0.015
+}

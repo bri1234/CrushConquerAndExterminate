@@ -1,0 +1,20 @@
+{
+  "Matches": true,
+  "Cases": 12,
+  "ComparedPolicies": [
+    "Reference",
+    "Neural"
+  ],
+  "ComparedFields": [
+    "Evaluation",
+    "Ticks",
+    "StateHash",
+    "LevelHash",
+    "AiFailures",
+    "Extractors",
+    "Tankers",
+    "Buildings",
+    "MaximumBuildingLevel"
+  ],
+  "ReloadReport": "training-runs/headless-nn-19992-comparison-reload-20261009/report.json"
+}

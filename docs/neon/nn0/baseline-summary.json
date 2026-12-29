@@ -1,0 +1,1051 @@
+{
+  "Format": "neon-nn0-summary-1",
+  "Revision": "e4f9ac1cf82008f4b91cad0ce58ad7d9d38c1c60",
+  "Scope": "Baseline diagnosis; no training, model migration or promotion",
+  "DefaultNeon": "Embedded model rejects current catalogs before normal gameplay",
+  "CurrentSimulationRules": "simulation-il-1:F9089FFD565A72DAE276E307AF58E5E6F004514307A065D1484F626D00F4C49D",
+  "CurrentCatalogs": {
+    "Remnants": "3BDBE38ACA898CE6AEE6A927C8E28C69D68848231E633E3F374D2EA85663661A",
+    "Ashborn": "589802EA655C3ABD30BFEE21BF6C89FB0F0361A92836518DD72C29BE1BB6753F",
+    "Mechanoids": "D4792B34F7BA01171D4C680BFAB019D70E6FA91D4B156E940DC52E56ECF929C5"
+  },
+  "EmbeddedModelCatalogs": [
+    "17326F0B14AC54ECB07A129505E117D7A5FB8AA75549330DC588E22C10C06889",
+    "5850D8B1B2DEF4D94A772840E6C767D72B81481B51F1AB30A30DCD065BA38F9B",
+    "5A02E35C6391E77FF0C27197346197C142B06D036990B862C8D8ED7DF56CA0CC",
+    "80FD2A6A8754EA22BBA862BC11AEB5B2FDE12E41E7F6C0B478A02EBC29D6FACB",
+    "A1FF81188CAECDEC04133AFD021DA0B8DF94AB059C0C19CE1846D92B7A7CC605",
+    "BB38A1F98EE6057D61E19A3877566A3F9865464A30E9A4040666D9D07321D1E1"
+  ],
+  "EmbeddedModelSha256": "6c6486ebc7164992f355d330d8f649204365c8197c61220136b75b775663d513",
+  "DefaultFailureReproducedWithFrozenOriginalTrainingRuntime": true,
+  "Controls": [
+    {
+      "Name": "strategy-training-Remnants-1",
+      "Ticks": 12000,
+      "StateHashHex": "918087096B092245",
+      "Income": 4276,
+      "FirstIncomeTick": 4523,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Buildings:PowerStation": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 399,
+        "P95": 1039,
+        "P99": 9061,
+        "Max": 106308
+      },
+      "Setup": {
+        "Name": "strategy-training-Remnants-1",
+        "Faction": 1,
+        "Seed": 20261011,
+        "Resources": 7055,
+        "UnitTarget": 16,
+        "MaximumTicks": 12000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 11,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 1,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "opening"
+      }
+    },
+    {
+      "Name": "strategy-training-Remnants-4",
+      "Ticks": 24000,
+      "StateHashHex": "487324A2D32B4928",
+      "Income": 15100,
+      "FirstIncomeTick": 4438,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Units:InfantryType2": 1,
+        "Units:VehicleType1": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 229,
+        "P95": 4395,
+        "P99": 5435,
+        "Max": 28777
+      },
+      "Setup": {
+        "Name": "strategy-training-Remnants-4",
+        "Faction": 1,
+        "Seed": 20261017,
+        "Resources": 19390,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 10,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 0,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 32,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "InfantryType2",
+                "Target": 8,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": 8000
+              },
+              {
+                "Role": "VehicleType1",
+                "Target": 4,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "mixed-army"
+      }
+    },
+    {
+      "Name": "strategy-training-Remnants-5",
+      "Ticks": 24000,
+      "StateHashHex": "A88177944BAAB60E",
+      "Income": 14644,
+      "FirstIncomeTick": 4523,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Upgrade:InfantryFactory": 1,
+        "Units:InfantryType2": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 181,
+        "P95": 3285,
+        "P99": 6997,
+        "Max": 19571
+      },
+      "Setup": {
+        "Name": "strategy-training-Remnants-5",
+        "Faction": 1,
+        "Seed": 20261019,
+        "Resources": 19659,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 8,
+        "Obstacles": false,
+        "ReverseStart": true,
+        "StartingForce": 1,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 32,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "InfantryFactory",
+                "Target": 1,
+                "Kind": 2,
+                "Priority": 0,
+                "DeadlineAfterTicks": 8000
+              },
+              {
+                "Role": "InfantryType2",
+                "Target": 8,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "technology"
+      }
+    },
+    {
+      "Name": "strategy-training-Ashborn-1",
+      "Ticks": 12000,
+      "StateHashHex": "AC867DAF56EAEC58",
+      "Income": 3240,
+      "FirstIncomeTick": 4331,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Buildings:PowerStation": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 164,
+        "P95": 1656,
+        "P99": 4761,
+        "Max": 8264
+      },
+      "Setup": {
+        "Name": "strategy-training-Ashborn-1",
+        "Faction": 2,
+        "Seed": 20262011,
+        "Resources": 4756,
+        "UnitTarget": 16,
+        "MaximumTicks": 12000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 8,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 1,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "opening"
+      }
+    },
+    {
+      "Name": "strategy-training-Ashborn-4",
+      "Ticks": 24000,
+      "StateHashHex": "82E0E2DBBBFE4F35",
+      "Income": 13872,
+      "FirstIncomeTick": 4438,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 6,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Units:InfantryType2": 1,
+        "Units:VehicleType1": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [
+        {
+          "Tick": 16761,
+          "Reason": "Deploy at tick 14360: command effect was not observed, was lost, or deployment timed out."
+        },
+        {
+          "Tick": 18161,
+          "Reason": "Deploy at tick 17960: command effect was not observed, was lost, or deployment timed out."
+        },
+        {
+          "Tick": 18361,
+          "Reason": "Deploy at tick 18160: command effect was not observed, was lost, or deployment timed out."
+        },
+        {
+          "Tick": 20761,
+          "Reason": "Deploy at tick 18360: command effect was not observed, was lost, or deployment timed out."
+        },
+        {
+          "Tick": 22161,
+          "Reason": "Deploy at tick 21960: command effect was not observed, was lost, or deployment timed out."
+        },
+        {
+          "Tick": 22361,
+          "Reason": "Deploy at tick 22160: command effect was not observed, was lost, or deployment timed out."
+        }
+      ],
+      "ReferenceThinkMicroseconds": {
+        "P50": 182,
+        "P95": 2491,
+        "P99": 4272,
+        "Max": 28305
+      },
+      "Setup": {
+        "Name": "strategy-training-Ashborn-4",
+        "Faction": 2,
+        "Seed": 20262017,
+        "Resources": 15941,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 12,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 0,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 32,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "InfantryType2",
+                "Target": 8,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": 8000
+              },
+              {
+                "Role": "VehicleType1",
+                "Target": 4,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "mixed-army"
+      }
+    },
+    {
+      "Name": "strategy-training-Ashborn-5",
+      "Ticks": 24000,
+      "StateHashHex": "634911813658F56B",
+      "Income": 13840,
+      "FirstIncomeTick": 4779,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Upgrade:InfantryFactory": 1,
+        "Units:InfantryType2": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 162,
+        "P95": 351,
+        "P99": 2190,
+        "Max": 3252
+      },
+      "Setup": {
+        "Name": "strategy-training-Ashborn-5",
+        "Faction": 2,
+        "Seed": 20262019,
+        "Resources": 16210,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 10,
+        "Obstacles": false,
+        "ReverseStart": true,
+        "StartingForce": 1,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 32,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "InfantryFactory",
+                "Target": 1,
+                "Kind": 2,
+                "Priority": 0,
+                "DeadlineAfterTicks": 8000
+              },
+              {
+                "Role": "InfantryType2",
+                "Target": 8,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "technology"
+      }
+    },
+    {
+      "Name": "strategy-training-Mechanoids-1",
+      "Ticks": 12000,
+      "StateHashHex": "3868347496626C25",
+      "Income": 2840,
+      "FirstIncomeTick": 4502,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Buildings:PowerStation": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 126,
+        "P95": 224,
+        "P99": 1530,
+        "Max": 2299
+      },
+      "Setup": {
+        "Name": "strategy-training-Mechanoids-1",
+        "Faction": 3,
+        "Seed": 20263011,
+        "Resources": 6457,
+        "UnitTarget": 16,
+        "MaximumTicks": 12000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 10,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 1,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "opening"
+      }
+    },
+    {
+      "Name": "strategy-training-Mechanoids-2",
+      "Ticks": 24000,
+      "StateHashHex": "A137556A69EF056B",
+      "Income": 11660,
+      "FirstIncomeTick": 4694,
+      "LossesApplied": 0,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 0.6041666666666666
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 175,
+        "P95": 2345,
+        "P99": 2612,
+        "Max": 3194
+      },
+      "Setup": {
+        "Name": "strategy-training-Mechanoids-2",
+        "Faction": 3,
+        "Seed": 20263013,
+        "Resources": 6637,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 8,
+        "Obstacles": false,
+        "ReverseStart": true,
+        "StartingForce": 0,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 48,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": 8000
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "growth"
+      }
+    },
+    {
+      "Name": "strategy-training-Mechanoids-6",
+      "Ticks": 24000,
+      "StateHashHex": "941955491F250EC3",
+      "Income": 13580,
+      "FirstIncomeTick": 4438,
+      "LossesApplied": 4,
+      "ReportedExecutionIssues": 1,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [
+        {
+          "Tick": 15201,
+          "Reason": "Deploy at tick 15000: command effect was not observed, was lost, or deployment timed out."
+        }
+      ],
+      "ReferenceThinkMicroseconds": {
+        "P50": 2034,
+        "P95": 10223,
+        "P99": 17631,
+        "Max": 23831
+      },
+      "Setup": {
+        "Name": "strategy-training-Mechanoids-6",
+        "Faction": 3,
+        "Seed": 20263021,
+        "Resources": 19032,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 10,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 0,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 32,
+                "Kind": 0,
+                "Priority": 1,
+                "DeadlineAfterTicks": 8000
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [
+          {
+            "Tick": 12000,
+            "Role": "InfantryType1",
+            "Count": 4
+          }
+        ],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "replacement"
+      }
+    },
+    {
+      "Name": "strategy-training-Mechanoids-7",
+      "Ticks": 24000,
+      "StateHashHex": "484CB800481A526A",
+      "Income": 11552,
+      "FirstIncomeTick": 4416,
+      "LossesApplied": 1,
+      "ReportedExecutionIssues": 0,
+      "RejectedCommands": 0,
+      "GoalProgress": {
+        "Units:InfantryType1": 1,
+        "Buildings:PowerStation": 1
+      },
+      "RepeatedOutcomesMatch": true,
+      "RepeatedCommandTraceMatches": true,
+      "AllSampledStateHashesMatch": true,
+      "Feedback": [],
+      "ReferenceThinkMicroseconds": {
+        "P50": 173,
+        "P95": 5687,
+        "P99": 10581,
+        "Max": 25652
+      },
+      "Setup": {
+        "Name": "strategy-training-Mechanoids-7",
+        "Faction": 3,
+        "Seed": 20263023,
+        "Resources": 7534,
+        "UnitTarget": 16,
+        "MaximumTicks": 24000,
+        "DecisionIntervalTicks": 40,
+        "SourceDistance": 8,
+        "Obstacles": false,
+        "ReverseStart": false,
+        "StartingForce": 1,
+        "DemandPhases": [
+          {
+            "Tick": 0,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 12,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 1,
+              "TankersPerSource": 2,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 1,
+              "DesiredIncomePerSecond": 8,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          },
+          {
+            "Tick": 12000,
+            "Goals": [
+              {
+                "Role": "InfantryType1",
+                "Target": 24,
+                "Kind": 0,
+                "Priority": 0,
+                "DeadlineAfterTicks": null
+              },
+              {
+                "Role": "PowerStation",
+                "Target": 1,
+                "Kind": 1,
+                "Priority": 1,
+                "DeadlineAfterTicks": 8000
+              }
+            ],
+            "Capacity": {
+              "MaximumActiveSources": 2,
+              "TankersPerSource": 3,
+              "EconomicUpgradeLevel": 1,
+              "MaximumProducersPerType": 2,
+              "DesiredIncomePerSecond": 16,
+              "AllowsInvestment": true
+            },
+            "ResourceReserve": 0
+          }
+        ],
+        "Disruptions": [
+          {
+            "Tick": 12000,
+            "Role": "PowerStation",
+            "Count": 1
+          }
+        ],
+        "MapFamily": 0,
+        "OilDeposits": 1,
+        "FogOfWar": 0,
+        "Category": "recovery"
+      }
+    }
+  ],
+  "ControlPolicy": "Explicit ReferenceEconomyPolicy, external fixed tasks, Neon opening/placement/gathering; no neural strategy comparison",
+  "Cases": 10,
+  "Rollouts": 20,
+  "TotalTicks": 408000,
+  "AllControlReplaysMatch": true,
+  "OriginalStrategyArtifactsAvailable": false,
+  "ImportedMapsAssessed": false,
+  "Reason": "No configured original installation; archived strategy runs were not found in the main worktree training-runs",
+  "FinalTestOutcomesAssessed": false,
+  "NeuralLiveLatencyAssessed": false,
+  "ReferenceTimingLimitation": "Separate single-worker controls; other development/tests may cause contention. Not a neural inference latency measurement.",
+  "SingleCandidateInference": {
+    "Scope": "One candidate, zero feature vector, 100 warmups; excludes observation, encoding, candidate generation and live catalog validation",
+    "Samples": 1000,
+    "P50Microseconds": 51.5,
+    "P95Microseconds": 64.3,
+    "P99Microseconds": 4724.1,
+    "MaxMicroseconds": 13769.8,
+    "Checksum": 4585.942639245638
+  },
+  "FrozenOriginalAssembliesSha256": {
+    "GameAi.AiBotNeon.dll": "91080b8c41145740d1e2e432c5354b9143e68c31db9690371969ed8d974b5ccc",
+    "GameAi.AiBotArgon.dll": "d4afc54040f2ea302de113258617706d40a7e3782f8678d85b7c1f1f3f792aad",
+    "GameCoreLib.dll": "cb32179d91eb8ac1c53a131163972235571ad16bb4ad21d6dbbe5c9350a9b9e7",
+    "GameAi.AiBotHelium.dll": "c2f76bc7f795ca9d1b0f817218fc67b71f70d93620ee83d4483d3cfbcfc183f0"
+  },
+  "Sdk": "10.0.301",
+  "Runtime": "10.0.9",
+  "PartitionInputManifestSha256": "b40690e96e242777c38d3893e8f90ae46253aaed0af23432f6e2e5df2e915d13",
+  "PartitionSizes": {
+    "Training": 24,
+    "Validation": 24,
+    "FinalTest": 24
+  },
+  "Tests": {
+    "Headless": {
+      "Passed": 31,
+      "Failed": 0
+    },
+    "ModelBundles": {
+      "Passed": 4,
+      "Failed": 0
+    },
+    "ExecutorQualityRecording": {
+      "Passed": 18,
+      "Failed": 0
+    },
+    "CompleteNeonSuite": {
+      "Passed": 27,
+      "Failed": 37,
+      "Reason": "Stale deployed catalog expectations and resulting failed preparation"
+    }
+  }
+}

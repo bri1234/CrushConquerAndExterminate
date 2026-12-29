@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Remove="BuildOrderCountApp.cs" />
+  </ItemGroup>
+</Project>

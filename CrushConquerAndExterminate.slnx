@@ -1,0 +1,46 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GameAi.BuildPlanner/GameAi.BuildPlanner.csproj" />
+    <Project Path="src/GameAi.AiBotArgon/GameAi.AiBotArgon.csproj" />
+    <Project Path="src/GameAi.AiBotHelium/GameAi.AiBotHelium.csproj" />
+    <Project Path="src/GameAi.AiBotNeon/GameAi.AiBotNeon.csproj" />
+    <Project Path="src/GameAi.BuildingPlacement/GameAi.BuildingPlacement.csproj" />
+    <Project Path="src/GameApp/GameApp.csproj" />
+    <Project Path="src/GameAssetConversionLib/GameAssetConversionLib.csproj" />
+    <Project Path="src/GameAssetFormatsLib/GameAssetFormatsLib.csproj" />
+    <Project Path="src/GameCoreLib/GameCoreLib.csproj" />
+    <Project Path="src/GameDiagnosticsLib/GameDiagnosticsLib.csproj" />
+    <Project Path="src/GameAi.BuildOrder/GameAi.BuildOrder.csproj" />
+    <Project Path="src/GameAi.EconomyModel/GameAi.EconomyModel.csproj" />
+    <Project Path="src/GameAi.EconomyModel.Game/GameAi.EconomyModel.Game.csproj" />
+    <Project Path="src/GameAi.EconomyModel.Validation/GameAi.EconomyModel.Validation.csproj" />
+    <Project Path="src/GameAi.EconomyModel.OptimizationApp/GameAi.EconomyModel.OptimizationApp.csproj" />
+    <Project Path="src/GameAi.EconomyModel.TrainingApp/GameAi.EconomyModel.TrainingApp.csproj" />
+    <Project Path="src/GameAi.TerrainAnalysis/GameAi.TerrainAnalysis.csproj" />
+    <Project Path="src/GameHeadlessApp/GameHeadlessApp.csproj" />
+    <Project Path="src/GameMapGenerationLib/GameMapGenerationLib.csproj" />
+    <Project Path="src/GameRecordingLib/GameRecordingLib.csproj" />
+    <Project Path="src/GameRenderLib/GameRenderLib.csproj" />
+    <Project Path="src/GameReviewLib/GameReviewLib.csproj" />
+    <Project Path="src/GameSpriteExportApp/GameSpriteExportApp.csproj" />
+    <Project Path="src/MapEditorApp/MapEditorApp.csproj" />
+    <Project Path="src/MapConverterApp/MapConverterApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GameAi.AiBotArgon.Tests/GameAi.AiBotArgon.Tests.csproj" />
+    <Project Path="tests/GameAi.AiBotHelium.Tests/GameAi.AiBotHelium.Tests.csproj" />
+    <Project Path="tests/GameAi.AiBotNeon.Tests/GameAi.AiBotNeon.Tests.csproj" />
+    <Project Path="tests/GameAi.BuildPlanner.Tests/GameAi.BuildPlanner.Tests.csproj" />
+    <Project Path="tests/GameApp.Tests/GameApp.Tests.csproj" />
+    <Project Path="tests/GameAi.BuildOrder.Tests/GameAi.BuildOrder.Tests.csproj" />
+    <Project Path="tests/GameAi.EconomyModel.Tests/GameAi.EconomyModel.Tests.csproj" />
+    <Project Path="tests/GameAi.EconomyModel.Validation.Tests/GameAi.EconomyModel.Validation.Tests.csproj" />
+    <Project Path="tests/GameAi.EconomyModel.OptimizationApp.Tests/GameAi.EconomyModel.OptimizationApp.Tests.csproj" />
+    <Project Path="tests/GameCoreLib.Tests/GameCoreLib.Tests.csproj" />
+    <Project Path="tests/GameHeadlessApp.Tests/GameHeadlessApp.Tests.csproj" />
+    <Project Path="tests/GameMapGenerationLib.Tests/GameMapGenerationLib.Tests.csproj" />
+    <Project Path="tests/GameRecordingLib.Tests/GameRecordingLib.Tests.csproj" />
+    <Project Path="tests/GameReviewLib.Tests/GameReviewLib.Tests.csproj" />
+    <Project Path="tests/GameSpriteExportApp.Tests/GameSpriteExportApp.Tests.csproj" />
+  </Folder>
+</Solution>

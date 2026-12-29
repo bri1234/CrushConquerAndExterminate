@@ -1,0 +1,12 @@
+{
+  "Schema": "economy-scenario-1",
+  "Name": "near-oil",
+  "InitialResources": 6000,
+  "MaximumTicks": 12000,
+  "Buildings": [
+    { "DefinitionId": 72 }
+  ],
+  "Sources": [
+    { "Oil": 100000, "TravelTicks": 1 }
+  ]
+}

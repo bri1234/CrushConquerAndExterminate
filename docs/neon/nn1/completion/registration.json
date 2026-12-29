@@ -1,0 +1,37 @@
+{
+  "RegisteredUtc": "2026-10-30T23:32:41.556572+00:00",
+  "Purpose": "Complete NN1 without lowering quality requirements. Preserve known urgent behavior through training-only output-layer constraints.",
+  "Seeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "Inputs": "Iteration-7 working checkpoints, original-actor training observations from iteration 9.",
+  "Search": "Freeze hidden representation, mutate only 64 output coefficients; project onto halfspaces retaining at least half each recorded saving-urgent margin. Reject infeasible proposals by retaining the original checkpoint. Inference remains unchanged and neural.",
+  "Anchors": "All saving-urgent training examples across factions and registered stress cases; no validation/final examples.",
+  "Calibration": {
+    "Scales": [
+      0.16,
+      0.32,
+      0.64,
+      1.0
+    ],
+    "ProposalsPerSeedScale": 8,
+    "Selection": "Largest scale with pooled non-anchor choice-change rate in [0.001,0.10] and some changes in at least two seeds. Require all anchors preserved. No games or fitting during calibration."
+  },
+  "Optimization": {
+    "Generations": 8,
+    "Population": 8,
+    "WorkersPerSeed": 2,
+    "MaximumRollouts": 10000,
+    "MaximumWallSeconds": 7200,
+    "Validation": "Existing full NN1 constraints; strict improvement only. Final partition untouched until checkpoints and final protocol are frozen."
+  },
+  "ConfigurationsSha256": {
+    "search-1729.json": "6023e306072fcdbb84da9a3a5249234e43d1fce57f743b5dbfc8b964e23f5a1c",
+    "search-2718.json": "6fd1b9a240055625489566deb8b87b7e30fe61cbf2fa82fdb32433df48ce1faa",
+    "search-31415.json": "05b0638ddd1d4ae0aedfa8e4aec7f59e63a69f73b58cbd0ed5f66a07381e6ff7"
+  },
+  "NN1Thresholds": "Existing experiment.json retained, including mean final reference improvement >0.005, all regression/recovery/execution and archived comparison requirements.",
+  "ArchivedComparison": "Recover historical runtime and audit catalog/encoder contracts before any explicit transfer comparison. Preserve original weights and original artifact; do not claim changed game rules are equivalent."
+}

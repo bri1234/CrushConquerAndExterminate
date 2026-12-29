@@ -1,0 +1,75 @@
+Full headless training: 10 training, 6 held-out cases; 19992 parameters.
+reference training-Ashborn-1: fitness=0.7791, income=10400, 7.96s
+reference training-Ashborn-3: fitness=0.7815, income=10800, 8.25s
+reference training-Remnants-1: fitness=0.9152, income=12108, 8.46s
+reference training-Remnants-3: fitness=0.8930, income=8800, 9.23s
+reference training-Mechanoids-1: fitness=0.3188, income=7600, 3.66s
+reference training-Ashborn-2: fitness=0.8319, income=13100, 4.44s
+reference training-Mechanoids-2: fitness=0.4402, income=8400, 3.08s
+reference training-Remnants-2: fitness=0.8456, income=9600, 7.02s
+reference training-Remnants-4: fitness=0.8580, income=11928, 7.83s
+reference training-Mechanoids-3: fitness=0.6707, income=8000, 2.56s
+reference-seconds 10: 17.561120 (elapsed 17.6s)
+imitation-loss 1: 0.514319 (elapsed 18.5s)
+imitation-loss 2: 0.413447 (elapsed 19.1s)
+imitation-loss 3: 0.339119 (elapsed 19.7s)
+imitation-loss 4: 0.305707 (elapsed 20.4s)
+imitation-loss 5: 0.288895 (elapsed 21.0s)
+imitation-loss 6: 0.267083 (elapsed 21.6s)
+imitation-loss 7: 0.258039 (elapsed 22.2s)
+imitation-loss 8: 0.279564 (elapsed 22.9s)
+imitation-loss 9: 0.218237 (elapsed 23.5s)
+imitation-loss 10: 0.208220 (elapsed 24.1s)
+imitation-loss 11: 0.238507 (elapsed 24.7s)
+imitation-loss 12: 0.197819 (elapsed 25.4s)
+imitation-loss 13: 0.317814 (elapsed 26.0s)
+imitation-loss 14: 0.181554 (elapsed 26.6s)
+imitation-loss 15: 0.252930 (elapsed 27.2s)
+imitation-loss 16: 0.189651 (elapsed 27.8s)
+imitation-loss 17: 0.192942 (elapsed 28.5s)
+imitation-loss 18: 0.144264 (elapsed 29.1s)
+imitation-loss 19: 0.139963 (elapsed 29.7s)
+imitation-loss 20: 0.128732 (elapsed 30.3s)
+imitation-loss 21: 0.178199 (elapsed 30.9s)
+imitation-loss 22: 0.120302 (elapsed 31.6s)
+imitation-loss 23: 0.148150 (elapsed 32.2s)
+imitation-loss 24: 0.117809 (elapsed 32.8s)
+imitation-loss 25: 0.112571 (elapsed 33.4s)
+imitation-loss 26: 0.114764 (elapsed 34.0s)
+imitation-loss 27: 0.100229 (elapsed 34.7s)
+imitation-loss 28: 0.095412 (elapsed 35.3s)
+imitation-loss 29: 0.091097 (elapsed 35.9s)
+imitation-loss 30: 0.087039 (elapsed 36.5s)
+episode-fitness 0: 0.714120 (elapsed 65.2s)
+episode-fitness 1: 0.722154 (elapsed 154.7s)
+episode-fitness 2: 0.725758 (elapsed 253.4s)
+episode-fitness 3: 0.733860 (elapsed 337.8s)
+episode-fitness 4: 0.737026 (elapsed 424.3s)
+episode-fitness 5: 0.746447 (elapsed 533.0s)
+episode-fitness 6: 0.750508 (elapsed 638.5s)
+episode-fitness 7: 0.761196 (elapsed 740.9s)
+episode-fitness 8: 0.763696 (elapsed 846.1s)
+episode-fitness 9: 0.768454 (elapsed 954.4s)
+episode-fitness 10: 0.775420 (elapsed 1068.3s)
+episode-fitness 11: 0.777337 (elapsed 1186.7s)
+episode-fitness 12: 0.777337 (elapsed 1302.6s)
+episode-fitness 13: 0.777337 (elapsed 1414.9s)
+episode-fitness 14: 0.777337 (elapsed 1530.5s)
+training-Mechanoids-2: reference=0.4402, neural=0.5260, income=8400
+training-Remnants-1: reference=0.9152, neural=0.9322, income=8000
+training-Ashborn-1: reference=0.7791, neural=0.8327, income=6800
+training-Mechanoids-3: reference=0.6707, neural=0.8076, income=8000
+training-Ashborn-2: reference=0.8319, neural=0.9070, income=8000
+held-out-Ashborn-1: reference=0.8382, neural=0.8565, income=7200
+training-Remnants-2: reference=0.8456, neural=0.8637, income=6000
+training-Ashborn-3: reference=0.7815, neural=0.7443, income=7200
+held-out-Remnants-1: reference=0.7790, neural=0.8004, income=5600
+training-Mechanoids-1: reference=0.3188, neural=0.3818, income=7600
+training-Remnants-3: reference=0.8930, neural=0.9087, income=5600
+held-out-Ashborn-2: reference=0.8727, neural=0.9010, income=6400
+held-out-Remnants-2: reference=0.5576, neural=0.5169, income=5200
+held-out-Mechanoids-2: reference=0.1599, neural=0.2558, income=4800
+held-out-Mechanoids-1: reference=0.2328, neural=0.3791, income=5200
+training-Remnants-4: reference=0.8580, neural=0.8692, income=7200
+Held-out mean: reference=0.5734, neural=0.6183; training 1530.5s.
+Saved full-game weights and results to training-runs/headless-30000-1000-20261009

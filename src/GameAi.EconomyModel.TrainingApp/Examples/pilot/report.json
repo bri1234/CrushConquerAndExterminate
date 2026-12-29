@@ -1,0 +1,635 @@
+{
+  "Format": "economy-comparison-1",
+  "Model": "neural-economy-1",
+  "Encoder": "economy-features-1",
+  "Candidates": "economy-candidates-1",
+  "ParameterCount": 544,
+  "HiddenUnits": 16,
+  "Fitness": "0.6 * final fulfillment \u002B 0.35 * time-mean fulfillment \u002B 0.05 * min(1, income / initial resources)",
+  "Runtime": "10.0.9",
+  "ProcessorCount": 4,
+  "TrainingSeconds": 8.046318,
+  "TotalSeconds": 8.6459793,
+  "Inference": {
+    "Decisions": 1000,
+    "MicrosecondsPerDecision": 24.2327,
+    "Candidates": 3,
+    "Scope": "Repeated initial context, complete decision, warm process"
+  },
+  "HeldOutReference": 0.2674617076787708,
+  "HeldOutNeural": 0.258802598338573,
+  "Episodes": [
+    {
+      "Episode": "training-Remnants-1",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Remnants-1",
+        "Fitness": 0.8178750000000002,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.4796428571428577,
+        "Income": 8060,
+        "Resources": 1740,
+        "Actions": 66,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Remnants-1",
+        "Fitness": 0.8554021535580525,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.6013095238095242,
+        "Income": 5600,
+        "Resources": 1330,
+        "Actions": 62,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Remnants-1",
+        "Fitness": 0.8178750000000002,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.4796428571428577,
+        "Income": 8060,
+        "Resources": 1740,
+        "Actions": 66,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Remnants-2",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Remnants-2",
+        "Fitness": 0.07840357142857113,
+        "Fulfillment": 0.08571428571428572,
+        "MeanFulfillment": 0.07707142857142774,
+        "Income": 0,
+        "Resources": 16,
+        "Actions": 9,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Remnants-2",
+        "Fitness": 0.07840357142857113,
+        "Fulfillment": 0.08571428571428572,
+        "MeanFulfillment": 0.07707142857142774,
+        "Income": 0,
+        "Resources": 16,
+        "Actions": 9,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Remnants-2",
+        "Fitness": 0.07840357142857113,
+        "Fulfillment": 0.08571428571428572,
+        "MeanFulfillment": 0.07707142857142774,
+        "Income": 0,
+        "Resources": 16,
+        "Actions": 9,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Remnants-3",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Remnants-3",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 700,
+        "Actions": 3,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Remnants-3",
+        "Fitness": 0.03313554216867457,
+        "Fulfillment": 0.03614457831325301,
+        "MeanFulfillment": 0.032710843373493614,
+        "Income": 0,
+        "Resources": 400,
+        "Actions": 6,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Remnants-3",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 700,
+        "Actions": 3,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Remnants-4",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Remnants-4",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 916,
+        "Actions": 3,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Remnants-4",
+        "Fitness": 0.14405921052631546,
+        "Fulfillment": 0.15789473684210525,
+        "MeanFulfillment": 0.14092105263157806,
+        "Income": 0,
+        "Resources": 316,
+        "Actions": 9,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Remnants-4",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 916,
+        "Actions": 3,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Ashborn-1",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Ashborn-1",
+        "Fitness": 0.6091833333333334,
+        "Fulfillment": 0.7875,
+        "MeanFulfillment": 0.24766666666666667,
+        "Income": 9296,
+        "Resources": 1524,
+        "Actions": 84,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Ashborn-1",
+        "Fitness": 0.5369833333333333,
+        "Fulfillment": 0.6625,
+        "MeanFulfillment": 0.25566666666666665,
+        "Income": 6600,
+        "Resources": 489,
+        "Actions": 65,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Ashborn-1",
+        "Fitness": 0.1398375,
+        "Fulfillment": 0.1,
+        "MeanFulfillment": 0.08525,
+        "Income": 6400,
+        "Resources": 4860,
+        "Actions": 16,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Ashborn-2",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Ashborn-2",
+        "Fitness": 0.10008558558558567,
+        "Fulfillment": 0.10810810810810811,
+        "MeanFulfillment": 0.10063063063063084,
+        "Income": 0,
+        "Resources": 22,
+        "Actions": 6,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Ashborn-2",
+        "Fitness": 0.10008558558558567,
+        "Fulfillment": 0.10810810810810811,
+        "MeanFulfillment": 0.10063063063063084,
+        "Income": 0,
+        "Resources": 22,
+        "Actions": 6,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Ashborn-2",
+        "Fitness": 0.10008558558558567,
+        "Fulfillment": 0.10810810810810811,
+        "MeanFulfillment": 0.10063063063063084,
+        "Income": 0,
+        "Resources": 22,
+        "Actions": 6,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Ashborn-3",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Ashborn-3",
+        "Fitness": 0.906905982905983,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.7340170940170944,
+        "Income": 10400,
+        "Resources": 7800,
+        "Actions": 48,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Ashborn-3",
+        "Fitness": 0.9049059017634966,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.7554273504273504,
+        "Income": 6400,
+        "Resources": 4800,
+        "Actions": 47,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Ashborn-3",
+        "Fitness": 0.5858140214216172,
+        "Fulfillment": 0.6153846153846154,
+        "MeanFulfillment": 0.5030769230769253,
+        "Income": 6400,
+        "Resources": 6000,
+        "Actions": 32,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Ashborn-4",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Ashborn-4",
+        "Fitness": 0.832816337719298,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.5298511904761896,
+        "Income": 7200,
+        "Resources": 2600,
+        "Actions": 65,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Ashborn-4",
+        "Fitness": 0.858950109649123,
+        "Fulfillment": 1,
+        "MeanFulfillment": 0.6421130952380958,
+        "Income": 5200,
+        "Resources": 2300,
+        "Actions": 62,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Ashborn-4",
+        "Fitness": 0.4442715382205513,
+        "Fulfillment": 0.4642857142857143,
+        "MeanFulfillment": 0.3756845238095237,
+        "Income": 5200,
+        "Resources": 5300,
+        "Actions": 32,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Mechanoids-1",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Mechanoids-1",
+        "Fitness": 0.37746924552462685,
+        "Fulfillment": 0.43209876543209874,
+        "MeanFulfillment": 0.19578189300411536,
+        "Income": 7920,
+        "Resources": 507,
+        "Actions": 45,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Mechanoids-1",
+        "Fitness": 0.35905355473973893,
+        "Fulfillment": 0.4074074074074074,
+        "MeanFulfillment": 0.22707818930041132,
+        "Income": 5600,
+        "Resources": 420,
+        "Actions": 39,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Mechanoids-1",
+        "Fitness": 0.19869964527471842,
+        "Fulfillment": 0.18518518518518517,
+        "MeanFulfillment": 0.14987654320987645,
+        "Income": 5600,
+        "Resources": 3920,
+        "Actions": 23,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Mechanoids-2",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Mechanoids-2",
+        "Fitness": 0.0893909465020574,
+        "Fulfillment": 0.09876543209876543,
+        "MeanFulfillment": 0.08609053497942326,
+        "Income": 0,
+        "Resources": 712,
+        "Actions": 11,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Mechanoids-2",
+        "Fitness": 0.326417695473251,
+        "Fulfillment": 0.35802469135802467,
+        "MeanFulfillment": 0.1760082304526749,
+        "Income": 6400,
+        "Resources": 644,
+        "Actions": 35,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Mechanoids-2",
+        "Fitness": 0.0893909465020574,
+        "Fulfillment": 0.09876543209876543,
+        "MeanFulfillment": 0.08609053497942326,
+        "Income": 0,
+        "Resources": 712,
+        "Actions": 11,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Mechanoids-3",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Mechanoids-3",
+        "Fitness": 0.6239802631578948,
+        "Fulfillment": 0.8157894736842105,
+        "MeanFulfillment": 0.24144736842105263,
+        "Income": 9600,
+        "Resources": 204,
+        "Actions": 40,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Mechanoids-3",
+        "Fitness": 0.4783903508771931,
+        "Fulfillment": 0.5789473684210527,
+        "MeanFulfillment": 0.23149122807017583,
+        "Income": 6400,
+        "Resources": 36,
+        "Actions": 31,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Mechanoids-3",
+        "Fitness": 0.3938793859649123,
+        "Fulfillment": 0.47368421052631576,
+        "MeanFulfillment": 0.17048245614035093,
+        "Income": 6400,
+        "Resources": 36,
+        "Actions": 29,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "training-Mechanoids-4",
+      "HeldOut": false,
+      "Reference": {
+        "Episode": "training-Mechanoids-4",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 330,
+        "Actions": 2,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "training-Mechanoids-4",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 330,
+        "Actions": 2,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "training-Mechanoids-4",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 330,
+        "Actions": 2,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "held-out-Remnants-1",
+      "HeldOut": true,
+      "Reference": {
+        "Episode": "held-out-Remnants-1",
+        "Fitness": 0.6960127450980391,
+        "Fulfillment": 0.8705882352941177,
+        "MeanFulfillment": 0.35331372549019585,
+        "Income": 8496,
+        "Resources": 1142,
+        "Actions": 92,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "held-out-Remnants-1",
+        "Fitness": 0.6513310751266799,
+        "Fulfillment": 0.788235294117647,
+        "MeanFulfillment": 0.38127450980392164,
+        "Income": 6000,
+        "Resources": 353,
+        "Actions": 76,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "held-out-Remnants-1",
+        "Fitness": 0.28450950649922946,
+        "Fulfillment": 0.27058823529411763,
+        "MeanFulfillment": 0.22060784313725662,
+        "Income": 6000,
+        "Resources": 4475,
+        "Actions": 31,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "held-out-Remnants-2",
+      "HeldOut": true,
+      "Reference": {
+        "Episode": "held-out-Remnants-2",
+        "Fitness": 0.2837831541218643,
+        "Fulfillment": 0.3225806451612903,
+        "MeanFulfillment": 0.25781362007168607,
+        "Income": 0,
+        "Resources": 575,
+        "Actions": 33,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "held-out-Remnants-2",
+        "Fitness": 0.6075730997632558,
+        "Fulfillment": 0.7311827956989247,
+        "MeanFulfillment": 0.38125448028673886,
+        "Income": 4800,
+        "Resources": 575,
+        "Actions": 73,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "held-out-Remnants-2",
+        "Fitness": 0.6069709492256214,
+        "Fulfillment": 0.7311827956989247,
+        "MeanFulfillment": 0.3795340501792119,
+        "Income": 4800,
+        "Resources": 575,
+        "Actions": 73,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "held-out-Ashborn-1",
+      "HeldOut": true,
+      "Reference": {
+        "Episode": "held-out-Ashborn-1",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 309,
+        "Actions": 3,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "held-out-Ashborn-1",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 309,
+        "Actions": 3,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "held-out-Ashborn-1",
+        "Fitness": 0,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 0,
+        "Resources": 309,
+        "Actions": 3,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "held-out-Ashborn-2",
+      "HeldOut": true,
+      "Reference": {
+        "Episode": "held-out-Ashborn-2",
+        "Fitness": 0.019378472222222165,
+        "Fulfillment": 0.020833333333333332,
+        "MeanFulfillment": 0.019652777777777623,
+        "Income": 0,
+        "Resources": 403,
+        "Actions": 3,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "held-out-Ashborn-2",
+        "Fitness": 0.01935416666666661,
+        "Fulfillment": 0.020833333333333332,
+        "MeanFulfillment": 0.01958333333333318,
+        "Income": 0,
+        "Resources": 403,
+        "Actions": 3,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "held-out-Ashborn-2",
+        "Fitness": 0.01935416666666661,
+        "Fulfillment": 0.020833333333333332,
+        "MeanFulfillment": 0.01958333333333318,
+        "Income": 0,
+        "Resources": 403,
+        "Actions": 3,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "held-out-Mechanoids-1",
+      "HeldOut": true,
+      "Reference": {
+        "Episode": "held-out-Mechanoids-1",
+        "Fitness": 0.37434741784037545,
+        "Fulfillment": 0.43661971830985913,
+        "MeanFulfillment": 0.1782159624413142,
+        "Income": 8400,
+        "Resources": 776,
+        "Actions": 42,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "held-out-Mechanoids-1",
+        "Fitness": 0.043308791684711995,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 6000,
+        "Resources": 8027,
+        "Actions": 6,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "held-out-Mechanoids-1",
+        "Fitness": 0.043308791684711995,
+        "Fulfillment": 0,
+        "MeanFulfillment": 0,
+        "Income": 6000,
+        "Resources": 8027,
+        "Actions": 6,
+        "Rejections": 0
+      }
+    },
+    {
+      "Episode": "held-out-Mechanoids-2",
+      "HeldOut": true,
+      "Reference": {
+        "Episode": "held-out-Mechanoids-2",
+        "Fitness": 0.2312484567901238,
+        "Fulfillment": 0.25925925925925924,
+        "MeanFulfillment": 0.21626543209876645,
+        "Income": 0,
+        "Resources": 413,
+        "Actions": 17,
+        "Rejections": 0
+      },
+      "Neural": {
+        "Episode": "held-out-Mechanoids-2",
+        "Fitness": 0.2312484567901238,
+        "Fulfillment": 0.25925925925925924,
+        "MeanFulfillment": 0.21626543209876645,
+        "Income": 0,
+        "Resources": 413,
+        "Actions": 17,
+        "Rejections": 0
+      },
+      "Imitation": {
+        "Episode": "held-out-Mechanoids-2",
+        "Fitness": 0.2312484567901238,
+        "Fulfillment": 0.25925925925925924,
+        "MeanFulfillment": 0.21626543209876645,
+        "Income": 0,
+        "Resources": 413,
+        "Actions": 17,
+        "Rejections": 0
+      }
+    }
+  ]
+}

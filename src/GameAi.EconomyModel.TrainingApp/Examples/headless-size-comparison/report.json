@@ -1,0 +1,820 @@
+{
+  "Format": "headless-economy-comparison-1",
+  "Environment": "GameCoreLib.Headless.HeadlessMatch",
+  "Scope": "Generated economic maps; passive distant opponent; real production, placement, deployments and automatic tanker income; no attack strategy.",
+  "Fitness": "0.6 * final fulfillment \u002B 0.35 * time-mean fulfillment \u002B 0.05 * min(1, income / initial resources)",
+  "ParameterCount": 19992,
+  "HiddenUnits": 588,
+  "Runtime": "10.0.9",
+  "ProcessorCount": 4,
+  "TrainingSeconds": 98.9797556,
+  "TotalSeconds": 106.6499169,
+  "HeldOutReference": 0.1711510974132001,
+  "HeldOutNeural": 0.19483370071507763,
+  "Episodes": [
+    {
+      "Episode": "training-Remnants-1",
+      "HeldOut": false,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "training-Remnants-1",
+          "Fitness": 0.6450402996990374,
+          "Fulfillment": 0.7954545454545454,
+          "MeanFulfillment": 0.4273484848484853,
+          "Income": 2400,
+          "Resources": 95,
+          "Actions": 41,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 6.2008237,
+        "StateHash": 478640889440903794,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 2,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "training-Remnants-1",
+          "Fitness": 0.7953698451535828,
+          "Fulfillment": 1,
+          "MeanFulfillment": 0.5062121212121212,
+          "Income": 2400,
+          "Resources": 895,
+          "Actions": 47,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.4197504,
+        "StateHash": 6366135168096269447,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "training-Remnants-1",
+          "Fitness": 0.7953698451535828,
+          "Fulfillment": 1,
+          "MeanFulfillment": 0.5062121212121212,
+          "Income": 2400,
+          "Resources": 895,
+          "Actions": 47,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.4424975,
+        "StateHash": 6366135168096269447,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "training-Remnants-2",
+      "HeldOut": false,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "training-Remnants-2",
+          "Fitness": 0.34683574021117464,
+          "Fulfillment": 0.4125,
+          "MeanFulfillment": 0.24191666666666667,
+          "Income": 2000,
+          "Resources": 999,
+          "Actions": 40,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 6.0210998,
+        "StateHash": 1559161739840063346,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "training-Remnants-2",
+          "Fitness": 0.4333857402111746,
+          "Fulfillment": 0.5375,
+          "MeanFulfillment": 0.27491666666666664,
+          "Income": 2000,
+          "Resources": 819,
+          "Actions": 46,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.4337153,
+        "StateHash": 10866355189169404812,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "training-Remnants-2",
+          "Fitness": 0.4333857402111746,
+          "Fulfillment": 0.5375,
+          "MeanFulfillment": 0.27491666666666664,
+          "Income": 2000,
+          "Resources": 819,
+          "Actions": 46,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.2947132,
+        "StateHash": 10866355189169404812,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "training-Ashborn-1",
+      "HeldOut": false,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "training-Ashborn-1",
+          "Fitness": 0.09422524073446566,
+          "Fulfillment": 0.07246376811594203,
+          "MeanFulfillment": 0.05285024154589361,
+          "Income": 2400,
+          "Resources": 1061,
+          "Actions": 13,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 5.0035673,
+        "StateHash": 8475907966981714148,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "training-Ashborn-1",
+          "Fitness": 0.13456582044461052,
+          "Fulfillment": 0.11594202898550725,
+          "MeanFulfillment": 0.09357487922705277,
+          "Income": 2400,
+          "Resources": 1621,
+          "Actions": 11,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6738562,
+        "StateHash": 17492904995633256907,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "training-Ashborn-1",
+          "Fitness": 0.13456582044461052,
+          "Fulfillment": 0.11594202898550725,
+          "MeanFulfillment": 0.09357487922705277,
+          "Income": 2400,
+          "Resources": 1621,
+          "Actions": 11,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6811246,
+        "StateHash": 17492904995633256907,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "training-Ashborn-2",
+      "HeldOut": false,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "training-Ashborn-2",
+          "Fitness": 0.1764788570111764,
+          "Fulfillment": 0.20454545454545456,
+          "MeanFulfillment": 0.06666666666666671,
+          "Income": 2400,
+          "Resources": 45,
+          "Actions": 15,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 5.0055429,
+        "StateHash": 10088696055731205832,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 2,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "training-Ashborn-2",
+          "Fitness": 0.07360006913238852,
+          "Fulfillment": 0.045454545454545456,
+          "MeanFulfillment": 0.04545454545454544,
+          "Income": 2400,
+          "Resources": 2445,
+          "Actions": 5,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6845116,
+        "StateHash": 1125864028852038484,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "training-Ashborn-2",
+          "Fitness": 0.07360006913238852,
+          "Fulfillment": 0.045454545454545456,
+          "MeanFulfillment": 0.04545454545454544,
+          "Income": 2400,
+          "Resources": 2445,
+          "Actions": 5,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6061459,
+        "StateHash": 1125864028852038484,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "training-Mechanoids-1",
+      "HeldOut": false,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "training-Mechanoids-1",
+          "Fitness": 0.12457071372633742,
+          "Fulfillment": 0.12631578947368421,
+          "MeanFulfillment": 0.08073684210526322,
+          "Income": 2400,
+          "Resources": 160,
+          "Actions": 18,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.4135877,
+        "StateHash": 11808590144465377067,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "training-Mechanoids-1",
+          "Fitness": 0.10379352074388123,
+          "Fulfillment": 0.09473684210526316,
+          "MeanFulfillment": 0.07550877192982447,
+          "Income": 2400,
+          "Resources": 2597,
+          "Actions": 12,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.8195919,
+        "StateHash": 9145220381120349265,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "training-Mechanoids-1",
+          "Fitness": 0.10379352074388123,
+          "Fulfillment": 0.09473684210526316,
+          "MeanFulfillment": 0.07550877192982447,
+          "Income": 2400,
+          "Resources": 2597,
+          "Actions": 12,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.8239634,
+        "StateHash": 9145220381120349265,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "training-Mechanoids-2",
+      "HeldOut": false,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "training-Mechanoids-2",
+          "Fitness": 0.17305808394504046,
+          "Fulfillment": 0.18571428571428572,
+          "MeanFulfillment": 0.11961904761904765,
+          "Income": 2400,
+          "Resources": 122,
+          "Actions": 19,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.4598203,
+        "StateHash": 15603320162037109579,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 2,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "training-Mechanoids-2",
+          "Fitness": 0.1444104648974214,
+          "Fulfillment": 0.14285714285714285,
+          "MeanFulfillment": 0.1112380952380952,
+          "Income": 2400,
+          "Resources": 2572,
+          "Actions": 13,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.8441483,
+        "StateHash": 3402128449068138581,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "training-Mechanoids-2",
+          "Fitness": 0.1444104648974214,
+          "Fulfillment": 0.14285714285714285,
+          "MeanFulfillment": 0.1112380952380952,
+          "Income": 2400,
+          "Resources": 2572,
+          "Actions": 13,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.849321,
+        "StateHash": 3402128449068138581,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "held-out-Remnants-1",
+      "HeldOut": true,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "held-out-Remnants-1",
+          "Fitness": 0.10421937171168688,
+          "Fulfillment": 0.0967741935483871,
+          "MeanFulfillment": 0.07752688172043025,
+          "Income": 1600,
+          "Resources": 806,
+          "Actions": 11,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6727232,
+        "StateHash": 7772718865013862252,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "held-out-Remnants-1",
+          "Fitness": 0.09235915665792349,
+          "Fulfillment": 0.08064516129032258,
+          "MeanFulfillment": 0.07129032258064548,
+          "Income": 1600,
+          "Resources": 1606,
+          "Actions": 8,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6796284,
+        "StateHash": 15571956021825667131,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "held-out-Remnants-1",
+          "Fitness": 0.09235915665792349,
+          "Fulfillment": 0.08064516129032258,
+          "MeanFulfillment": 0.07129032258064548,
+          "Income": 1600,
+          "Resources": 1606,
+          "Actions": 8,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.6914972,
+        "StateHash": 15571956021825667131,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "held-out-Remnants-2",
+      "HeldOut": true,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "held-out-Remnants-2",
+          "Fitness": 0.09026315809887286,
+          "Fulfillment": 0.08247422680412371,
+          "MeanFulfillment": 0.06491408934707898,
+          "Income": 1600,
+          "Resources": 830,
+          "Actions": 13,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.7395138,
+        "StateHash": 1566879963040029751,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "held-out-Remnants-2",
+          "Fitness": 0.08276659452498966,
+          "Fulfillment": 0.07216494845360824,
+          "MeanFulfillment": 0.061168384879724945,
+          "Income": 1600,
+          "Resources": 1630,
+          "Actions": 10,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.7768391,
+        "StateHash": 2586309274960314456,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "held-out-Remnants-2",
+          "Fitness": 0.08276659452498966,
+          "Fulfillment": 0.07216494845360824,
+          "MeanFulfillment": 0.061168384879724945,
+          "Income": 1600,
+          "Resources": 1630,
+          "Actions": 10,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.805821,
+        "StateHash": 2586309274960314456,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "held-out-Ashborn-1",
+      "HeldOut": true,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "held-out-Ashborn-1",
+          "Fitness": 0.2885018049951815,
+          "Fulfillment": 0.3333333333333333,
+          "MeanFulfillment": 0.20413793103448363,
+          "Income": 2160,
+          "Resources": 448,
+          "Actions": 36,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.0659286,
+        "StateHash": 17160856823599416007,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "held-out-Ashborn-1",
+          "Fitness": 0.3642623413936489,
+          "Fulfillment": 0.4367816091954023,
+          "MeanFulfillment": 0.24325670498084356,
+          "Income": 2160,
+          "Resources": 993,
+          "Actions": 41,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.1991381,
+        "StateHash": 10827462479562193663,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "held-out-Ashborn-1",
+          "Fitness": 0.3642623413936489,
+          "Fulfillment": 0.4367816091954023,
+          "MeanFulfillment": 0.24325670498084356,
+          "Income": 2160,
+          "Resources": 993,
+          "Actions": 41,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.0314065,
+        "StateHash": 10827462479562193663,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "held-out-Ashborn-2",
+      "HeldOut": true,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "held-out-Ashborn-2",
+          "Fitness": 0.41874550058133686,
+          "Fulfillment": 0.5,
+          "MeanFulfillment": 0.2956989247311819,
+          "Income": 2000,
+          "Resources": 735,
+          "Actions": 37,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.2213539,
+        "StateHash": 18123097041649210326,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "held-out-Ashborn-2",
+          "Fitness": 0.4907535650974665,
+          "Fulfillment": 0.5967741935483871,
+          "MeanFulfillment": 0.33553763440860285,
+          "Income": 2000,
+          "Resources": 807,
+          "Actions": 41,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.3798248,
+        "StateHash": 7335030903795270689,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 1
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "held-out-Ashborn-2",
+          "Fitness": 0.4907535650974665,
+          "Fulfillment": 0.5967741935483871,
+          "MeanFulfillment": 0.33553763440860285,
+          "Income": 2000,
+          "Resources": 807,
+          "Actions": 41,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 1.373555,
+        "StateHash": 7335030903795270689,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 1
+      }
+    },
+    {
+      "Episode": "held-out-Mechanoids-1",
+      "HeldOut": true,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "held-out-Mechanoids-1",
+          "Fitness": 0.07387486656881717,
+          "Fulfillment": 0.057692307692307696,
+          "MeanFulfillment": 0.046089743589743694,
+          "Income": 1600,
+          "Resources": 209,
+          "Actions": 8,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.5876101,
+        "StateHash": 18251767169351602041,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "held-out-Mechanoids-1",
+          "Fitness": 0.0766793537483043,
+          "Fulfillment": 0.057692307692307696,
+          "MeanFulfillment": 0.05410256410256406,
+          "Income": 1600,
+          "Resources": 909,
+          "Actions": 6,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.5598478,
+        "StateHash": 8661016964713756768,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "held-out-Mechanoids-1",
+          "Fitness": 0.0766793537483043,
+          "Fulfillment": 0.057692307692307696,
+          "MeanFulfillment": 0.05410256410256406,
+          "Income": 1600,
+          "Resources": 909,
+          "Actions": 6,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.5472476,
+        "StateHash": 8661016964713756768,
+        "LevelHash": 1807670828605361887,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    },
+    {
+      "Episode": "held-out-Mechanoids-2",
+      "HeldOut": true,
+      "Reference": {
+        "Evaluation": {
+          "Episode": "held-out-Mechanoids-2",
+          "Fitness": 0.05130188252330525,
+          "Fulfillment": 0.034482758620689655,
+          "MeanFulfillment": 0.025402298850574642,
+          "Income": 1600,
+          "Resources": 433,
+          "Actions": 8,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.5037624,
+        "StateHash": 2912820422686945197,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 2
+      },
+      "Neural": {
+        "Evaluation": {
+          "Episode": "held-out-Mechanoids-2",
+          "Fitness": 0.06218119286813287,
+          "Fulfillment": 0.04597701149425287,
+          "MeanFulfillment": 0.03678160919540232,
+          "Income": 1600,
+          "Resources": 883,
+          "Actions": 7,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.5786874,
+        "StateHash": 11155658002853670336,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      },
+      "Imitation": {
+        "Evaluation": {
+          "Episode": "held-out-Mechanoids-2",
+          "Fitness": 0.06218119286813287,
+          "Fulfillment": 0.04597701149425287,
+          "MeanFulfillment": 0.03678160919540232,
+          "Income": 1600,
+          "Resources": 883,
+          "Actions": 7,
+          "Rejections": 0
+        },
+        "Ticks": 12000,
+        "Seconds": 0.5313257,
+        "StateHash": 11155658002853670336,
+        "LevelHash": 5145484583835107055,
+        "AiFailures": 0,
+        "Extractors": 1,
+        "Tankers": 1,
+        "Buildings": 6,
+        "MaximumBuildingLevel": 0
+      }
+    }
+  ]
+}

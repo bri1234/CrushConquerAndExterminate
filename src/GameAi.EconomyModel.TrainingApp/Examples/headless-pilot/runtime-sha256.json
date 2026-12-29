@@ -1,0 +1,16 @@
+{
+  "GameAi.BuildOrder.dll": "cac3ce90ea223f9583612f9f20e46a0f3dc4517876b21a59960d7e9f1671a8eb",
+  "GameAi.BuildingPlacement.dll": "64da0c03785f54607234c5e33af9b3c5c30d905607fce6340e6a0ba26b10db4d",
+  "GameAi.EconomyModel.Game.dll": "31167b8a9ebc0726eb61e7774cc66e0048722b802fb3cdfab4346bb4a0049413",
+  "GameAi.EconomyModel.TrainingApp.dll": "115eae707f69902a18bf922e99eb0387c6c132c2375d71ff3d43f4fb38617f33",
+  "GameAi.EconomyModel.dll": "b6b35e618a0cdf876ad4cfbb91195e487236a0d91aba488fe577c6cee56b4783",
+  "GameAi.TerrainAnalysis.dll": "4afa9d31340d13d16eae945659e717a354f1bf616aeba41f928dc0eb2dfbfe2b",
+  "GameAssetFormatsLib.dll": "49dcd4993c2bb0dd9211d39532e969f3eb0d7f60e1ac4aef4286e821f17a224d",
+  "GameCoreLib.dll": "a1ec740165cbb050af838b514a3a35b5c2a18de939e933e7af43351beaff9907",
+  "MonoGame.Framework.dll": "a980f5e3abf46bed81a2010d155cd49cfd12b771623d19bb9919dd7e7120c7bc",
+  "NVorbis.dll": "55e7477deeb341058d5543515ed371575a415d8edcf9d0e933a41ca2dee54ad4",
+  "runtimes/win-arm64/native/SDL2.dll": "4c03471b18761ed25c00036c78a28ec2c22fa5f08dd8e2e63cf8a239ba3cbab0",
+  "runtimes/win-arm64/native/openal.dll": "4902e55d2fb6c79ded6fae9705a73d11399d640d4dfe04b495d07c37c35ffdf9",
+  "runtimes/win-x64/native/SDL2.dll": "6763c5ffecf279166c295c5a8b073e4f387b1ba9653f3809eaf8b26df39ff4f1",
+  "runtimes/win-x64/native/openal.dll": "9854209f62ed64bb54c0c5d3cfe39d0d7e914ff25f03b24fba76fae0f2acf402"
+}

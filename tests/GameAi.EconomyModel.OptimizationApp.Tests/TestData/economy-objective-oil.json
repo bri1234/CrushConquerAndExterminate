@@ -1,0 +1,9 @@
+{
+  "Schema": "economy-objective-1",
+  "Objective": {
+    "Requirements": [
+      { "Measure": "ProducedUnits", "Select": "InfantryType1", "Count": 20 }
+    ],
+    "Terms": []
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "Format": "headless-economy-extended-comparison-1",
+  "Environment": "GameCoreLib.Headless.HeadlessMatch",
+  "ParameterCount": 19992,
+  "TrainingMatches": 1000,
+  "TicksPerTrainingMatch": 30000,
+  "TicksPerComparisonMatch": 30000,
+  "TrainingEpisodes": 10,
+  "HeldOutEpisodes": [
+    {
+      "Episode": "held-out-Remnants-1",
+      "Previous": 0.12530322580645153,
+      "Extended": 0.8004419354838705,
+      "Reference": 0.7789806451612904,
+      "ExtendedMinusPrevious": 0.6751387096774191,
+      "ExtendedMinusReference": 0.02146129032258015
+    },
+    {
+      "Episode": "held-out-Remnants-2",
+      "Previous": 0.11701718213058442,
+      "Extended": 0.5169175257731956,
+      "Reference": 0.5576,
+      "ExtendedMinusPrevious": 0.3999003436426112,
+      "ExtendedMinusReference": -0.04068247422680438
+    },
+    {
+      "Episode": "held-out-Ashborn-1",
+      "Previous": 0.4378490421455929,
+      "Extended": 0.856465134099617,
+      "Reference": 0.8382114942528737,
+      "ExtendedMinusPrevious": 0.4186160919540241,
+      "ExtendedMinusReference": 0.01825363984674333
+    },
+    {
+      "Episode": "held-out-Ashborn-2",
+      "Previous": 0.5791651717527528,
+      "Extended": 0.9010361394946875,
+      "Reference": 0.8727354838709678,
+      "ExtendedMinusPrevious": 0.3218709677419347,
+      "ExtendedMinusReference": 0.02830065562371975
+    },
+    {
+      "Episode": "held-out-Mechanoids-1",
+      "Previous": 0.10430512820512836,
+      "Extended": 0.3790871794871795,
+      "Reference": 0.232828205128205,
+      "ExtendedMinusPrevious": 0.27478205128205113,
+      "ExtendedMinusReference": 0.1462589743589745
+    },
+    {
+      "Episode": "held-out-Mechanoids-2",
+      "Previous": 0.09239080459770099,
+      "Extended": 0.25577011494252855,
+      "Reference": 0.15993103448275858,
+      "ExtendedMinusPrevious": 0.16337931034482756,
+      "ExtendedMinusReference": 0.09583908045976997
+    }
+  ],
+  "PreviousTrainingMatches": 228,
+  "PreviousTicksPerTrainingMatch": 12000,
+  "IdenticalComparisonEpisodes": true,
+  "IdenticalComparisonCatalogs": true,
+  "IdenticalGameAndTrainerAssemblies": true,
+  "IdenticalReferenceResults": true,
+  "ReloadReproducesAllSixteenCases": true,
+  "TrainingSeconds": 1530.5353794,
+  "TotalSeconds": 1581.1835097,
+  "Reference": {
+    "Fitness": 0.5733811438160159,
+    "FinalFulfillment": 0.6851275822569814,
+    "MeanFulfillment": 0.32087026989093426,
+    "Income": 7977.333333333333
+  },
+  "PreviousLarge": {
+    "Fitness": 0.2426717591063685,
+    "FinalFulfillment": 0.21500587194571347,
+    "MeanFulfillment": 0.18247933784394682,
+    "Income": 5733.333333333333
+  },
+  "ExtendedImitation": {
+    "Fitness": 0.5669603503549443,
+    "FinalFulfillment": 0.7011031387514994,
+    "MeanFulfillment": 0.2757085697442447,
+    "Income": 5733.333333333333
+  },
+  "ExtendedLarge": {
+    "Fitness": 0.6182863382135131,
+    "FinalFulfillment": 0.7132605215985375,
+    "MeanFulfillment": 0.401513021602376,
+    "Income": 5733.333333333333
+  },
+  "RelativeFitnessGainVsPrevious": 1.5478297948238144,
+  "RelativeFitnessGainVsReference": 0.07831648264301139,
+  "BetterThanPrevious": 6,
+  "BetterThanReference": 5,
+  "BestGeneration": 11,
+  "Limits": "One training seed; six previously exposed economic test scenarios; passive opponent. Horizon, training-case count and optimization budget changed together, so their effects cannot be separated.",
+  "HeldOutEpisodeCount": 6
+}

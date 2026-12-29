@@ -1,0 +1,806 @@
+[
+  {
+    "Name": "training-Remnants-1",
+    "Catalog": "743F703BC2E006DF1435127866A5E44058E24BA1809C84CD39A4C2551FF91128",
+    "Scenario": {
+      "Name": "training-Remnants-1",
+      "InitialResources": 6230,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 72,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 36322,
+          "TravelTicks": 96
+        },
+        {
+          "Oil": 41591,
+          "TravelTicks": 180
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 6,
+        "Count": 56,
+        "Id": "00000001-0001-0000-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 0,
+    "AllowedSources": [
+      1,
+      2
+    ]
+  },
+  {
+    "Name": "training-Remnants-2",
+    "Catalog": "743F703BC2E006DF1435127866A5E44058E24BA1809C84CD39A4C2551FF91128",
+    "Scenario": {
+      "Name": "training-Remnants-2",
+      "InitialResources": 3816,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 72,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 25213,
+          "TravelTicks": 47
+        },
+        {
+          "Oil": 28550,
+          "TravelTicks": 131
+        },
+        {
+          "Oil": 26517,
+          "TravelTicks": 108
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 6,
+        "Count": 70,
+        "Id": "00000001-0001-0001-0000-000000000000",
+        "Priority": 1,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 0,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Name": "training-Remnants-3",
+    "Catalog": "743F703BC2E006DF1435127866A5E44058E24BA1809C84CD39A4C2551FF91128",
+    "Scenario": {
+      "Name": "training-Remnants-3",
+      "InitialResources": 3900,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 72,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 35294,
+          "TravelTicks": 96
+        },
+        {
+          "Oil": 29963,
+          "TravelTicks": 37
+        },
+        {
+          "Oil": 36397,
+          "TravelTicks": 191
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 6,
+        "Count": 83,
+        "Id": "00000001-0001-0002-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 400,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Name": "training-Remnants-4",
+    "Catalog": "743F703BC2E006DF1435127866A5E44058E24BA1809C84CD39A4C2551FF91128",
+    "Scenario": {
+      "Name": "training-Remnants-4",
+      "InitialResources": 4116,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 72,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 22688,
+          "TravelTicks": 79
+        },
+        {
+          "Oil": 10872,
+          "TravelTicks": 176
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 6,
+        "Count": 38,
+        "Id": "00000001-0001-0003-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 300,
+    "AllowedSources": [
+      2
+    ]
+  },
+  {
+    "Name": "training-Ashborn-1",
+    "Catalog": "BDABD8364DF3B97F85627A832A47EFD89E16E1D12BF41365E8684C116E160F81",
+    "Scenario": {
+      "Name": "training-Ashborn-1",
+      "InitialResources": 5160,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 73,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 16080,
+          "TravelTicks": 42
+        },
+        {
+          "Oil": 42853,
+          "TravelTicks": 67
+        },
+        {
+          "Oil": 43395,
+          "TravelTicks": 226
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 7,
+        "Count": 80,
+        "Id": "00000001-0002-0000-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 200,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Name": "training-Ashborn-2",
+    "Catalog": "BDABD8364DF3B97F85627A832A47EFD89E16E1D12BF41365E8684C116E160F81",
+    "Scenario": {
+      "Name": "training-Ashborn-2",
+      "InitialResources": 2822,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 73,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 25595,
+          "TravelTicks": 61
+        },
+        {
+          "Oil": 37515,
+          "TravelTicks": 229
+        },
+        {
+          "Oil": 14797,
+          "TravelTicks": 112
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 7,
+        "Count": 37,
+        "Id": "00000001-0002-0001-0000-000000000000",
+        "Priority": 1,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 0,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Name": "training-Ashborn-3",
+    "Catalog": "BDABD8364DF3B97F85627A832A47EFD89E16E1D12BF41365E8684C116E160F81",
+    "Scenario": {
+      "Name": "training-Ashborn-3",
+      "InitialResources": 7900,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 73,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 34096,
+          "TravelTicks": 28
+        },
+        {
+          "Oil": 47394,
+          "TravelTicks": 180
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 7,
+        "Count": 39,
+        "Id": "00000001-0002-0002-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 100,
+    "AllowedSources": [
+      1,
+      2
+    ]
+  },
+  {
+    "Name": "training-Ashborn-4",
+    "Catalog": "BDABD8364DF3B97F85627A832A47EFD89E16E1D12BF41365E8684C116E160F81",
+    "Scenario": {
+      "Name": "training-Ashborn-4",
+      "InitialResources": 7600,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 73,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 49737,
+          "TravelTicks": 199
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 7,
+        "Count": 56,
+        "Id": "00000001-0002-0003-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 500,
+    "AllowedSources": [
+      1
+    ]
+  },
+  {
+    "Name": "training-Mechanoids-1",
+    "Catalog": "54041D8647F68F7307E34A81A0C7FFF9F2A658C21F9A3FFD75F28677547BA907",
+    "Scenario": {
+      "Name": "training-Mechanoids-1",
+      "InitialResources": 7970,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 74,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 5372,
+          "TravelTicks": 160
+        },
+        {
+          "Oil": 10304,
+          "TravelTicks": 121
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 8,
+        "Count": 81,
+        "Id": "00000001-0003-0000-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 200,
+    "AllowedSources": [
+      1,
+      2
+    ]
+  },
+  {
+    "Name": "training-Mechanoids-2",
+    "Catalog": "54041D8647F68F7307E34A81A0C7FFF9F2A658C21F9A3FFD75F28677547BA907",
+    "Scenario": {
+      "Name": "training-Mechanoids-2",
+      "InitialResources": 5912,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 74,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 38214,
+          "TravelTicks": 42
+        },
+        {
+          "Oil": 42624,
+          "TravelTicks": 210
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 8,
+        "Count": 81,
+        "Id": "00000001-0003-0001-0000-000000000000",
+        "Priority": 1,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 500,
+    "AllowedSources": [
+      1,
+      2
+    ]
+  },
+  {
+    "Name": "training-Mechanoids-3",
+    "Catalog": "54041D8647F68F7307E34A81A0C7FFF9F2A658C21F9A3FFD75F28677547BA907",
+    "Scenario": {
+      "Name": "training-Mechanoids-3",
+      "InitialResources": 4954,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 74,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 36732,
+          "TravelTicks": 146
+        },
+        {
+          "Oil": 23952,
+          "TravelTicks": 37
+        },
+        {
+          "Oil": 12167,
+          "TravelTicks": 66
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 8,
+        "Count": 38,
+        "Id": "00000001-0003-0002-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 0,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Name": "training-Mechanoids-4",
+    "Catalog": "54041D8647F68F7307E34A81A0C7FFF9F2A658C21F9A3FFD75F28677547BA907",
+    "Scenario": {
+      "Name": "training-Mechanoids-4",
+      "InitialResources": 3130,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 74,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 32093,
+          "TravelTicks": 63
+        },
+        {
+          "Oil": 7907,
+          "TravelTicks": 69
+        },
+        {
+          "Oil": 37775,
+          "TravelTicks": 122
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 8,
+        "Count": 36,
+        "Id": "00000001-0003-0003-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 200,
+    "AllowedSources": [
+      3
+    ]
+  },
+  {
+    "Name": "held-out-Remnants-1",
+    "Catalog": "743F703BC2E006DF1435127866A5E44058E24BA1809C84CD39A4C2551FF91128",
+    "Scenario": {
+      "Name": "held-out-Remnants-1",
+      "InitialResources": 6675,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 72,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 21232,
+          "TravelTicks": 239
+        },
+        {
+          "Oil": 16543,
+          "TravelTicks": 76
+        },
+        {
+          "Oil": 46680,
+          "TravelTicks": 233
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 6,
+        "Count": 85,
+        "Id": "00000001-0001-0000-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 200,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Name": "held-out-Remnants-2",
+    "Catalog": "743F703BC2E006DF1435127866A5E44058E24BA1809C84CD39A4C2551FF91128",
+    "Scenario": {
+      "Name": "held-out-Remnants-2",
+      "InitialResources": 6775,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 72,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 20184,
+          "TravelTicks": 209
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 6,
+        "Count": 93,
+        "Id": "00000001-0001-0001-0000-000000000000",
+        "Priority": 1,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 500,
+    "AllowedSources": [
+      1
+    ]
+  },
+  {
+    "Name": "held-out-Ashborn-1",
+    "Catalog": "BDABD8364DF3B97F85627A832A47EFD89E16E1D12BF41365E8684C116E160F81",
+    "Scenario": {
+      "Name": "held-out-Ashborn-1",
+      "InitialResources": 3509,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 73,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 19291,
+          "TravelTicks": 99
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 7,
+        "Count": 39,
+        "Id": "00000001-0002-0000-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 300,
+    "AllowedSources": [
+      1
+    ]
+  },
+  {
+    "Name": "held-out-Ashborn-2",
+    "Catalog": "BDABD8364DF3B97F85627A832A47EFD89E16E1D12BF41365E8684C116E160F81",
+    "Scenario": {
+      "Name": "held-out-Ashborn-2",
+      "InitialResources": 2903,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 73,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 32505,
+          "TravelTicks": 42
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 7,
+        "Count": 48,
+        "Id": "00000001-0002-0001-0000-000000000000",
+        "Priority": 1,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 400,
+    "AllowedSources": [
+      1
+    ]
+  },
+  {
+    "Name": "held-out-Mechanoids-1",
+    "Catalog": "54041D8647F68F7307E34A81A0C7FFF9F2A658C21F9A3FFD75F28677547BA907",
+    "Scenario": {
+      "Name": "held-out-Mechanoids-1",
+      "InitialResources": 6927,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 74,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 37677,
+          "TravelTicks": 88
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 8,
+        "Count": 71,
+        "Id": "00000001-0003-0000-0000-000000000000",
+        "Priority": 0,
+        "DeadlineTick": 12000
+      }
+    ],
+    "ResourceReserve": 400,
+    "AllowedSources": [
+      1
+    ]
+  },
+  {
+    "Name": "held-out-Mechanoids-2",
+    "Catalog": "54041D8647F68F7307E34A81A0C7FFF9F2A658C21F9A3FFD75F28677547BA907",
+    "Scenario": {
+      "Name": "held-out-Mechanoids-2",
+      "InitialResources": 7113,
+      "MaximumTicks": 24000,
+      "DecisionIntervalTicks": 40,
+      "BuildingSpeed": 1,
+      "MaximumTechnologyLevel": 5,
+      "Buildings": [
+        {
+          "DefinitionId": 74,
+          "Level": 0,
+          "Source": 0
+        }
+      ],
+      "Units": {},
+      "Sources": [
+        {
+          "Oil": 22302,
+          "TravelTicks": 207
+        },
+        {
+          "Oil": 36268,
+          "TravelTicks": 49
+        },
+        {
+          "Oil": 7423,
+          "TravelTicks": 144
+        }
+      ]
+    },
+    "Goals": [
+      {
+        "ProductId": 8,
+        "Count": 54,
+        "Id": "00000001-0003-0001-0000-000000000000",
+        "Priority": 1,
+        "DeadlineTick": null
+      }
+    ],
+    "ResourceReserve": 200,
+    "AllowedSources": [
+      1,
+      2,
+      3
+    ]
+  }
+]

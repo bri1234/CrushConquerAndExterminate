@@ -1,0 +1,115 @@
+{
+  "serial": {
+    "Evaluation": {
+      "Episode": "training-Remnants-1",
+      "Fitness": 0.6450402996990374,
+      "Fulfillment": 0.7954545454545454,
+      "MeanFulfillment": 0.4273484848484853,
+      "Income": 2400,
+      "Resources": 95,
+      "Actions": 41,
+      "Rejections": 0
+    },
+    "Ticks": 12000,
+    "Seconds": 3.3358,
+    "StateHash": 478640889440903794,
+    "LevelHash": 1807670828605361887,
+    "AiFailures": 0,
+    "Extractors": 1,
+    "Tankers": 2,
+    "Buildings": 6,
+    "MaximumBuildingLevel": 2
+  },
+  "Parallel": [
+    {
+      "Evaluation": {
+        "Episode": "training-Remnants-1",
+        "Fitness": 0.6450402996990374,
+        "Fulfillment": 0.7954545454545454,
+        "MeanFulfillment": 0.4273484848484853,
+        "Income": 2400,
+        "Resources": 95,
+        "Actions": 41,
+        "Rejections": 0
+      },
+      "Ticks": 12000,
+      "Seconds": 1.499634,
+      "StateHash": 478640889440903794,
+      "LevelHash": 1807670828605361887,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 2,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    },
+    {
+      "Evaluation": {
+        "Episode": "training-Remnants-2",
+        "Fitness": 0.34683574021117464,
+        "Fulfillment": 0.4125,
+        "MeanFulfillment": 0.24191666666666667,
+        "Income": 2000,
+        "Resources": 999,
+        "Actions": 40,
+        "Rejections": 0
+      },
+      "Ticks": 12000,
+      "Seconds": 1.5176178,
+      "StateHash": 1559161739840063346,
+      "LevelHash": 5145484583835107055,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 1,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    },
+    {
+      "Evaluation": {
+        "Episode": "training-Ashborn-1",
+        "Fitness": 0.09422524073446566,
+        "Fulfillment": 0.07246376811594203,
+        "MeanFulfillment": 0.05285024154589361,
+        "Income": 2400,
+        "Resources": 1061,
+        "Actions": 13,
+        "Rejections": 0
+      },
+      "Ticks": 12000,
+      "Seconds": 0.9633346,
+      "StateHash": 8475907966981714148,
+      "LevelHash": 5145484583835107055,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 1,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    },
+    {
+      "Evaluation": {
+        "Episode": "training-Ashborn-2",
+        "Fitness": 0.1764788570111764,
+        "Fulfillment": 0.20454545454545456,
+        "MeanFulfillment": 0.06666666666666671,
+        "Income": 2400,
+        "Resources": 45,
+        "Actions": 15,
+        "Rejections": 0
+      },
+      "Ticks": 12000,
+      "Seconds": 0.9744776,
+      "StateHash": 10088696055731205832,
+      "LevelHash": 1807670828605361887,
+      "AiFailures": 0,
+      "Extractors": 1,
+      "Tankers": 2,
+      "Buildings": 6,
+      "MaximumBuildingLevel": 2
+    }
+  ],
+  "ParallelSeconds": 1.5250134,
+  "Workers": 4,
+  "TrainingMatches": 228,
+  "ComparisonMatches": 30,
+  "EstimatedTotalSeconds": 143.5408854,
+  "Notes": "Pilot extrapolation; excludes backpropagation and varies with evolving unit counts, pathfinding and contention."
+}

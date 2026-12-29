@@ -1,0 +1,16 @@
+{
+  "Schema": "economy-objective-1",
+  "Objective": {
+    "Requirements": [
+      { "Measure": "Buildings", "Select": "TowerLevel2", "Count": 2 },
+      { "Measure": "Buildings", "Select": "InfantryFactory", "Count": 1 },
+      { "Measure": "Buildings", "Select": "VehicleFactory", "Count": 1 }
+    ],
+    "Terms": [
+      { "Measure": "Income", "Weight": 1 },
+      { "Measure": "Buildings", "Select": "TowerLevel2", "Time": "TimeReached", "Target": 2, "Weight": -0.1 },
+      { "Measure": "ProducedUnits", "Select": "CombatUnits", "Value": "Cost", "Weight": 0.2 }
+    ],
+    "Aggregate": "Mean"
+  }
+}

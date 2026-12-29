@@ -1,0 +1,12 @@
+{
+  "Stage": "Registered before diagnostic replays",
+  "RegisteredUtc": "2026-10-30T22:19:01.004473+00:00",
+  "Purpose": "Diagnose Mechanoids urgent/scarcity regressions of rejected iteration-7 candidates; then register training stress screens and a bounded comparison before running either.",
+  "Models": {
+    "rejected-2718": "92A7AA20C7EAD601CC57FCAD509E52FFBE4C6C33F8A8839C3D28EC8FC57DA642",
+    "rejected-31415": "AB1CA3295A5D6C8338786668F24C23D503596EA8DF15FDBA246F0FE46F752311"
+  },
+  "Diagnostics": "Reference/neural traces on the four Mechanoids urgent/scarcity development episodes; bounded existing teacher-prefix interventions on the two urgent episodes. Frozen replay must match iteration-7 outcomes.",
+  "MaximumDiagnosticRollouts": 60,
+  "FinalCasesPlayed": 0
+}

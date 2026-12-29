@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Creates multiplayer maps: converts original singleplayer missions and places
+    oil sources and starts on their terrain. Keeping this apart from GameCoreLib
+    and GameRenderLib keeps map creation out of the simulation and away from
+    rendering.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MapConverterApp" />
+    <InternalsVisibleTo Include="BundledMaps" />
+    <InternalsVisibleTo Include="GameHeadlessApp" />
+    <InternalsVisibleTo Include="GameMapGenerationLib.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <None Include="../../src/GameAi.AiBotNeon/Models/wide/*.json" Link="NeonWide/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/GameAi.AiBotNeon/Models/placement.json;../../src/GameAi.AiBotNeon/Models/bundle-nn6.json" Link="NN4/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/GameAi.AiBotNeon/Models/economy.json;../../src/GameAi.AiBotNeon/Models/strategy.json;../../src/GameAi.AiBotNeon/Models/combat.json;../../src/GameAi.AiBotNeon/Models/composition.json;../../src/GameAi.AiBotNeon/Models/bundle-nn4.json;../../src/GameAi.AiBotNeon/Models/exploration.json;../../src/GameAi.AiBotNeon/Models/bundle-nn5.json" Link="NN4/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <ProjectReference Include="../../src/GameAi.EconomyModel.Validation/GameAi.EconomyModel.Validation.csproj" />
+    <ProjectReference Include="../../src/GameAi.EconomyModel.TrainingApp/GameAi.EconomyModel.TrainingApp.csproj" />
+  </ItemGroup>
+</Project>

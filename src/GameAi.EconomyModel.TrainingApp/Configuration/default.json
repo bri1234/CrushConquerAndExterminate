@@ -1,0 +1,17 @@
+{
+  "ScenarioSeed": 2718,
+  "TrainingPerFaction": 4,
+  "EvaluationPerFaction": 2,
+  "MaximumTicks": 24000,
+  "DecisionIntervalTicks": 40,
+  "Training": {
+    "Seed": 1729,
+    "HiddenUnits": 16,
+    "Epochs": 30,
+    "LearningRate": 0.02,
+    "Generations": 8,
+    "Population": 8,
+    "MutationScale": 0.08,
+    "Workers": 4
+  }
+}

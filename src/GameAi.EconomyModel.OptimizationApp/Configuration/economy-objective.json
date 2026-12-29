@@ -1,0 +1,26 @@
+{
+  "Schema": "economy-objective-1",
+  "Objective": {
+    "Requirements": [
+      {
+        "Measure": "ProducedUnits",
+        "Select": "CombatUnits",
+        "Count": 8,
+        "Deadline": 8000
+      }
+    ],
+    "Terms": [
+      {
+        "Measure": "Income",
+        "Weight": 1
+      },
+      {
+        "Measure": "ProducedUnits",
+        "Select": "CombatUnits",
+        "Value": "Cost",
+        "Weight": 1
+      }
+    ],
+    "Aggregate": "Min"
+  }
+}

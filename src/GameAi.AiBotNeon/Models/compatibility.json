@@ -1,0 +1,288 @@
+{
+  "DeployedModelSha256": "7d2a7f5c35c01971ae4207592c93309c6f953a0f1db9039aa32898a83ce066c2",
+  "Seed": 2718,
+  "Features": 69,
+  "HiddenUnits": 64,
+  "Parameters": 4544,
+  "ReleaseEngineMatchesFrozenTrainingRuntime": false,
+  "ReleaseGameCoreLibSha256": "55baddb6a4fe99a15df2eee11ed1c7bb8be5d5a2a6efda4e4b1d07dfc67f81aa",
+  "DebugAudit": "Same simulation source, no conditional compilation or Conditional attributes in GameCoreLib; all three full catalog payloads identical excluding rules Identity. Add only these explicitly audited Debug fingerprints. Catalog validation remains strict.",
+  "Release": {
+    "Rules": "simulation-il-1:DCC06B886CDF8D6C336AB99E06947D1143789C1E03BEFB1FCF00B6EA0A64B295",
+    "Catalogs": [
+      {
+        "Faction": "Remnants",
+        "Catalog": "ACC39546B2AA4A0818D6625C8362E4246FC8730204E1506E40D5F74A41040D4B"
+      },
+      {
+        "Faction": "Ashborn",
+        "Catalog": "055641FA853A68A958F868E20B84D57C4665A7613F0AF134311C59AA27E54615"
+      },
+      {
+        "Faction": "Mechanoids",
+        "Catalog": "23BBEA1C542864EF41EED801C57D36F986A0A27A266E9CF24DBC0F48B70509E6"
+      }
+    ]
+  },
+  "Debug": {
+    "Rules": "simulation-il-1:654E201B131EB10DDE4CDF4CD93736C0B74F946E0D0D8D43850299C082ECAFAD",
+    "Catalogs": [
+      {
+        "Faction": "Remnants",
+        "Catalog": "C6FA7E92C11C1536EF31FD445B4E07F4E3E1330196233E469C0173AE32EEB76A"
+      },
+      {
+        "Faction": "Ashborn",
+        "Catalog": "120F0BED94C45F79BF33491BC60D7A4B0842EA98D4817223452DE27380715E59"
+      },
+      {
+        "Faction": "Mechanoids",
+        "Catalog": "C0116D693D9E6AD1D0F9375F9A0E1A991CE671881151734025E3F50BE0CFCEC3"
+      }
+    ]
+  },
+  "OriginalQualityTargetMet": false,
+  "PromotionReason": "NN2 prerequisite: continued fitting of NN1 seed 2718 on dynamic strategy demand with frozen-model replay of fixed-demand tasks.",
+  "IntegrationStatus": "All 64 existing Release Neon tests pass after the dynamic-demand repair. Neural strategy remains experimental until NN8.",
+  "Verification": {
+    "ReleaseSuite": {
+      "Passed": 70,
+      "Failed": 0
+    },
+    "DebugSuite": {
+      "Passed": 70,
+      "Failed": 0
+    },
+    "FixedDemandValidationComparisons": 108,
+    "ExecutionAndRecoveryChecksPassed": true,
+    "Evidence": "docs/neon/README.md"
+  },
+  "WeightsComparedWithNN1": "Changed through training; encoder, dimensions, seed and audited catalog fingerprints unchanged.",
+  "FrozenTrainingRuntime": "training-runs/neon-nn2-host",
+  "StrategyPackaging": {
+    "SourceStrategySha256": "1B4B7B46B77241D2E286FD550D2CDCB81E8BEE9EFF0AAAB058809AF6349264B2",
+    "PackagedStrategySha256": "F9AFCD0B29FD661C861ABD378B2A36F5AB5676133AD45946A7E693EABB5F8AB5",
+    "WeightsAndSchemasUnchanged": true,
+    "CatalogPayloadsEqualExceptRulesIdentity": true,
+    "SourceRun": "training-runs/neon-nn2-correction"
+  },
+  "FinalEvaluationConfiguration": "src/GameAi.EconomyModel.TrainingApp/Configuration/strategy-nn2-final.json",
+  "ProductionFactorsAudit": {
+    "BaselineRevision": "1bbe7aa",
+    "Reason": "Helium adds per-player production factors. Neon retains 100 percent cost and time. The simulation IL and snapshot layout change.",
+    "DefaultRulesReview": "At 100 percent, price, duration and recycling scaling are exact identities. Queue payment, sharing, cancellation and completion rules are unchanged. New factors are immutable and persisted.",
+    "ModelWeightsAndSchemasUnchanged": true,
+    "StrictValidationUnchanged": true,
+    "Debug": {
+      "BaselineRules": "simulation-il-1:654E201B131EB10DDE4CDF4CD93736C0B74F946E0D0D8D43850299C082ECAFAD",
+      "Rules": "simulation-il-1:61673967C1F7BEFE0507799EFE57826939BCC326067709A485648A66EB251B96",
+      "CatalogPayloadsEqualExceptRulesIdentity": true,
+      "Catalogs": [
+        {
+          "Faction": "Remnants",
+          "BaselineCatalog": "C6FA7E92C11C1536EF31FD445B4E07F4E3E1330196233E469C0173AE32EEB76A",
+          "Catalog": "0D2412558377A42D5E3F0CE86927C2AE806B007266D99DFCE0D5F10730B4961E"
+        },
+        {
+          "Faction": "Ashborn",
+          "BaselineCatalog": "120F0BED94C45F79BF33491BC60D7A4B0842EA98D4817223452DE27380715E59",
+          "Catalog": "217D2CB6AAD7DFF136D51F1445FB72F5CEE5519520683A910DF429A38C5F8D14"
+        },
+        {
+          "Faction": "Mechanoids",
+          "BaselineCatalog": "C0116D693D9E6AD1D0F9375F9A0E1A991CE671881151734025E3F50BE0CFCEC3",
+          "Catalog": "BD91A657AA5B240730B98170A2E6A7DA8352F9D4EE0709DC720BEFD33A002E77"
+        }
+      ]
+    },
+    "Release": {
+      "BaselineRules": "simulation-il-1:DCC06B886CDF8D6C336AB99E06947D1143789C1E03BEFB1FCF00B6EA0A64B295",
+      "Rules": "simulation-il-1:F8C08E9A77B40B672E69D911923C484F9D228A4CECB2D5C39E0F3D6D2E911848",
+      "CatalogPayloadsEqualExceptRulesIdentity": true,
+      "Catalogs": [
+        {
+          "Faction": "Remnants",
+          "BaselineCatalog": "ACC39546B2AA4A0818D6625C8362E4246FC8730204E1506E40D5F74A41040D4B",
+          "Catalog": "19D598DFBC356EB8E9CD898057D884089ADDB5722353D6659836736527963F59"
+        },
+        {
+          "Faction": "Ashborn",
+          "BaselineCatalog": "055641FA853A68A958F868E20B84D57C4665A7613F0AF134311C59AA27E54615",
+          "Catalog": "855A3806747BE15E8CE30D783701764E7064E2BB65636F05A139703F02A6BDC7"
+        },
+        {
+          "Faction": "Mechanoids",
+          "BaselineCatalog": "23BBEA1C542864EF41EED801C57D36F986A0A27A266E9CF24DBC0F48B70509E6",
+          "Catalog": "2970764B626B83B8D66FC2E668573B9C58772193DC7F6BDBBE3AA2D515A5417A"
+        }
+      ]
+    },
+    "Verification": {
+      "CorePassed": 1555,
+      "HeliumPassed": 276,
+      "NeonDebugPassed": 83,
+      "NeonReleasePassed": 83,
+      "ApplicationPassed": 563,
+      "ApplicationFailed": 2,
+      "BaselineApplicationFailed": 2,
+      "ExistingApplicationFailures": [
+        "MultiplayerAiSessionTests.ObservedHostSlotRemainsSimulatedByAComputerPlayer",
+        "MultiplayerAiSessionTests.ComputerPlayerWithoutPlacementKeepsItsHeadquartersDuringHostTicks"
+      ]
+    }
+  },
+  "NN8SaveRuntimeAudit": {
+    "SourceReview": "Only host AI persistence, headless resume, immutable oil-observation construction and diagnostic allocation measurement changed in GameCoreLib. Simulation rules unchanged. CCS/CCE versions unchanged; AI payload appended to CCS without backward compatibility.",
+    "Release": {
+      "Runtime": "10.0.13",
+      "OldCoreSha256": "FF6B6989C2DCF43C439F38708F826A5C70AD1D2BBF5F9628400363715E4D13C1",
+      "NewCoreSha256": "D7B540C4DC6E6E106E2CA2AD8B97013B05B59B5E51AE2B605177FC65793DA1CF",
+      "Rules": "simulation-il-1:125325F85A7F8B3923A847C6EE63D85966AD35053AC508EE623EF20FB2D903E5",
+      "Catalogs": [
+        {
+          "Faction": "Remnants",
+          "OldIdentity": "F04336DC1B0617CEC390A554E97862B31D5A838465CB9425BB9DAA7D6F25F012",
+          "NewIdentity": "35C76B910678E1B6B913CFC34FA049D645AAE95B672FB9BFE59F273D1CEF7B7E",
+          "OldCatalog": "19D598DFBC356EB8E9CD898057D884089ADDB5722353D6659836736527963F59",
+          "NewCatalog": "F4FA4364DB28C3F0AB181CFC66B2BD9A3C4F2BB8DAC45A604B9A91FD27ECEF1B",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Ashborn",
+          "OldIdentity": "4B74C37034F12FDB76908D26D842A565B31652954A610A8C63234073CDC63902",
+          "NewIdentity": "76B05DA9F6FFF5BB88E6F2DAE53220366267F08A3DEB74DE7D532374CC585640",
+          "OldCatalog": "855A3806747BE15E8CE30D783701764E7064E2BB65636F05A139703F02A6BDC7",
+          "NewCatalog": "6663FF21B3750BAAF96574CE33EC07F5B58F933111B3A194FF02F0C572224C0A",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Mechanoids",
+          "OldIdentity": "8704EF5E2D8B8EBB2C6AAD3871C0ED57C0E1D0C8BEF37336DDD29B80A00157D7",
+          "NewIdentity": "14B04029543BACBCFC1DF0F236D86657B00B705D3FD19659598BE06730EEE069",
+          "OldCatalog": "2970764B626B83B8D66FC2E668573B9C58772193DC7F6BDBBE3AA2D515A5417A",
+          "NewCatalog": "BC78856ED1A8B32CCA3A92AE0A6FDE43351B3F5D317EE10A122BA29CF9BC2510",
+          "CatalogContentsEqual": true
+        }
+      ],
+      "Qualification": "Catalog equality only; review simulation source changes and run functional acceptance before adding these identities.",
+      "Evidence": "training-runs/neon-nn8-catalog-release-3.json"
+    },
+    "Debug": {
+      "Runtime": "10.0.13",
+      "OldCoreSha256": "C85CD59E3DB8B663C9465F03D459F3FDD0D525B8AB5B9B5B9314DB67F7CAB6A5",
+      "NewCoreSha256": "77DD941D0B79C4AD04B3D8D6F4FD81834D372124461D6F6ABF6A6817092DB379",
+      "Rules": "simulation-il-1:FF6946E9F5D415EB336BBA74B24E604E5DBB7548CDE57C105F7A0C0F4BBD995C",
+      "Catalogs": [
+        {
+          "Faction": "Remnants",
+          "OldIdentity": "FCE0676295E1FFB98E63143D58DB7EF9665CD4109A5372A3766831593911A2FC",
+          "NewIdentity": "5E55A637C904324835E20EDD2636C04AFCF572D4D62DF9FA63AFDACE502CF0F3",
+          "OldCatalog": "0D2412558377A42D5E3F0CE86927C2AE806B007266D99DFCE0D5F10730B4961E",
+          "NewCatalog": "A93B934C8373C03DC21E50D6B860DB26D2DCF59411BA8E29187DCF2FBF722E45",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Ashborn",
+          "OldIdentity": "A5A8291FD1F00234B23841ABFEAA83C9C8399D69B7C0840B5FD0C8A53537FE81",
+          "NewIdentity": "ED3637D84258B38F5E6A2B90F4738BE12CDAAAD686C9B901D69AEBE06A30CDAB",
+          "OldCatalog": "217D2CB6AAD7DFF136D51F1445FB72F5CEE5519520683A910DF429A38C5F8D14",
+          "NewCatalog": "8F8DF478E0171344AFD137717D8EAA6AD241F09540D18D18007EC88919C0D1C7",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Mechanoids",
+          "OldIdentity": "D2DFE097A2ABFC3FB36A333150C41DCAE0AD12A9D3915FF5271730AAE8250C23",
+          "NewIdentity": "1FED6FF421D947B39373072EEDF9C90A89A7F4ED039B9D7B7E4911981340C7B9",
+          "OldCatalog": "BD91A657AA5B240730B98170A2E6A7DA8352F9D4EE0709DC720BEFD33A002E77",
+          "NewCatalog": "BBE8B5F10C1E0B1A9545FF9ED0D98513820792B556AB760B2CB09BFD067AEA68",
+          "CatalogContentsEqual": true
+        }
+      ],
+      "Qualification": "Catalog equality only; review simulation source changes and run functional acceptance before adding these identities.",
+      "Evidence": "training-runs/neon-nn8-catalog-debug-3.json"
+    },
+    "Weights": "All six weight arrays, schemas, dimensions and seeds identical to NN7; only actual audited catalog allowlists and manifest checksums extended.",
+    "OriginalBundleSha256": "2C8194092D8FE952653A693B787C6C688F6DD3A61289EF7520561CD65ECE95B3",
+    "DefaultBundleSha256": "5A981BDEB87691FACDFE3E91BDFAEB4F78ED0CE2AB81DC096175B736130BD0CB"
+  },
+  "SkillSettingsAudit": {
+    "Reason": "Per-bot JSON skill settings select existing production factors and decision profiles; Argon handicaps move to JSON.",
+    "RulesReview": "Production formulas, catalog contents and snapshot layout are unchanged. Normal defaults remain Argon/Neon 100/100 and Helium 75/50. Other levels intentionally change production factors; Neon strength outside Normal remains unassessed.",
+    "ModelWeightsAndSchemasUnchanged": true,
+    "StrictValidationUnchanged": true,
+    "Release": {
+      "Runtime": "10.0.13",
+      "OldCoreSha256": "EA9001287D780EDFF0D3FF20E9AA55C3903F26CD61CE70D5A92BE3EEED1628E9",
+      "NewCoreSha256": "907DDB3833F3DB59CB0D98BE9AEF1EA99EDEDDF72829B1039D55C4DB05E8E919",
+      "Rules": "simulation-il-1:EFCA0E6E50D055B6A88195630515A801EA93E3508EE37F95BE497A1EECCBFC52",
+      "Catalogs": [
+        {
+          "Faction": "Remnants",
+          "OldIdentity": "35C76B910678E1B6B913CFC34FA049D645AAE95B672FB9BFE59F273D1CEF7B7E",
+          "NewIdentity": "62186E48B26376122C61C002E5E239F324A6566EEC754E33FB804754D6AD2463",
+          "OldCatalog": "F4FA4364DB28C3F0AB181CFC66B2BD9A3C4F2BB8DAC45A604B9A91FD27ECEF1B",
+          "NewCatalog": "2A7CC2B86C7F374FEED907CF5114C0F610AEC17A7F50DC3D9907DA4DC9416E90",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Ashborn",
+          "OldIdentity": "76B05DA9F6FFF5BB88E6F2DAE53220366267F08A3DEB74DE7D532374CC585640",
+          "NewIdentity": "49ABF2D3718466BC863BC4781A668E459814C83F97EBB6B2B09D2F7805DB1FC7",
+          "OldCatalog": "6663FF21B3750BAAF96574CE33EC07F5B58F933111B3A194FF02F0C572224C0A",
+          "NewCatalog": "C43CFB723825DB2D2C65070754E7AF58EDA1300B6FE07B88286EC2DE1E723BDF",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Mechanoids",
+          "OldIdentity": "14B04029543BACBCFC1DF0F236D86657B00B705D3FD19659598BE06730EEE069",
+          "NewIdentity": "100169223CE426144C41B1E41A0B14DE123838D33719903DE49E84D07C41325D",
+          "OldCatalog": "BC78856ED1A8B32CCA3A92AE0A6FDE43351B3F5D317EE10A122BA29CF9BC2510",
+          "NewCatalog": "0C141E8EAF06BF830F8EBC5315BACE3F1C87E0945D71E17759315C08F2A8B41D",
+          "CatalogContentsEqual": true
+        }
+      ],
+      "Qualification": "Catalog equality only; review simulation source changes and run functional acceptance before adding these identities."
+    },
+    "Debug": {
+      "Runtime": "10.0.13",
+      "OldCoreSha256": "EA9001287D780EDFF0D3FF20E9AA55C3903F26CD61CE70D5A92BE3EEED1628E9",
+      "NewCoreSha256": "9B9C8F5C4B886C98F1023A54CFEA6E4709EF7742C436AD399519EEE587C09DC7",
+      "Rules": "simulation-il-1:5E37D3672DE35F5A8FC8398B59ED84CD01299E7CC19AE5E2A63CEF5897B9B7BA",
+      "Catalogs": [
+        {
+          "Faction": "Remnants",
+          "OldIdentity": "35C76B910678E1B6B913CFC34FA049D645AAE95B672FB9BFE59F273D1CEF7B7E",
+          "NewIdentity": "7380A17D2E1857225B8F9F13453D326C747093061DD57B59082003F3DFD60835",
+          "OldCatalog": "F4FA4364DB28C3F0AB181CFC66B2BD9A3C4F2BB8DAC45A604B9A91FD27ECEF1B",
+          "NewCatalog": "D9A208C2D660D2CA8D901C65E55CC8C4DDD82753F522D77906E3C17E08AEBA0C",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Ashborn",
+          "OldIdentity": "76B05DA9F6FFF5BB88E6F2DAE53220366267F08A3DEB74DE7D532374CC585640",
+          "NewIdentity": "8900B2A5E7FAE03624DD0B5DEFA529C995F4C7055A1F867EBAC9830BE4105269",
+          "OldCatalog": "6663FF21B3750BAAF96574CE33EC07F5B58F933111B3A194FF02F0C572224C0A",
+          "NewCatalog": "D7437003EF4DB7E0DE160C6DFDF9087D1E388CB88E89899E263298DE29E6C21E",
+          "CatalogContentsEqual": true
+        },
+        {
+          "Faction": "Mechanoids",
+          "OldIdentity": "14B04029543BACBCFC1DF0F236D86657B00B705D3FD19659598BE06730EEE069",
+          "NewIdentity": "AF54F62091DFCA5B7113CDF68E327A4C26EE6BB74F55790E502E6E3046FACC12",
+          "OldCatalog": "BC78856ED1A8B32CCA3A92AE0A6FDE43351B3F5D317EE10A122BA29CF9BC2510",
+          "NewCatalog": "E7B31B50428396DEE2EB9B0CD517CA228008F056D2DE05A41D4A7B3F26EF40FA",
+          "CatalogContentsEqual": true
+        }
+      ],
+      "Qualification": "Catalog equality only; review simulation source changes and run functional acceptance before adding these identities."
+    },
+    "ModelSha256": {
+      "EconomySha256": "776CA8CE3549928F82F4F45BB09B45EAFED11C35CC0545169C54223A303CB394",
+      "StrategySha256": "842734FCD1F6229E58FED4519C1D01E7686DA1CF178A4CEDBA1836720CFF9185",
+      "CombatSha256": "1247435CC51333CBB9B7522571D9DF143C3163F98754C4A020AD753D5962FC83",
+      "CompositionSha256": "F99CE6E1EBE0C24ED812461838D3605E4C1113148013CC12BDB22C6720108495",
+      "ExplorationSha256": "7D9FE99FE86AE3187033C3B6678A91F9437CFB9F9A65E944B0B22BD33E5862C3",
+      "PlacementSha256": "71857B2ED7E52C5FE29B7D4F5855BE964DD5503B97CACFB2AD530BA0274C2000"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Format": "neon-nn1-experiment-3",
+  "Stage": "Registered before fitting",
+  "TrainingSeeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "DevelopmentSeed": 1729,
+  "Hypothesis": "Validation constraints prevent selecting unacceptable mean improvements; distribution diagnostics determine whether resampling is justified. No sampling or feature change in this control.",
+  "ConfigurationSha256": "65de5be38e3c92a74dc5d4662105c8afb0d5a935baeef9c54c4567b444765934",
+  "DevelopmentMaximumRollouts": 540,
+  "DevelopmentMaximumWallSeconds": 5400,
+  "MinimumValidationMean": 0.7626150239431351,
+  "Acceptance": "All unchanged NN1 limits apply. No final cases before a successful development screen. No default promotion.",
+  "HistoricalArtifacts": "NN1 frozen runtimes/checkpoints absent in this checkout; existing committed results are historical evidence only.",
+  "NextExperiment": "Use measured distribution to register resampling and matched feature/optimization comparisons.",
+  "FinalCasesPlayed": 0
+}

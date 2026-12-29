@@ -1,0 +1,653 @@
+{
+  "Schema": "economy-test-plan-1",
+  "Tests": [
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-economy.json",
+      "ReportFile": "results/report-mechanoids-r5000-economy.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-defense1.json",
+      "ReportFile": "results/report-mechanoids-r5000-defense1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-defense2.json",
+      "ReportFile": "results/report-mechanoids-r5000-defense2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-attack1.json",
+      "ReportFile": "results/report-mechanoids-r5000-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-attack2.json",
+      "ReportFile": "results/report-mechanoids-r5000-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-defense1-attack1.json",
+      "ReportFile": "results/report-mechanoids-r5000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-defense2-attack1.json",
+      "ReportFile": "results/report-mechanoids-r5000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-defense1-attack2.json",
+      "ReportFile": "results/report-mechanoids-r5000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r5000-defense2-attack2.json",
+      "ReportFile": "results/report-mechanoids-r5000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-economy.json",
+      "ReportFile": "results/report-mechanoids-r2000-economy.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-defense1.json",
+      "ReportFile": "results/report-mechanoids-r2000-defense1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-defense2.json",
+      "ReportFile": "results/report-mechanoids-r2000-defense2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-attack1.json",
+      "ReportFile": "results/report-mechanoids-r2000-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-attack2.json",
+      "ReportFile": "results/report-mechanoids-r2000-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-defense1-attack1.json",
+      "ReportFile": "results/report-mechanoids-r2000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-defense2-attack1.json",
+      "ReportFile": "results/report-mechanoids-r2000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-defense1-attack2.json",
+      "ReportFile": "results/report-mechanoids-r2000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r2000-defense2-attack2.json",
+      "ReportFile": "results/report-mechanoids-r2000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-economy.json",
+      "ReportFile": "results/report-mechanoids-r10000-economy.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-defense1.json",
+      "ReportFile": "results/report-mechanoids-r10000-defense1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-defense2.json",
+      "ReportFile": "results/report-mechanoids-r10000-defense2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-attack1.json",
+      "ReportFile": "results/report-mechanoids-r10000-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-attack2.json",
+      "ReportFile": "results/report-mechanoids-r10000-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-defense1-attack1.json",
+      "ReportFile": "results/report-mechanoids-r10000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-defense2-attack1.json",
+      "ReportFile": "results/report-mechanoids-r10000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-defense1-attack2.json",
+      "ReportFile": "results/report-mechanoids-r10000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Mechanoids",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-mechanoids-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-mechanoids-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-mechanoids-r10000-defense2-attack2.json",
+      "ReportFile": "results/report-mechanoids-r10000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-economy.json",
+      "ReportFile": "results/report-remnants-r5000-economy.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-defense1.json",
+      "ReportFile": "results/report-remnants-r5000-defense1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-defense2.json",
+      "ReportFile": "results/report-remnants-r5000-defense2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-attack1.json",
+      "ReportFile": "results/report-remnants-r5000-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-attack2.json",
+      "ReportFile": "results/report-remnants-r5000-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-defense1-attack1.json",
+      "ReportFile": "results/report-remnants-r5000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-defense2-attack1.json",
+      "ReportFile": "results/report-remnants-r5000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-defense1-attack2.json",
+      "ReportFile": "results/report-remnants-r5000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-remnants-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r5000-defense2-attack2.json",
+      "ReportFile": "results/report-remnants-r5000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-economy.json",
+      "ReportFile": "results/report-remnants-r2000-economy.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-defense1.json",
+      "ReportFile": "results/report-remnants-r2000-defense1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-defense2.json",
+      "ReportFile": "results/report-remnants-r2000-defense2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-attack1.json",
+      "ReportFile": "results/report-remnants-r2000-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-attack2.json",
+      "ReportFile": "results/report-remnants-r2000-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-defense1-attack1.json",
+      "ReportFile": "results/report-remnants-r2000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-defense2-attack1.json",
+      "ReportFile": "results/report-remnants-r2000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-defense1-attack2.json",
+      "ReportFile": "results/report-remnants-r2000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-remnants-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r2000-defense2-attack2.json",
+      "ReportFile": "results/report-remnants-r2000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-economy.json",
+      "ReportFile": "results/report-remnants-r10000-economy.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-defense1.json",
+      "ReportFile": "results/report-remnants-r10000-defense1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-defense2.json",
+      "ReportFile": "results/report-remnants-r10000-defense2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-attack1.json",
+      "ReportFile": "results/report-remnants-r10000-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-attack2.json",
+      "ReportFile": "results/report-remnants-r10000-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-defense1-attack1.json",
+      "ReportFile": "results/report-remnants-r10000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-defense2-attack1.json",
+      "ReportFile": "results/report-remnants-r10000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-defense1-attack2.json",
+      "ReportFile": "results/report-remnants-r10000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Remnants",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-remnants-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-remnants-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-remnants-r10000-defense2-attack2.json",
+      "ReportFile": "results/report-remnants-r10000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-economy.json",
+      "ReportFile": "results/report-ashborn-r5000-economy.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-defense1.json",
+      "ReportFile": "results/report-ashborn-r5000-defense1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-defense2.json",
+      "ReportFile": "results/report-ashborn-r5000-defense2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-attack1.json",
+      "ReportFile": "results/report-ashborn-r5000-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-attack2.json",
+      "ReportFile": "results/report-ashborn-r5000-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-defense1-attack1.json",
+      "ReportFile": "results/report-ashborn-r5000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-defense2-attack1.json",
+      "ReportFile": "results/report-ashborn-r5000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-defense1-attack2.json",
+      "ReportFile": "results/report-ashborn-r5000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r5000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r5000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r5000-defense2-attack2.json",
+      "ReportFile": "results/report-ashborn-r5000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-economy.json",
+      "ReportFile": "results/report-ashborn-r2000-economy.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-defense1.json",
+      "ReportFile": "results/report-ashborn-r2000-defense1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-defense2.json",
+      "ReportFile": "results/report-ashborn-r2000-defense2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-attack1.json",
+      "ReportFile": "results/report-ashborn-r2000-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-attack2.json",
+      "ReportFile": "results/report-ashborn-r2000-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-defense1-attack1.json",
+      "ReportFile": "results/report-ashborn-r2000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-defense2-attack1.json",
+      "ReportFile": "results/report-ashborn-r2000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-defense1-attack2.json",
+      "ReportFile": "results/report-ashborn-r2000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r2000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r2000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r2000-defense2-attack2.json",
+      "ReportFile": "results/report-ashborn-r2000-defense2-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-economy.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-economy.json",
+      "ReportFile": "results/report-ashborn-r10000-economy.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-defense1.json",
+      "ReportFile": "results/report-ashborn-r10000-defense1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-defense2.json",
+      "ReportFile": "results/report-ashborn-r10000-defense2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-attack1.json",
+      "ReportFile": "results/report-ashborn-r10000-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-attack2.json",
+      "ReportFile": "results/report-ashborn-r10000-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-defense1-attack1.json",
+      "ReportFile": "results/report-ashborn-r10000-defense1-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2-attack1.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-defense2-attack1.json",
+      "ReportFile": "results/report-ashborn-r10000-defense2-attack1.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense1-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-defense1-attack2.json",
+      "ReportFile": "results/report-ashborn-r10000-defense1-attack2.json"
+    },
+    {
+      "Faction": "Ashborn",
+      "ObjectiveFile": "objective-defense2-attack2.json",
+      "ScenarioFile": "scenario-ashborn-r10000-oil-near.json",
+      "SecondScenarioFile": "scenario-ashborn-r10000-oil-far.json",
+      "BuildOrderFile": "results/build-order-ashborn-r10000-defense2-attack2.json",
+      "ReportFile": "results/report-ashborn-r10000-defense2-attack2.json"
+    }
+  ]
+}

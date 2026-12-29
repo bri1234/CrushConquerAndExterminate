@@ -1,0 +1,56 @@
+{
+  "FrozenUtc": "2026-10-30T23:45:32.976126+00:00",
+  "Reason": "User requested a timely usable solution and explicitly accepts a non-optimal result. Stop further search; retain only fully assessed admissible checkpoints. Interrupted searches are not complete experiments.",
+  "Seeds": [
+    1729,
+    2718,
+    31415
+  ],
+  "Checkpoints": [
+    {
+      "Seed": 1729,
+      "Model": "docs\\neon\\nn1\\completion\\checkpoints\\seed-1729.json",
+      "ModelSha256": "f7313947877e1851636953c88e014b8861194d83196e271e606deb72b38f694b",
+      "Configuration": "docs\\neon\\nn1\\completion\\final-1729.json",
+      "ConfigurationSha256": "79b7ac82204683446fd6473c33ac1711c8dbaef21198ab81e2192412e5a3a198",
+      "WeightsHash": "11F42B3755AB3FEB160EF7DDBD1AA254A9B2C21BDBE6E195717286989CE819E0",
+      "ValidationMean": 0.7649813109801721,
+      "ReferenceValidationDifference": 0.0027909660493826705,
+      "CompletedGeneration": 4,
+      "TrainingConstraintsPass": true,
+      "ValidationConstraintsPass": true
+    },
+    {
+      "Seed": 2718,
+      "Model": "docs\\neon\\nn1\\completion\\checkpoints\\seed-2718.json",
+      "ModelSha256": "3bc5183f388b73ef889572152243ec6f485ae866e304546a022bc3ba4933ee5d",
+      "Configuration": "docs\\neon\\nn1\\completion\\final-2718.json",
+      "ConfigurationSha256": "ca998749f48f731174e901b488bc071d31c2b71dbf63e4eb3d648472f903c23c",
+      "WeightsHash": "78403E8257119BFC64B4FEB139C8743874424D71A837D601AC7FDF6AEB9CF028",
+      "ValidationMean": 0.7656776751777028,
+      "ReferenceValidationDifference": 0.0034873302469133893,
+      "CompletedGeneration": 3,
+      "TrainingConstraintsPass": true,
+      "ValidationConstraintsPass": true
+    },
+    {
+      "Seed": 31415,
+      "Model": "docs\\neon\\nn1\\completion\\checkpoints\\seed-31415.json",
+      "ModelSha256": "731d55aec6579148e71b7b27c7cb6bf0480393c34d4f1b6270f34195305ef364",
+      "Configuration": "docs\\neon\\nn1\\completion\\final-31415.json",
+      "ConfigurationSha256": "4bee48c56cfc6af9c010635b1f3b7473f9cd3d213a3803b49a0135868bc73e09",
+      "WeightsHash": "D45242174760EBDC94E986BC18285013D2BDD1F7DAA6E30CE1F31FBCC6C2CE28",
+      "ValidationMean": 0.7634162153011598,
+      "ReferenceValidationDifference": 0.0012258703703703633,
+      "CompletedGeneration": 1,
+      "TrainingConstraintsPass": true,
+      "ValidationConstraintsPass": true
+    }
+  ],
+  "FinalTestsSelect": false,
+  "ArchivedBaseline": "docs/neon/nn1/completion/archive-audit/archived-network-transfer.json",
+  "FinalProtocol": "Evaluate frozen checkpoints and archived transfer against reference on the registered fresh final partition, then replay exact saved models. Report original NN1ChecksPassed without changing threshold. Practical qualification requires all original recovery/execution/regression checks, positive reference and archive mean differences, exact replay, and all three seeds. Do not claim original quality acceptance if >0.005 is missed.",
+  "DefaultPromotion": false,
+  "RepresentativeSeed": 2718,
+  "RepresentativeSelection": "Highest admissible development validation mean, frozen before final execution."
+}

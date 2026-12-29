@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Records headless matches for later analysis: time series, events, snapshots,
+    terrain, and computer-player diagnostics as JSON files. It only observes a
+    match and never changes it, so the state hash stays the same with recording.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameCoreLib/GameCoreLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameRecordingLib.Tests" />
+  </ItemGroup>
+
+</Project>

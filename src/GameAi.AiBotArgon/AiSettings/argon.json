@@ -1,0 +1,7 @@
+{
+  "minimal": { "thinkMs": 2000, "commands": 4,  "costPercent": 150, "timePercent": 120, "maxOilRoutes": 1,      "maxUpgradeLevel": 2, "maxArmyUnits": 15, "maxTankersPerRoute": 1,      "earliestAttackMinutes": 50 },
+  "low":     { "thinkMs": 1500, "commands": 6,  "costPercent": 120, "timePercent": 110, "maxOilRoutes": 1,      "maxUpgradeLevel": 2, "maxArmyUnits": 15, "maxTankersPerRoute": 1,      "earliestAttackMinutes": 40 },
+  "normal":  { "thinkMs": 1000, "commands": 8,  "costPercent": 100, "timePercent": 100, "maxOilRoutes": 1,      "maxUpgradeLevel": 3, "maxArmyUnits": 30, "maxTankersPerRoute": 1,      "earliestAttackMinutes": 0 },
+  "high":    { "thinkMs": 500,  "commands": 12, "costPercent": 90,  "timePercent": 95,  "maxOilRoutes": 2,      "maxUpgradeLevel": 3, "maxArmyUnits": 30, "maxTankersPerRoute": 2,      "earliestAttackMinutes": 0 },
+  "extreme": { "thinkMs": 250,  "commands": 16, "costPercent": 75,  "timePercent": 85,  "maxOilRoutes": 999999, "maxUpgradeLevel": 5, "maxArmyUnits": 90, "maxTankersPerRoute": 999999, "earliestAttackMinutes": 0 }
+}

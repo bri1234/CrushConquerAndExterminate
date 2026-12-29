@@ -1,0 +1,7 @@
+{
+  "Format": "neon-model-bundle-1",
+  "EconomyModel": "economy.json",
+  "EconomySha256": "92891368A7886BD2B6743EEB617B811ED3890EE70554E348DBD9CE35280779E9",
+  "StrategyModel": "strategy.json",
+  "StrategySha256": "863F9F41522B005559FABF47AF360B68F4349A3EEBBF82912FE20D440A601779"
+}
