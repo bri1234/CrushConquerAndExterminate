@@ -64,11 +64,27 @@ public sealed class PrototypeUnlockServiceTests
             [2, 11, 20, 8, 17],
             PrototypeUnlockService.GetWeaponModules(3, GameSpriteFaction.Mechanoids));
         Assert.Equal(
-            [0, 9, 18, 6, 15, 3, 21],
+            [0, 9, 18, 6, 15, 3, 21, 12],
             PrototypeUnlockService.GetWeaponModules(4, GameSpriteFaction.Remnants));
         Assert.Equal(
             [0, 9, 18, 6, 15, 3, 21, 12, 24, 27, 30],
             PrototypeUnlockService.GetWeaponModules(5, GameSpriteFaction.Remnants));
+    }
+
+    /// <summary>Checks that artillery unlocks one level before the faction's special weapon.</summary>
+    [Theory]
+    [InlineData(GameSpriteFaction.Remnants, 12, 24)]
+    [InlineData(GameSpriteFaction.Ashborn, 13, 25)]
+    [InlineData(GameSpriteFaction.Mechanoids, 14, 26)]
+    public void ArtilleryRequiresFourWeaponsUpgrades(GameSpriteFaction faction, int artillery, int specialWeapon)
+    {
+        Assert.DoesNotContain(artillery, PrototypeUnlockService.GetWeaponModules(3, faction));
+
+        var levelFour = PrototypeUnlockService.GetWeaponModules(4, faction);
+        Assert.Contains(artillery, levelFour);
+        Assert.DoesNotContain(specialWeapon, levelFour);
+
+        Assert.Contains(specialWeapon, PrototypeUnlockService.GetWeaponModules(5, faction));
     }
 
     /// <summary>

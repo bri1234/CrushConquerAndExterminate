@@ -54,9 +54,8 @@ internal static class PrototypeUnlockData
         [[0, 1, 2], [9, 10, 11]],
         [[18, 19, 20]],
         [[6, 7, 8], [15, 16, 17]],
-        [[3, 4, 5], [21, 22, 23]],
+        [[3, 4, 5], [21, 22, 23], [12, 13, 14]],
         [
-            [12, 13, 14],
             [24, 25, 26],
             [27, NotAvailable, NotAvailable],
             [30, NotAvailable, NotAvailable],

@@ -131,6 +131,10 @@ finishes sooner the higher the research building's own level is.
 The building names differ per faction; the factions' vehicle factories, for example, are the Machine Shop, the Beast
 Enclosure and the Macrounit Factory. A category button appears as soon as there is something to build in it.
 
+At weapons level 4, every faction can build its heavy tower and fit artillery to a large prototype chassis.
+Level 5 unlocks the EMP Generator, Sonic Boom and LTA for the Remnants, Frenzy for the Ashborn, and the Shield
+Generator for the Mechanoids. The armor bonus for newly built vehicles and aircraft rises from about 24% to 30%.
+
 ## Prototypes
 
 Prototypes are vehicles you assemble yourself. Their button stays dimmed until a vehicle factory and your weapons

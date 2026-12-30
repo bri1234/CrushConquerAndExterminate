@@ -54,24 +54,26 @@ public sealed class ProductionSystemTests
         Assert.Equal(212, UnitDefinitionCatalog.Get(6).SpriteId);
     }
 
-    /// <summary>Checks the final weapons control upgrade for the Mechanoids' lightning generator.</summary>
-    [Fact]
-    public void LightningGeneratorRequiresFiveWeaponsControlUpgrades()
+    /// <summary>Checks that each faction can build its heavy tower after four weapons upgrades.</summary>
+    [Theory]
+    [InlineData(GameSpriteFaction.Remnants, 81, 112)]
+    [InlineData(GameSpriteFaction.Ashborn, 82, 113)]
+    [InlineData(GameSpriteFaction.Mechanoids, 83, 114)]
+    public void HeavyTowersRequireFourWeaponsUpgrades(GameSpriteFaction faction, int weaponsId, int towerId)
     {
         GameMap map = CreateMap();
-        var player = new PlayerProductionState(1, GameSpriteFaction.Mechanoids, 5000);
-        Building control = AddBuilding(map, 83, TilePosition(1, 1), player.PlayerId, 1);
+        var player = new PlayerProductionState(1, faction, 5000);
+        Building control = AddBuilding(map, weaponsId, TilePosition(1, 1), player.PlayerId, 1);
         var availability = new ProductionAvailabilityService(map);
-        var generator = ProductionDefinitionCatalog.Get(114);
+        var tower = ProductionDefinitionCatalog.Get(towerId);
 
         for (int level = 0; level < 4; level++)
         {
+            Assert.False(availability.Evaluate(player, tower, control.Id).IsVisible);
             control.IncreaseUpgradeLevel(player.MaximumTechnologyLevel);
         }
 
-        Assert.False(availability.Evaluate(player, generator, control.Id).IsVisible);
-        control.IncreaseUpgradeLevel(player.MaximumTechnologyLevel);
-        Assert.True(availability.Evaluate(player, generator, control.Id).IsVisible);
+        Assert.True(availability.Evaluate(player, tower, control.Id).IsVisible);
     }
 
     /// <summary>

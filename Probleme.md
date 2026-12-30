@@ -44,7 +44,7 @@ abwerfen
 
 - Die Wüstenfelsen und die um 20 % verkleinerte Mikrofabrik ändern nur die Darstellung. Platzbedarf und befahrbare Felder bleiben gleich.
 - Die Schussgeräusche sind eigene Synthesen. Dauer, Rhythmus und Frequenzverteilung orientieren sich am Original.
-- In den Originaldaten werden alle drei schweren Türme nach vier Upgrades freigeschaltet (Stufen 0 bis 5). In CCE benötigt nur der Blitzgenerator wie gewünscht fünf Upgrades.
+- All three factions unlock their heavy tower and prototype artillery at weapons level 4. Level 5 unlocks special prototype modules and further improves armor for newly built vehicles and aircraft.
 - Der Name „Flammenturm“ bleibt erhalten. Der Aufbau und die Plasmakugel leuchten blauweiß.
 - Bomber fliegen zwei Anflüge mit je drei Bomben. Bei Zielverlust kehren sie vorzeitig zurück. Ist der Startplatz besetzt, suchen sie einen freien Landeplatz in der Nähe.
 - Nach mindestens einem Abwurf dauert das Nachladen am Boden zehn Spielsekunden. Mit voller Ladung entfällt die Wartezeit.
