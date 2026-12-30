@@ -237,7 +237,15 @@ public static class EntityReferenceSanitizer
         if (mobile.TargetEntityId is Guid targetId &&
             !Exists<GameEntity>(targetId, mobile, entitiesById))
         {
-            mobile.ClearPendingAction();
+            if (mobile is Aircraft { Sortie: not null })
+            {
+                mobile.EndAttack();
+            }
+            else
+            {
+                mobile.ClearPendingAction();
+            }
+
             repairs++;
         }
 

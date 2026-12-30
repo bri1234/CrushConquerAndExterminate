@@ -200,9 +200,6 @@ internal sealed class ModelRenderer : IDisposable
         Vector2 center = _device.Viewport.Bounds.Size.ToVector2() / (2 * _view.Zoom);
         Vector3 origin = ModelAlignment.Ground(anchor + mesh.Calibration.Offset - center);
         var destruction = DestructionStage.From(entity, mesh.Calibration);
-        Matrix world = Matrix.CreateScale(mesh.Calibration.Scale) * (destruction?.Transform ?? Matrix.Identity)
-            * Matrix.CreateRotationY(yaw)
-            * Matrix.CreateTranslation(origin);
         ModelAnimationController? animation = null;
         if (entity is MobileEntity unit)
         {
@@ -210,6 +207,13 @@ internal sealed class ModelRenderer : IDisposable
             animation.Advance(unit, mesh.Calibration.Scale, _seconds);
         }
 
+        Matrix world = Matrix.CreateScale(mesh.Calibration.Scale) * (destruction?.Transform ?? Matrix.Identity);
+        if (entity is Aircraft && animation is not null)
+        {
+            world *= Matrix.CreateRotationZ(animation.Bank);
+        }
+
+        world *= Matrix.CreateRotationY(yaw) * Matrix.CreateTranslation(origin);
         ConstructionStage stage = ConstructionStage.From(entity);
         float time = entity is Building ? BuildingEffectRenderer.LocalTime(entity.Id, _seconds) : _seconds;
         // The power station's discharge follows the rising half of the coil animation.

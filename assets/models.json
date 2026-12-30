@@ -2389,14 +2389,14 @@
       "models/Mechanoids/Building/MicrounitFactory/MicrounitFactory_LOD2.glb"
     ],
     "calibration": {
-      "scale": 24.251944,
-      "offsetX": 3.7079802,
-      "offsetY": 0.45638275,
-      "diameter": 100.2539,
-      "shadowWidth": 110.27929,
-      "shadowHeight": 60.035152,
-      "bottom": -0.57989174,
-      "top": 76.61971
+      "scale": 19.401555,
+      "offsetX": 2.966384,
+      "offsetY": 0.365106,
+      "diameter": 80.20312,
+      "shadowWidth": 88.223432,
+      "shadowHeight": 48.028122,
+      "bottom": -0.463913,
+      "top": 61.295768
     }
   },
   {

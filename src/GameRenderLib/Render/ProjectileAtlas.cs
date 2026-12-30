@@ -8,7 +8,7 @@ internal static class ProjectileAtlas
     internal const int Size = 64;
     internal const int FrameCount = 8;
     internal const int Width = Size * FrameCount;
-    private const int Height = Size * 6;
+    private const int Height = Size * 7;
 
     private const int Pod = 0;
     private const int Seed = 1;
@@ -16,6 +16,7 @@ internal static class ProjectileAtlas
     private const int Pulse = 3;
     private const int Foam = 4;
     private const int Slime = 5;
+    private const int Plasma = 6;
 
     /// <summary>Selects a frame by simulation time, leaving other shots to the general renderer.</summary>
     internal static (Rectangle Source, float Rotation)? GetFrame(int weaponId, int elapsedTicks, float heading)
@@ -23,6 +24,7 @@ internal static class ProjectileAtlas
         int row = weaponId switch
         {
             55 => Pod,
+            80 => Plasma,
             54 => Seed,
             56 => Missile,
             49 => Pulse,
@@ -71,6 +73,7 @@ internal static class ProjectileAtlas
                     pixels[i + Pulse * Size * Width] = LaserPulse(radius, angle, phase);
                     pixels[i + Foam * Size * Width] = AcidFoam(dx, dy, phase);
                     pixels[i + Slime * Size * Width] = SlimeGlob(dx, dy, phase);
+                    pixels[i + Plasma * Size * Width] = PlasmaOrb(radius, angle, phase);
                 }
             }
         }
@@ -100,6 +103,16 @@ internal static class ProjectileAtlas
 
         // Zero alpha preserves the terrain while the emitted light adds to it.
         return new Color(.78f * light, green + light, .13f * green + .32f * light, 0f);
+    }
+
+    /// <summary>Wraps a white-hot sphere in a rotating blue corona and two electric arcs.</summary>
+    private static Color PlasmaOrb(float radius, float angle, float phase)
+    {
+        float shell = 8.5f + .8f * MathF.Sin(3 * angle + phase) + .5f * MathF.Sin(phase);
+        float arc = Falloff(radius - shell, 2) * (.6f + .4f * MathF.Cos(2 * angle - phase));
+        float core = Falloff(radius, shell);
+        float halo = Falloff(radius, 19);
+        return new Color(core * 1.6f + arc * .25f, core + arc + .37f * halo, halo + arc, 0f);
     }
 
     /// <summary>Turns the four gold points around a small white seed.</summary>

@@ -124,7 +124,7 @@ internal sealed class ProjectileRenderer : IDisposable
         }
 
         if (weapon.Kind == ProjectileKind.PlasmaArc || EntityRenderer.UsesAdditiveFlightSprite(shot)
-            || shot.WeaponId is 8 or 18 or 22 or 26 or 29 or 33 or 43 or 47 or 68 or 70 or 71 or 78 or 80 or 84 or 87)
+            || shot.WeaponId is 8 or 18 or 22 or 26 or 29 or 33 or 43 or 47 or 68 or 70 or 71 or 78 or 84 or 87)
         {
             Color hue = shot.WeaponId == 33 ? new Color(108, 255, 51, 0) : Blue;
             bool laser = shot.WeaponId == 8;

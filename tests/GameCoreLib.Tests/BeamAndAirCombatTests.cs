@@ -163,9 +163,6 @@ public sealed class BeamAndAirCombatTests
     [InlineData(124)]
     [InlineData(125)]
     [InlineData(126)]
-    [InlineData(127)]
-    [InlineData(128)]
-    [InlineData(129)]
     public void AircraftAttackOnTheMove(int definitionId)
     {
         LockstepGameState state = LockstepGameState.CreateInitialState(2, randomSeed: 11);
@@ -193,7 +190,7 @@ public sealed class BeamAndAirCombatTests
             int range = CombatGeometry.DistanceInPixels(aircraft.Position, target);
             if (aircraft.ShotSequence != shots)
             {
-                Assert.InRange(range, 0, definitionId >= 127 ? 56 : 256);
+                Assert.InRange(range, 0, 256);
                 if (!outbound)
                 {
                     passes++;
@@ -207,6 +204,108 @@ public sealed class BeamAndAirCombatTests
         }
 
         Assert.True(passes >= 2, $"Aircraft {definitionId} completed {passes} firing passes.");
+    }
+
+    /// <summary>A bomber that loses its target before the first drop returns with a full load.</summary>
+    [Fact]
+    public void BomberReturnsWhenTheTargetDisappearsDuringApproach()
+    {
+        LockstepGameState state = LockstepGameState.CreateInitialState(2, randomSeed: 11);
+        GameMap map = CreateMap();
+        state.AttachGameplayMap(map);
+        Aircraft bomber = AddBomber(map, 1, 300, 300);
+        bomber.RestoreFlightState(AircraftFlightState.Parked, Fixed64.Zero, 0);
+        FixedVector2 home = bomber.Position;
+        Infantry target = AddUnit(map, GunnerDefinitionId, 2, 650, 300);
+        bomber.AssignAction(UnitActionKind.Attack, target.Id, target.Position);
+
+        int tick = 0;
+        while (tick < 200 && CombatGeometry.DistanceInPixels(home, bomber.Position) < 100)
+        {
+            state.ApplyTick(++tick, []);
+        }
+
+        Assert.Equal(AircraftFlightState.Flying, bomber.FlightState);
+        map.RemoveEntity(target);
+        state.ApplyTick(++tick, []);
+        Assert.True(bomber.Sortie!.Returning);
+        while (tick < 500 && bomber.IsAirborne)
+        {
+            state.ApplyTick(++tick, []);
+        }
+
+        Assert.Equal(AircraftFlightState.Parked, bomber.FlightState);
+        Assert.Equal(home, bomber.Position);
+        Assert.Equal(0u, bomber.ShotSequence);
+        Assert.False(bomber.Sortie.Unavailable);
+    }
+
+    /// <summary>All bombers make two separate passes, return, land and reload before flying again.</summary>
+    [Theory]
+    [InlineData(127)]
+    [InlineData(128)]
+    [InlineData(129)]
+    public void BomberReturnsAfterTwoPasses(int definitionId)
+    {
+        LockstepGameState state = LockstepGameState.CreateInitialState(2, randomSeed: 11);
+        GameMap map = CreateMap();
+        state.AttachGameplayMap(map);
+        Aircraft bomber = AddAircraft(map, definitionId, 178, 1, 320, 320);
+        bomber.RestoreFlightState(AircraftFlightState.Parked, Fixed64.Zero, 0);
+        FixedVector2 home = bomber.Position;
+        FixedVector2 target = FixedVector2.FromPixels(590, 320);
+        GameCommand attack = GameCommand.AttackGround(1, 1, bomber.Id, target);
+        Assert.True(state.IsCommandValid(attack));
+        var headings = new List<byte>();
+        bool overTarget = false;
+        int tick = 1;
+        state.ApplyTick(tick, [attack]);
+        while (tick < 800 && bomber.Sortie!.ReloadTicks == 0)
+        {
+            uint before = bomber.ShotSequence;
+            state.ApplyTick(++tick, []);
+            int distance = CombatGeometry.DistanceInPixels(bomber.Position, target);
+            if (distance > 100)
+            {
+                overTarget = false;
+            }
+
+            if (bomber.ShotSequence != before)
+            {
+                Assert.Equal(AircraftFlightState.Flying, bomber.FlightState);
+                Assert.InRange(distance, 0, 56);
+                if (!overTarget)
+                {
+                    headings.Add(bomber.BodyAngle);
+                    overTarget = true;
+                }
+            }
+
+            if (before == 0 && bomber.ShotSequence != 0 || bomber.Sortie!.ReloadTicks == BomberSortie.ReloadDuration)
+            {
+                byte[] snapshot = GameStateSnapshotCodec.Serialize(state);
+                state = GameStateSnapshotCodec.Deserialize(snapshot);
+                Assert.Equal(snapshot, GameStateSnapshotCodec.Serialize(state));
+                bomber = Assert.Single(state.Map.Entities.OfType<Aircraft>());
+            }
+        }
+
+        Assert.Equal(2, headings.Count);
+        Assert.True(Math.Abs(UnitTurning.GetSignedDifference(headings[0], headings[1])) > 64);
+        Assert.Equal(6u, bomber.ShotSequence);
+        Assert.Equal(home, bomber.Position);
+        Assert.Equal(AircraftFlightState.Parked, bomber.FlightState);
+        Assert.Equal(BomberSortie.ReloadDuration, bomber.Sortie!.ReloadTicks);
+        Assert.False(state.IsCommandValid(attack));
+        bomber.AssignDestination(target);
+        for (int wait = 0; wait < BomberSortie.ReloadDuration; wait++)
+        {
+            state.ApplyTick(++tick, []);
+            Assert.Equal(AircraftFlightState.Parked, bomber.FlightState);
+        }
+        Assert.True(state.IsCommandValid(attack));
+        state.ApplyTick(++tick, []);
+        Assert.Equal(AircraftFlightState.TakingOff, bomber.FlightState);
     }
 
     /// <summary>

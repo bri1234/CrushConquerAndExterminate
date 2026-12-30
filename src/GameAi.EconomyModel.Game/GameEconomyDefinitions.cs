@@ -123,13 +123,6 @@ public static class GameEconomyDefinitions
             throw new InvalidDataException($"Faction {faction} must have distinct high- and low-yield buildings.");
         }
 
-        var towers = ProductionDefinitionCatalog.All.Where(p => p.Faction == faction && p.Kind == ProductionProductKind.Tower)
-            .ToDictionary(p => p.RequiredUpgradeLevel, p => p.DefinitionId);
-        if (towers.Count != 4)
-        {
-            throw new InvalidDataException($"Faction {faction} must have four tower levels.");
-        }
-
         var roles = new Dictionary<string, int>
         {
             [BuildOrderRoles.Headquarters] = camp.HeadquartersDefinitionId,
@@ -143,10 +136,10 @@ public static class GameEconomyDefinitions
             [BuildOrderRoles.Tanker] = camp.TankerDefinitionId,
             [BuildOrderRoles.HighYieldBuilding] = passive[0].Id,
             [BuildOrderRoles.LowYieldBuilding] = passive[1].Id,
-            [BuildOrderRoles.TowerLevel1] = towers[1],
-            [BuildOrderRoles.TowerLevel2] = towers[2],
-            [BuildOrderRoles.TowerLevel3] = towers[3],
-            [BuildOrderRoles.TowerLevel4] = towers[4],
+            [BuildOrderRoles.TowerLevel1] = camp.GuardTowerDefinitionId,
+            [BuildOrderRoles.TowerLevel2] = camp.LongRangeTowerDefinitionId,
+            [BuildOrderRoles.TowerLevel3] = camp.AntiAirTowerDefinitionId,
+            [BuildOrderRoles.TowerLevel4] = camp.HeavyTowerDefinitionId,
         };
 
         // Each faction uses the same sidebar icon slots for corresponding infantry, vehicles, and aircraft.

@@ -210,9 +210,12 @@ public sealed partial class ModelReplayTests(ITestOutputHelper output)
             Color[] halfway = Render(StructureState.Constructing, 50);
             Assert.True(halfway.SequenceEqual(Render(StructureState.Recycling, 50)));
             Assert.False(halfway.SequenceEqual(Render(StructureState.Constructing, 5)));
-            Color[] finished = Render(StructureState.Operational, 100);
+            Color[] finished = Render(StructureState.Constructing, 100);
             Assert.False(halfway.SequenceEqual(finished));
             Assert.True(finished.SequenceEqual(Render(StructureState.Recycling, 100)));
+
+            // Steam and discharges only appear once a completed building starts operating.
+            Assert.False(finished.SequenceEqual(Render(StructureState.Operational, 100)));
         }
 
         Color[] Render(StructureState state, int percent)
@@ -340,14 +343,15 @@ public sealed partial class ModelReplayTests(ITestOutputHelper output)
             level.Map.AddEntity(unit);
         }
 
-        int[] weapons = [5, 7, 8, 15, 27, 28, 55, 62, 71, 79, 82];
+        int[] weapons = [5, 7, 8, 15, 27, 28, 55, 62, 71, 79, 80, 82];
+        int spacing = target.Width / weapons.Length;
         for (int i = 0; i < weapons.Length; i++)
         {
             int id = weapons[i];
-            var point = FixedVector2.FromPixels(60 + 120 * i, 455);
+            var point = FixedVector2.FromPixels(spacing / 2 + spacing * i, 455);
             var shot = new Projectile(point, 0, 102, id, Guid.NewGuid(), Guid.Empty,
-                FixedVector2.FromPixels(130 + 120 * i, 450), new int[5]);
-            shot.RestoreFlightState(5, 10, 25, 0, 0, FixedVector2.FromPixels(120 * i, 465));
+                FixedVector2.FromPixels(spacing / 2 + 70 + spacing * i, 450), new int[5]);
+            shot.RestoreFlightState(5, 10, 25, 0, 0, FixedVector2.FromPixels(spacing * i, 465));
             level.Map.AddEntity(shot);
         }
 
@@ -401,10 +405,10 @@ public sealed partial class ModelReplayTests(ITestOutputHelper output)
                 Assert.True(cell.Count(pixel => pixel != Color.DarkSlateGray) > 400);
             }
 
-            for (int i = 0; i < 11; i++)
+            for (int i = 0; i < weapons.Length; i++)
             {
                 var cell = new Color[100 * 70];
-                target.GetData(0, new Rectangle(10 + 120 * i, 380, 100, 70), cell, 0, cell.Length);
+                target.GetData(0, new Rectangle((spacing - 100) / 2 + spacing * i, 380, 100, 70), cell, 0, cell.Length);
                 Assert.Contains(cell, pixel => pixel != Color.DarkSlateGray);
             }
         }

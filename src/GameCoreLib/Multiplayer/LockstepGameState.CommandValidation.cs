@@ -407,6 +407,7 @@ public sealed partial class LockstepGameState
         if (!Map.TryGetEntity(command.UnitId, out GameEntity? unitEntity) ||
             unitEntity is not DamageableEntity unit ||
             unit is not (MobileEntity or Tower { State: StructureState.Operational }) ||
+            unit is Aircraft { Sortie.Unavailable: true } ||
             unit.OwnerId != command.PlayerId ||
             unit.IsDestroyed ||
             !CombatLoadoutResolver.TryResolve(unit, out CombatDefinition? definition) ||

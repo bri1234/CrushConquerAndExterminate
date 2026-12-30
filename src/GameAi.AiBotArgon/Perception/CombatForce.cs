@@ -135,7 +135,7 @@ internal sealed class CombatForce
     /// <param name="structure">The structure.</param>
     internal void Add(RememberedStructure structure)
     {
-        if (CombatDefinitionCatalog.TryGet(structure.DefinitionId, out CombatDefinition? combat))
+        if (structure.Armament is { } combat)
         {
             Add(combat, structure.HitPoints, AiCombatBalance.Current.GetArmorPercent(combat.DefinitionId),
                 isAirborne: false, isStructure: true);

@@ -11,6 +11,7 @@ using GameAi.BuildingPlacement.Common;
 using GameCoreLib;
 using GameCoreLib.Ai;
 using GameCoreLib.Ai.Support;
+using GameCoreLib.Buildings;
 using GameCoreLib.Entity;
 using GameCoreLib.Map;
 using GameCoreLib.Multiplayer;
@@ -25,6 +26,67 @@ namespace GameAi.AiBotArgon.Tests;
 /// <summary>Verifies squad movement and target selection.</summary>
 public sealed class SquadOrdersTests(Xunit.Abstractions.ITestOutputHelper output)
 {
+    /// <summary>A strong pod cannon protects one building, leaving the other open until reinforcements arrive.</summary>
+    [Fact]
+    public void OutmatchedSquadAttacksBeyondTowerRangeUntilMobileDefendersArrive()
+    {
+        LockstepGameState state = CreateState();
+        var sequences = new AiCommandSequenceSource();
+        var squad = new Squad(0);
+        Point start = new(22, 35);
+        for (int index = 0; index < 4; index++)
+        {
+            AddMobile(state, 59, 1, start + new Point(index * 2 - 3, 0));
+        }
+
+        CampBuildingSet camp = CampBuildingSet.Resolve(GameSpriteFaction.Mechanoids);
+        AddBuilding(state, camp.LongRangeTowerDefinitionId, new Point(9, 33));
+        AddBuilding(state, camp.VehicleFactoryDefinitionId, new Point(15, 29));
+        Point target = new(22, 29);
+        StructureEntity station = AddBuilding(state, camp.PowerStationDefinitionId, target);
+        CombatRoute? route = null;
+        Decide(state, sequences, context =>
+        {
+            route = CombatRoute.Plan(context.World, 59, start, start, target, null, 0, _ => false)!.WithStaging(start);
+            squad.Update(context, route, context.World.OwnUnitObservations, mayDepart: true);
+        });
+        Assert.Equal(SquadState.Advancing, squad.State);
+
+        List<GameCommand> attack = Decide(state, sequences, context =>
+            squad.Update(context, route!, context.World.OwnUnitObservations, mayDepart: true));
+        Assert.True(squad.OwnPower < Squad.RetreatRatio * squad.EnemyPower);
+        Assert.Equal(SquadState.Fighting, squad.State);
+        Assert.NotEmpty(attack);
+        Assert.All(attack, command => Assert.Equal(station.Id, command.TargetEntityId));
+
+        AddMobile(state, camp.TankVehicleDefinitionId, 2, new Point(28, 35));
+        Decide(state, sequences, context =>
+            squad.Update(context, route!.WithStaging(new Point(42, 42)), context.World.OwnUnitObservations, mayDepart: true));
+        Assert.Equal(SquadState.Retreating, squad.State);
+    }
+
+    /// <summary>Checks an outward move, a crossing, a tangent, a clear passage and a covered target.</summary>
+    [Theory]
+    [InlineData(5, 0, 15, 0, true)]
+    [InlineData(-5, 0, 15, 0, false)]
+    [InlineData(-8, 10, 8, 10, false)]
+    [InlineData(-8, 11, 8, 11, true)]
+    [InlineData(15, 0, 8, 0, false)]
+    public void BypassAvoidsEnteringTowerRange(int x, int y, int endX, int endY, bool clear)
+    {
+        Assert.Equal(clear, SquadTargeting.CanBypass(new Point(x, y), new Point(endX, endY), Point.Zero, 10));
+    }
+
+    /// <summary>Adds an operational enemy structure at the given anchor.</summary>
+    private static StructureEntity AddBuilding(LockstepGameState state, int definitionId, Point tile)
+    {
+        BuildingDefinition definition = BuildingDefinitionCatalog.Get(definitionId);
+        StructureEntity structure = StructureFactory.Create(definition,
+            definition.Footprint.GetAnchorPosition(tile.X, tile.Y), 2);
+        state.Map.AddEntity(structure);
+        return structure;
+    }
+
     /// <summary>Runs the same twelve vehicles over open ground in one group and on two approaches.</summary>
     [Theory]
     [InlineData(false)]

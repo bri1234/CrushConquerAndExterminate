@@ -49,10 +49,9 @@ namespace GameAi.AiBotArgon.Managers.Combat;
 /// above ground units, the squad attacks the visible enemy structures within <see cref="ClearRadiusInTiles"/> of the
 /// target, and drives next to the nearest remembered one out of sight, because the game accepts attacks on visible
 /// targets only, then to the enemy ground units remembered there at a current position; when none is left the
-/// target is cleared. Below <see cref="RetreatRatio"/> of the enemy's strength the squad retreats, and so it does when
-/// it loses the exchange: within <see cref="ExchangeWindowTicks"/> its hit points fell by <see cref="ExchangeLossShare"/>
-/// while the enemy's fell by less than half as much. Both strengths come from <see cref="CombatForce.Compare"/>, each
-/// side rated against the other.</description></item>
+/// target is cleared. The squad retreats below <see cref="RetreatRatio"/> of the enemy's strength or after a poor
+/// exchange. It presses a winning attack on a camp and can bypass strong towers to attack exposed buildings when
+/// no mobile defenders can intervene.</description></item>
 /// <item><description><b>Retreating</b> and <b>returning:</b> the squad drives back to the staging point and gathers
 /// again once it is back there (<see cref="IsBack"/>).</description></item>
 /// <item><description><b>Last stand:</b> a squad that may not retreat (<see cref="MayRetreat"/>) fights until the target
@@ -427,9 +426,19 @@ internal sealed class Squad
     /// <summary>Attacks the enemies around the squad, retreats from a stronger enemy, and clears the target.</summary>
     private void Fight(DecisionContext context, CombatRoute route, AiMobileObservation[] members)
     {
+        IReadOnlyList<SquadTarget> candidates = SquadTargeting.FindCandidates(context.World, Center, members);
         bool isOutnumbered = EnemyPower > 0 && OwnPower < RetreatRatio * EnemyPower;
-        if (MayRetreat && (isOutnumbered || IsLosingExchange(context.CurrentTick)))
+        bool isWinningAssault = OwnPower >= AttackRatio * EnemyPower &&
+            candidates.Any(candidate => candidate.Structure is not null);
+        if (MayRetreat && (isOutnumbered || IsLosingExchange(context.CurrentTick) && !isWinningAssault))
         {
+            IReadOnlyList<SquadTarget> exposed = SquadTargeting.FindExposedBuildings(context, Center, members);
+            if (SquadTargeting.CanDamageAny(members, exposed))
+            {
+                _orders.Attack(context, members, exposed);
+                return;
+            }
+
             LostExchange = !isOutnumbered;
             _retreatEnemies = _enemies;
             Enter(SquadState.Retreating, context.CurrentTick);
@@ -437,7 +446,6 @@ internal sealed class Squad
             return;
         }
 
-        IReadOnlyList<SquadTarget> candidates = SquadTargeting.FindCandidates(context.World, Center, members);
         if (!SquadTargeting.CanDamageAny(members, candidates))
         {
             candidates = SquadTargeting.FindCandidates(context.World, Center, members, SquadTargeting.AwarenessRadiusInTiles);
@@ -504,6 +512,12 @@ internal sealed class Squad
     /// </remarks>
     private bool IsLosingExchange(int tick)
     {
+        if (EnemyPower == 0)
+        {
+            _exchange.Clear();
+            return false;
+        }
+
         _exchange.Enqueue((tick, _force.HitPoints, _enemies.HitPoints));
         while (tick - _exchange.Peek().Tick > ExchangeWindowTicks)
         {

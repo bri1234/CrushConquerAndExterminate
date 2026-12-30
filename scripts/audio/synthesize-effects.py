@@ -71,17 +71,46 @@ def blast(rng, duration, pitch):
 
 
 def gun(rng, rounds):
-    """Layer muzzle cracks, short resonances and bolt noise, with irregular timing."""
-    sound = np.zeros(round(RATE * (0.31 + 0.102 * (rounds - 1))))
+    """Space short mechanical reports over a shared, rapidly fading tail."""
+    sound = np.zeros_like(clock(0.27 + 0.081 * (rounds - 1)))
     for n in range(rounds):
-        t = clock(0.3)
-        pulse = np.sin(phase(94 + 310 * np.exp(-67 * t)))
-        hit = 1.1 * pulse * np.exp(-25 * t)
-        hit += 1.65 * noise(rng, t, 480, 8100) * np.exp(-102 * t)
-        hit += noise(rng, t, 105, 1400) * np.exp(-22 * t)
-        mix(hit, 0.056, noise(rng, t, 2200, 6400) * 0.33 * np.exp(-164 * t))
-        mix(sound, n * 0.097 + rng.uniform(0, 0.003), np.tanh(hit) * rng.uniform(0.8, 1))
+        t = clock(0.26)
+        pulse = np.sin(phase(101 + 205 * np.exp(-81 * t)))
+        hit = 1.2 * pulse * np.exp(-29 * t)
+        hit += 1.4 * noise(rng, t, 640, 8100) * np.exp(-105 * t)
+        hit += noise(rng, t, 105, 1400) * np.exp(-32 * t)
+        mix(hit, 0.048, noise(rng, t, 2400, 6700) * 0.45 * np.exp(-164 * t))
+        mix(sound, n * 0.081 + rng.uniform(0, 0.004), np.tanh(hit) * rng.uniform(0.8, 1))
     return sound
+
+
+def cannon(rng, duration, pitch):
+    """Follow a clipped muzzle crack with a deep, slowly relaxing pressure wave."""
+    t = clock(duration)
+    body = np.sin(phase(pitch + 135 * np.exp(-64 * t)))
+    body += 0.66 * noise(rng, t, 32, 98) + 0.21 * noise(rng, t, 130, 365)
+    attack = noise(rng, t, 310, 3850) * np.exp(-45 * t)
+    return np.tanh(0.87 * body) * np.exp(-2.4 * t / duration) + 0.52 * np.tanh(attack)
+
+
+def discharge(rng, pitch, duration):
+    """Add a wavering electrical arc over a fluttering resonant tone."""
+    t = clock(duration)
+    arc = noise(rng, t, 1190, 4630)
+    p = phase(pitch * (1 + 0.31 * np.exp(-52 * t) + 0.017 * np.sin(127 * t)))
+    core = np.sin(p) + 0.93 * np.sin(2.46 * p) + 0.57 * arc
+    return core * (0.72 + 0.28 * np.cos(211 * t)) * np.exp(-2.3 * t / duration)
+
+
+def whistle(rng, duration, pitches, wind_band):
+    """Sweep a wind-blown whistle through its loudest point in mid-flight."""
+    t = clock(duration)
+    u = t / duration
+    pitch = np.interp(u, np.linspace(0, 1, len(pitches)), pitches)
+    p = phase(pitch + 13 * noise(rng, t, 11, 52))
+    tone = np.sin(p) + 0.31 * np.sin(1.026 * p)
+    wind = noise(rng, t, *wind_band)
+    return (tone + 0.56 * wind) * np.sin(np.pi * u) ** 1.25
 
 
 def sweep(rng, start, end, duration, grit=0.22):
@@ -185,59 +214,63 @@ def design(i, rng):
         return beast(rng, i - 123)
     if 133 <= i <= 137 or 175 <= i <= 177:
         return hit_reaction(rng, i)
-    if i in (146, 147, 149, 150, 151, 152, 163, 178):
-        duration, freq = {
-            146: (0.72, 84),
-            147: (2.08, 56),
-            149: (0.88, 72),
-            150: (0.62, 105),
-            151: (0.41, 167),
-            152: (0.95, 96),
-            163: (0.52, 57),
-            178: (0.64, 68),
+    if i in (146, 178):
+        return cannon(rng, 0.76, 47) if i == 146 else cannon(rng, 0.68, 39)
+    if i in (147, 149, 150, 151):
+        duration, freq, low, high = {
+            147: (2.24, 126, 190, 2180),
+            149: (1.04, 165, 155, 520),
+            150: (0.65, 156, 140, 740),
+            151: (0.44, 352, 580, 1360),
         }[i]
-        x = blast(rng, duration, freq)
-        if i == 178:
-            mix(x, 0.006, 0.56 * sweep(rng, 520, 77, 0.18))
-        if i in (151, 152):
-            mix(x, 0.022, 0.38 * sweep(rng, 2110, 366, 0.3))
+        t = clock(duration)
+        debris = noise(rng, t, low, high) * np.exp(-3.9 * t / duration)
+        return blast(rng, duration, freq) + (1.3 if i == 151 else 0.69) * debris
+    if i == 152:
+        # A shell glancing off armor leaves a sliding metallic ring.
+        t = clock(0.92)
+        p = phase(708 - 168 * t + 5 * np.sin(73 * t))
+        ring = np.sin(p) + 0.55 * np.sin(1.91 * p) + 0.3 * noise(rng, t, 610, 1900)
+        return ring * np.exp(-3 * t) + noise(rng, t, 300, 4500) * np.exp(-64 * t)
+    if i == 163:
+        return blast(rng, 0.52, 57)
+    if i == 148:
+        return gun(rng, 4)
+    if i == 156:
+        t = clock(0.76)
+        clatter = noise(rng, t, 300, 1440) + 0.39 * noise(rng, t, 1760, 3820)
+        x = clatter * (0.65 + 0.35 * np.cos(94 * t)) * np.exp(-5.3 * t)
+        mix(x, 0, gun(rng, 1))
         return x
-    if i in (148, 156, 168):
-        return gun(rng, {148: 3, 156: 1, 168: 4}[i])
-    if i in (153, 157, 169, 170):
-        x = jet(
-            rng,
-            *{
-                153: (1.63, 165, 1840),
-                157: (0.55, 330, 6800),
-                169: (0.64, 1100, 5270),
-                170: (1.28, 400, 2700),
-            }[i],
-        )
-        t = clock(len(x) / RATE)
-        u = t / t[-1]
-        if i == 153:
-            mix(x, 0, 0.7 * blast(rng, 0.32, 118))
-            x += 0.07 * np.sin(phase(390 + 710 * u)) * np.sin(np.pi * u) ** 2
-        if i == 170:
-            x += 0.42 * np.sin(phase(2010 - 1430 * u)) * np.sin(np.pi * u)
-        if i == 169:
-            x *= 0.65 + 0.35 * np.sin(phase(39 - 14 * u))
+    if i == 153:
+        # A brief ignition followed by the receding rocket motor.
+        t = clock(3.42)
+        motor = noise(rng, t, 220, 560) + 0.43 * noise(rng, t, 600, 980)
+        motor += 0.32 * np.sin(phase(392 + 50 * np.cos(3.8 * t)))
+        x = motor * np.interp(t, [0, 0.14, 0.73, 1.75, 3.42], [0, 0.65, 1, 0.43, 0])
+        mix(x, 0, 0.81 * blast(rng, 0.35, 115))
         return x
+    if i == 157:
+        t = clock(0.47)
+        roar = jet(rng, 0.47, 64, 148) + 0.12 * np.sin(551 * t) * np.exp(-6 * t)
+        return roar + 0.55 * jet(rng, 0.47, 410, 5700)
+    if i == 158:
+        return discharge(rng, 424, 0.32)
     if i == 154:
         return beast(rng, 3)[: round(0.59 * RATE)]
     if i == 159:
-        x = np.zeros(RATE)
-        for k in range(6):
-            mix(x, 0.11 * k, 0.75 * sweep(rng, 640 + 30 * k, 81, 0.32, 0.54))
-        return x
+        t = clock(1.09)
+        pulse = 0.66 + 0.34 * np.cos(2 * np.pi * 8 * t)
+        body = np.sin(phase(45 + 13 * pulse)) + 0.38 * noise(rng, t, 45, 93)
+        return (body + 0.29 * noise(rng, t, 810, 4100)) * pulse * np.exp(-2.4 * t)
     if i == 160:
-        return sweep(rng, 1100, 360, 0.16, 0.83)
+        t = clock(0.11)
+        return (noise(rng, t, 680, 1230) + np.sin(phase(1080 - 2820 * t))) * np.exp(-22 * t)
     if i in (161, 162):
-        t = clock(0.11 if i == 161 else 0.19)
-        return (
-            0.5 * noise(rng, t, 600, 8600) + np.sin(phase(155 + 610 * np.exp(-80 * t)))
-        ) * np.exp(-6 * t / t[-1])
+        t = clock(0.064 if i == 161 else 0.135)
+        click = noise(rng, t, 610, 7900)
+        knock = noise(rng, t, 142, 980) + np.sin(phase(220 + 590 * np.exp(-80 * t)))
+        return (click + (0.7 if i == 161 else 1.52) * knock) * np.exp(-4 * t / t[-1])
     if i == 165:
         x = sweep(rng, 555, 510, 0.22, 0.07)
         mix(x, 0.044, 0.88 * sweep(rng, 869, 825, 0.16, 0.04))
@@ -254,16 +287,29 @@ def design(i, rng):
         for offset, pitch in [(0.064, 540), (0.137, 410)]:
             mix(x, offset, 0.41 * sweep(rng, pitch, pitch * 0.64, 0.11, 0.68))
         return x
-    if i == 179:
-        # Plasma discharge with a hollow descending resonance.
-        t = clock(0.42)
-        x = 0.65 * noise(rng, t, 160, 1900) * np.exp(-24 * t)
-        pitch = 98 + 722 * np.exp(-15 * t)
-        return x + (np.sin(phase(pitch)) + 0.38 * np.sin(phase(1.51 * pitch))) * np.exp(-9 * t)
+    if i in (168, 179):
+        t = clock(0.65)
+        pitch = 990 if i == 168 else 865
+        crack = noise(rng, t, 720, 1860) + 0.69 * noise(rng, t, 2070, 3960)
+        rasp = np.sin(phase(pitch + 260 * np.exp(-13 * t)))
+        return (crack + rasp) * (0.65 + 0.35 * np.cos(153 * t)) * np.exp(-5.4 * t)
+    if i == 169:
+        t = clock(0.7)
+        spray = noise(rng, t, 2080, 3950) * (0.71 + 0.29 * np.sin(phase(39 - 14 * t)))
+        return spray * (1 - np.exp(-64 * t)) * np.exp(-7 * t)
+    if i == 170:
+        return whistle(rng, 1.45, [2310, 2160, 1830, 1570, 1480], (180, 600))
+    if i == 173:
+        return whistle(rng, 1.36, [1220, 1710, 1920, 1720, 1520], (1220, 2640))
+    if i == 174:
+        t = clock(0.78)
+        p = phase(359 + 131 * np.exp(-27 * t))
+        buzz = np.sin(p) + 0.31 * noise(rng, t, 225, 490) + 0.23 * noise(rng, t, 2500, 8600)
+        return buzz * (0.71 + 0.29 * np.cos(112 * t)) * np.exp(-3.4 * t)
     if i == 180:
         # Irregular electric cracks above a short, low thunder tail.
         t = clock(0.67)
-        x = 0.53 * noise(rng, t, 56, 320) * np.exp(-6 * t)
+        x = 0.74 * noise(rng, t, 85, 400) * np.exp(-5 * t)
         for offset in (0, 0.023, 0.062, 0.098, 0.183):
             burst = clock(0.11)
             crack = noise(rng, burst, 480, 5400) * np.exp(-57 * burst)
@@ -271,21 +317,14 @@ def design(i, rng):
         return x
     if i == 181:
         # One muted report per fighter burst, shared by both guns.
-        t = clock(0.115)
-        return (noise(rng, t, 125, 1140) + 0.4 * noise(rng, t, 1400, 2900)) * np.exp(-39 * t)
-    if i == 173:
-        x = jet(rng, 1.31, 1050, 4180)
-        t = clock(1.31)
-        return x * (0.6 + 0.4 * np.sin(phase(32 + 54 * t))) + 0.24 * sweep(rng, 2480, 705, 1.31)
+        return gun(rng, 2)
     return sweep(
         rng,
         *{
-            155: (2660, 764, 0.67, 0.42),
-            158: (1830, 204, 0.36, 0.15),
+            155: (890, 2730, 0.93, 0.21),
             164: (205, 602, 0.84, 0.35),
             171: (390, 1960, 0.29, 0.26),
             172: (1970, 235, 0.37, 0.31),
-            174: (985, 4060, 0.68, 0.67),
         }[i],
     )
 
@@ -306,7 +345,10 @@ def main():
             else "effects"
         )
         peak = 0.43 if group == "interface" else 0.74
-        data *= min(peak / np.max(np.abs(data)), 0.155 / np.std(data))
+        # Leave space for repeated bursts, overlapping bomb whistles and ricochets.
+        rms = {148: 0.085, 151: 0.07, 152: 0.055, 160: 0.09, 168: 0.10,
+               169: 0.075, 170: 0.095, 173: 0.12, 179: 0.10, 181: 0.085}.get(i, 0.155)
+        data *= min(peak / np.max(np.abs(data)), rms / np.std(data))
         if i == 181:
             data *= 0.34
         path = ROOT / group / f"{i:03}.wav"

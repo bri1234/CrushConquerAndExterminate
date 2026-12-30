@@ -9,7 +9,9 @@ using GameAi.BuildingPlacement.Common;
 using GameCoreLib.Ai.Support;
 using GameCoreLib.Buildings;
 using GameCoreLib.Entity;
+using GameCoreLib.Enums;
 using GameCoreLib.Headless;
+using GameCoreLib.Numerics;
 using GameCoreLib.Production;
 using GameCoreLib.SpriteFiles;
 using Microsoft.Xna.Framework;
@@ -47,6 +49,36 @@ public sealed class AirRaidTests
 
         Assert.True(station.HitPoints <= 0, "The bombers did not destroy the power station.");
         Assert.Equal(StationTile, (Point)collector.Combat("StartRaid").First().Values["target"]!);
+        Assert.Empty(match.CreateResult().AiFailures);
+    }
+
+    /// <summary>Bombers attack past a construction site and leave as soon as the same tower can fire.</summary>
+    [Fact]
+    public void BombersIgnoreAntiAirUntilConstructionFinishes()
+    {
+        var collector = new DecisionCollector();
+        HeadlessMatch match = Create(HeadlessStartingForce.DeployedBase, observer: collector);
+        AdvanceDecision(match);
+        StructureEntity station = AddStructure(match, Enemy.PowerStationDefinitionId, StationTile);
+        StructureEntity tower = AddStructure(match, Enemy.AntiAirTowerDefinitionId, StationTile + new Point(4, 0));
+        tower.EnterState(StructureState.Constructing, Fixed64.FromRaw(Fixed64.OneRaw / 2));
+        tower.SetProductionManaged(true);
+        AddBombers(match);
+
+        for (int decision = 0; decision < 300 && station.HitPoints == station.MaximumHitPoints; decision++)
+        {
+            AdvanceDecision(match);
+        }
+
+        Assert.True(station.HitPoints < station.MaximumHitPoints);
+        Assert.Empty(collector.Combat("EndRaid"));
+
+        tower.AdvanceConstructionProgress(Fixed64.FromInt32(1));
+        tower.SetProductionManaged(false);
+        tower.EnterState(StructureState.Operational, Fixed64.FromInt32(1));
+        AdvanceDecision(match);
+
+        Assert.Single(collector.Combat("EndRaid"));
         Assert.Empty(match.CreateResult().AiFailures);
     }
 

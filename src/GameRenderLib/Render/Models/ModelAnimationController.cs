@@ -1,6 +1,7 @@
 using GameCoreLib.Actions;
 using GameCoreLib.Combat;
 using GameCoreLib.Entity;
+using GameCoreLib.Navigation;
 
 namespace GameCoreLib.Render;
 
@@ -9,6 +10,11 @@ internal sealed class ModelAnimationController
 {
     private Vector2 _position;
     private float? _lastTime;
+    private byte _heading;
+
+    /// <summary>Gets the bank around the forward axis, in radians.</summary>
+    internal float Bank { get; private set; }
+
     private uint _shotSequence;
     private int _secondaryGroup;
     private float _shotTime = float.NegativeInfinity;
@@ -31,6 +37,11 @@ internal sealed class ModelAnimationController
         {
             float distance = ModelAlignment.Ground(position - _position).Length();
             Phase = (Phase + distance / (scale * CycleLength(unit.DefinitionId))) % 1;
+        }
+
+        if (unit is Aircraft aircraftModel)
+        {
+            UpdateBank(aircraftModel, continuous, elapsed);
         }
 
         // FiringSteps includes wind-up and recovery. Only an emitted projectile advances ShotSequence.
@@ -72,6 +83,23 @@ internal sealed class ModelAnimationController
 
         _position = position;
         _lastTime = seconds;
+    }
+
+    /// <summary>Rolls into a turn and eases back to level flight as the heading steadies.</summary>
+    private void UpdateBank(Aircraft aircraft, bool continuous, float elapsed)
+    {
+        if (!continuous || aircraft.FlightState != AircraftFlightState.Flying)
+        {
+            Bank = 0;
+        }
+        else if (elapsed > 0)
+        {
+            int change = UnitTurning.GetSignedDifference(_heading, aircraft.BodyAngle);
+            float desired = change * .005f / elapsed;
+            Bank = Math.Clamp(Bank + (desired - Bank) * (1 - MathF.Exp(-7 * elapsed)), -.55f, .55f);
+        }
+
+        _heading = aircraft.BodyAngle;
     }
 
     /// <summary>Limits the weight change to one transition per configured interval.</summary>

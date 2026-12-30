@@ -17,6 +17,7 @@ You should have received a copy of the GNU General Public License
 along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
+using GameCoreLib.Actions;
 using GameCoreLib.Entity;
 using GameCoreLib.Map;
 using GameCoreLib.Navigation;
@@ -322,6 +323,22 @@ public sealed class CombatSystem
                 TrackVehicleBody(attacker);
             }
             aimAdvanced = true;
+            return;
+        }
+
+        if (attacker is Aircraft { Sortie: { } sortie } bomber)
+        {
+            if (bomber.PendingActionKind == UnitActionKind.Attack && !sortie.Unavailable &&
+                sortie.Released < BomberSortie.BombsPerPass && bomber.AttackCooldownSteps == 0)
+            {
+                var channel = attackChannels[0];
+                var rack = MuzzleCatalog.GetMuzzles(bomber.DefinitionId, channel.ChannelIndex,
+                    bomber.BodyAngle, sortie.Released);
+                _weapons.Fire(bomber, channel.Weapon, channel.Target, channel.ChannelIndex, index, rack);
+                sortie.RecordRelease();
+                bomber.AttackCooldownSteps = CombatTiming.FromSimulationTicks(4);
+            }
+
             return;
         }
 

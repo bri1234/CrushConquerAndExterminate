@@ -459,6 +459,18 @@ public abstract class MobileEntity : DamageableEntity
     /// </summary>
     internal void HoldPositionForAction() => CompleteMovement();
 
+    /// <summary>Ends an invalid attack and sends airborne bombers back even if their racks are still full.</summary>
+    internal void EndAttack()
+    {
+        if (this is Aircraft { IsAirborne: true, Sortie: { } sortie } bomber)
+        {
+            sortie.ReturnHome(bomber);
+            return;
+        }
+
+        CancelActionAndMovement();
+    }
+
     /// <summary>
     /// Cancels the pending entity action and its remaining movement route.
     /// </summary>

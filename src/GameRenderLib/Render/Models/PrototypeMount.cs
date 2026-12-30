@@ -43,7 +43,7 @@ internal static class PrototypeMount
         Color lamp = index switch
         {
             19 or 25 => Color.GreenYellow,
-            20 or 23 or 30 or 31 or 32 => Color.OrangeRed,
+            23 or 30 or 31 or 32 => Color.OrangeRed,
             _ => Color.Cyan,
         };
         Vector3 top = pivot + h * .55f;
@@ -69,6 +69,12 @@ internal static class PrototypeMount
                 mesh.Box(side, u * .14f, h * .21f, v * .55f, steel);
                 mesh.Box(side + h * .21f, u * .13f, h * .06f, v * .42f, index % 3 == 2 ? lamp : plate);
             }
+        }
+
+        if (index == 20)
+        {
+            PlasmaEmitter(mesh, top, u, v, h, plate, steel, motion, seconds);
+            return;
         }
 
         switch (family)
@@ -142,6 +148,31 @@ internal static class PrototypeMount
                 mesh.Puff(tip + forward * .45f, size * 1.4f, new Color(255, 164, 40, 0) * motion.Flash);
             }
         }
+    }
+
+    /// <summary>Builds a forked electromagnetic accelerator around a floating blue discharge.</summary>
+    private static void PlasmaEmitter(ModelGeometry mesh, Vector3 top, Vector3 u, Vector3 v, Vector3 h,
+        Color plate, Color steel, ModelAnimationController motion, float seconds)
+    {
+        float size = h.Length();
+        Vector3 hub = top + h * .53f + v * (.38f - motion.Recoil * .25f);
+        Vector3 core = hub + v * 1.82f;
+        Color ceramic = new(204, 221, 235);
+        Color blue = new(62, 189, 255);
+        mesh.Beam(hub - v * .75f, hub + v * .83f, size * .72f, steel);
+        for (int sign = -1; sign <= 1; sign += 2)
+        {
+            Vector3 elbow = hub + u * (1.1f * sign) + v * .91f;
+            Vector3 tip = core + u * (.56f * sign) + h * .14f;
+            mesh.Beam(hub + u * (.48f * sign), elbow, size * .34f, plate);
+            mesh.Beam(elbow, tip, size * .27f, ceramic);
+            mesh.Box(tip, u * .13f, h * .24f, v * .23f, steel);
+            mesh.Beam(tip, core, size * .09f, blue);
+        }
+
+        float pulse = .9f + .1f * MathF.Sin(seconds * 8) + motion.Flash;
+        mesh.Puff(core, size * pulse, new Color(34, 128, 255, 0));
+        mesh.Puff(core, size * .52f * pulse, new Color(203, 250, 255, 0));
     }
 
     /// <summary>Builds sloped armor plates with a darker skirt and lit top panel.</summary>

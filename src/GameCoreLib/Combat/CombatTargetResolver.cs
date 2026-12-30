@@ -102,7 +102,7 @@ internal sealed class CombatTargetResolver(GameMap map, MultiplayerMatchState? m
                 break;
 
             case MobileEntity { PendingActionKind: UnitActionKind.Attack } unit:
-                unit.CancelActionAndMovement();
+                unit.EndAttack();
                 break;
         }
     }
@@ -154,7 +154,7 @@ internal sealed class CombatTargetResolver(GameMap map, MultiplayerMatchState? m
                 !IsVisibleTo(unit, ordered))
             {
                 // The order outlived its target; drop it so the unit becomes idle again.
-                unit.CancelActionAndMovement();
+                unit.EndAttack();
                 return null;
             }
 

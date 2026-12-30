@@ -108,6 +108,50 @@ internal static class SquadTargeting
             .ThenBy(candidate => candidate.Id)];
     }
 
+    /// <summary>Finds buildings the squad can still raid when only stationary defenses outmatch it.</summary>
+    internal static IReadOnlyList<SquadTarget> FindExposedBuildings(DecisionContext context, Point center,
+        IReadOnlyList<AiMobileObservation> members)
+    {
+        const int radiusSquared = AwarenessRadiusInTiles * AwarenessRadiusInTiles;
+        if (context.WorldModel.Current is not { } current || current.KnownEnemyUnits.Any(unit =>
+                SquaredDistance(AiGeometry.GetTile(unit.Position), center) <= radiusSquared &&
+                CombatPower.Of(unit, againstAir: false) > 0))
+        {
+            return [];
+        }
+
+        var towers = context.WorldModel.EnemyStructures
+            .Where(structure => CombatPower.Of(structure, againstAir: false) > 0)
+            .Select(tower => (Tile: AiGeometry.GetTile(tower.Position),
+                Range: CombatRange.GetRangeInTiles(tower.DefinitionId) + 2))
+            .ToArray();
+
+        return [.. FindCandidates(context.World, center, members, AwarenessRadiusInTiles, includeUnits: false)
+            .Where(target => towers.All(tower => CanBypass(center, target.Tile, tower.Tile, tower.Range)))];
+    }
+
+    /// <summary>Checks the direct approach, allowing a squad already under fire to move away from the tower.</summary>
+    internal static bool CanBypass(Point from, Point target, Point tower, int range)
+    {
+        if (SquaredDistance(target, tower) <= range * range)
+        {
+            return false;
+        }
+
+        Point direction = target - from;
+        Point toTower = tower - from;
+        int projection = toTower.X * direction.X + toTower.Y * direction.Y;
+        int lengthSquared = SquaredDistance(from, target);
+        if (projection <= 0 || projection >= lengthSquared)
+        {
+            return true;
+        }
+
+        // The perpendicular distance to the segment is the absolute cross product divided by its length.
+        long cross = (long)direction.X * toTower.Y - (long)direction.Y * toTower.X;
+        return cross * cross > (long)range * range * lengthSquared;
+    }
+
     /// <summary>Prefers a clear shot at a threat over chasing another. Keeps the ranked fallback for movement.</summary>
     /// <param name="member">The squad member.</param>
     /// <param name="candidates">The candidates in attack order.</param>

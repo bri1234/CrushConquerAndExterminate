@@ -88,7 +88,7 @@ internal sealed class CombatMovementController
                 out CombatDefinition? definition,
                 out IReadOnlyList<WeaponDefinition>? weapons))
         {
-            attacker.CancelActionAndMovement();
+            attacker.EndAttack();
             return;
         }
 
@@ -149,7 +149,7 @@ internal sealed class CombatMovementController
             return;
         }
 
-        attacker.CancelActionAndMovement();
+        attacker.EndAttack();
     }
 
     /// <summary>Fly through the target, extend the run, then turn back for another pass.</summary>
@@ -158,6 +158,14 @@ internal sealed class CombatMovementController
         const int runLength = 160;
         int range = CombatGeometry.DistanceInPixels(aircraft.Position, target);
         int remaining = CombatGeometry.DistanceInPixels(aircraft.Position, aircraft.Destination);
+        if (aircraft.Sortie is { Released: > 0 } sortie && range >= 110)
+        {
+            sortie.FinishPass(aircraft);
+            if (sortie.Returning)
+            {
+                return;
+            }
+        }
 
         // A waypoint beyond the target records an ongoing outbound leg across ticks and saves.
         if (range < runLength && remaining > 18 &&

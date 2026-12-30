@@ -234,6 +234,65 @@ public sealed class CombatTests
         Assert.Empty(match.CreateResult().AiFailures);
     }
 
+    /// <summary>A sudden loss of health does not stop a winning attack on an exposed camp.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SquadPressesItsAdvantageAfterTakingDamageInACamp(bool hasTower)
+    {
+        HeadlessMatch match = Create(extraDefenders: 20, tankDefenders: 6);
+        AddStaticCamp(match, withTower: false);
+        foreach (MobileEntity enemy in match.State.Map.Entities.OfType<MobileEntity>()
+                     .Where(unit => unit.OwnerId == EnemyPlayerId).ToArray())
+        {
+            match.State.Map.RemoveEntity(enemy);
+        }
+
+        AdvanceDecisions(match, 20);
+        Combat(match).SetAttackTarget(EnemyStart);
+
+        for (int decision = 0; decision < 600 && Combat(match).Squad?.State != SquadState.Fighting; decision++)
+        {
+            AdvanceDecision(match);
+        }
+
+        Squad squad = Assert.IsType<Squad>(Combat(match).Squad);
+        Assert.Equal(SquadState.Fighting, squad.State);
+        while (match.State.CurrentTick - squad.StateTick < Squad.ExchangeWindowTicks / 2)
+        {
+            AdvanceDecision(match);
+            Assert.Equal(SquadState.Fighting, squad.State);
+        }
+
+        if (hasTower)
+        {
+            int towerId = CampBuildingSet.Resolve(GameSpriteFaction.Mechanoids).LongRangeTowerDefinitionId;
+            BuildingDefinition tower = BuildingDefinitionCatalog.Get(towerId);
+            match.State.Map.AddEntity(StructureFactory.Create(tower, tower.Footprint.GetAnchorPosition(100, 94),
+                EnemyPlayerId));
+        }
+
+        foreach (MobileEntity member in match.State.Map.Entities.OfType<MobileEntity>()
+                     .Where(unit => squad.Members.Contains(unit.Id)))
+        {
+            member.ApplyDamage(member.HitPoints / 4);
+        }
+
+        AdvanceDecision(match);
+        Assert.Equal(hasTower, squad.EnemyPower > 0);
+        Assert.True(squad.OwnPower >= Squad.AttackRatio * squad.EnemyPower,
+            $"{squad.Members.Count} attackers with strength {squad.OwnPower} against {squad.EnemyPower}");
+        Assert.Equal(SquadState.Fighting, squad.State);
+        for (int decision = 0; decision < 500 && !match.IsComplete && EnemyStructureCount(match) > 0; decision++)
+        {
+            AdvanceUntilDecided(match);
+            Assert.NotEqual(SquadState.Retreating, squad.State);
+        }
+
+        Assert.Equal(0, EnemyStructureCount(match));
+        Assert.Empty(match.CreateResult().AiFailures);
+    }
+
     /// <summary>A squad facing a clearly stronger force retreats to the staging point and loses at most a third of its value.</summary>
     [Fact]
     public void SquadRetreatsFromAStrongerForce()

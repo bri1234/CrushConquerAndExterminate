@@ -54,6 +54,11 @@ internal static partial class GameLevelArchiveData
     /// <summary>Restores common and family-specific state, then validates the complete entity.</summary>
     internal static GameEntity CreateEntity(EntityDocument document, bool restoreOilState = true)
     {
+        if (document.Bomber is not null && document.Type != EntityDocument.AircraftType)
+        {
+            throw new InvalidDataException("Only aircraft can have a bomber sortie.");
+        }
+
         FixedVector2 position = GetVector(document.Position, "position");
         var visual = GetVisualState(document);
         try

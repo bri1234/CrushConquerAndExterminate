@@ -324,6 +324,22 @@ internal static class MobileEntityArchiveCodec
             flightState,
             Fixed64.FromRaw(heightRaw),
             flightStateElapsedTicks);
+        if (aircraft.Sortie is { } sortie && document.Bomber is { } saved)
+        {
+            if (saved.ReloadTicks > 0 && flightState != AircraftFlightState.Parked ||
+                flightState == AircraftFlightState.Parked && (saved.Returning || saved.CompletedPasses != 0 || saved.Released != 0))
+            {
+                throw new InvalidDataException("The bomber sortie conflicts with its flight state.");
+            }
+
+            sortie.Restore(GetVector(saved.Home, "bomber takeoff position"), saved.CompletedPasses,
+                saved.Released, saved.Returning, saved.ReloadTicks);
+        }
+        else if (aircraft.Sortie is not null || document.Bomber is not null)
+        {
+            throw new InvalidDataException("The sortie must match the aircraft type.");
+        }
+
         VehicleEntityArchiveCodec.RequireAbsentVehicleState(document, "aircraft");
         RestoreMobileState(aircraft, document);
         return aircraft;
@@ -407,6 +423,12 @@ internal static class MobileEntityArchiveCodec
         document.HeightRaw = entity.Height.RawValue;
         document.FlightState = entity.FlightState;
         document.FlightStateElapsedTicks = entity.FlightStateElapsedTicks;
+        if (entity.Sortie is { } sortie)
+        {
+            document.Bomber = new BomberSortieDocument(VectorDocument.FromVector(sortie.Home),
+                sortie.CompletedPasses, sortie.Released, sortie.Returning, sortie.ReloadTicks);
+        }
+
         return document;
     }
 }

@@ -24,6 +24,9 @@ public sealed class AiMobileObservation : IAiObservation
     /// <summary>Gets whether enemy sight may activate this owned dormant unit.</summary>
     public bool WakeOnEnemySight { get; }
 
+    /// <summary>Gets whether this bomber is returning to base or reloading on the ground.</summary>
+    public bool IsServicingBomber { get; }
+
     /// <inheritdoc />
     public Guid Id
     {
@@ -282,11 +285,13 @@ public sealed class AiMobileObservation : IAiObservation
         int secondaryAttackCooldownTicks,
         int firingTicks,
         int? activationTick = null,
-        bool wakeOnEnemySight = false)
+        bool wakeOnEnemySight = false,
+        bool isServicingBomber = false)
     {
         ArgumentNullException.ThrowIfNull(routeWaypoints);
         ActivationTick = activationTick;
         WakeOnEnemySight = wakeOnEnemySight;
+        IsServicingBomber = isServicingBomber;
         Id = id;
         OwnerId = ownerId;
         Relationship = relationship;

@@ -178,7 +178,7 @@ internal sealed class AirRaid : IProductionOrderClient
 
         Produce(context, mayProduce);
         AiMobileObservation[] aircraft = [.. world.OwnUnitObservations
-            .Where(unit => _aircraftIds.Contains(unit.Id))
+            .Where(unit => _aircraftIds.Contains(unit.Id) && !unit.IsServicingBomber)
             .OrderBy(unit => unit.Id)];
         if (aircraft.Length > 0)
         {

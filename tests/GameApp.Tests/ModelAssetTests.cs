@@ -62,6 +62,24 @@ public sealed class ModelAssetTests
         }
     }
 
+    /// <summary>Checks the direction of bank across the heading wrap and leveling on a straight leg.</summary>
+    [Theory]
+    [InlineData(252, 4, 1)]
+    [InlineData(4, 252, -1)]
+    public void AircraftBanksIntoTurns(byte start, byte end, int direction)
+    {
+        var plane = (Aircraft)UnitFactory.Create(UnitDefinitionCatalog.Get(127), FixedVector2.Zero, 0, Guid.NewGuid(), 0);
+        var animation = new ModelAnimationController();
+        plane.EnterFlightState(AircraftFlightState.Flying);
+        plane.ApplyRotation(start);
+        animation.Advance(plane, 10, 0);
+        plane.ApplyRotation(end);
+        animation.Advance(plane, 10, .05f);
+        Assert.InRange(direction * animation.Bank, .15f, .55f);
+        animation.Advance(plane, 10, .45f);
+        Assert.InRange(Math.Abs(animation.Bank), 0, .03f);
+    }
+
     /// <summary>Moves the tracks only while driving and aims the mount independently of the hull.</summary>
     [Fact]
     public void TankTracksAndTurretFollowGameState()

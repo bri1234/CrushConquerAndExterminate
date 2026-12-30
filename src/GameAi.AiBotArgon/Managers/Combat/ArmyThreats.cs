@@ -20,7 +20,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 using GameAi.AiBotArgon.Managers.Units;
 using GameAi.AiBotArgon.Perception;
 using GameCoreLib.Ai.Support;
-using GameCoreLib.Combat;
 using Microsoft.Xna.Framework;
 
 namespace GameAi.AiBotArgon.Managers.Combat;
@@ -41,8 +40,7 @@ internal static class ArmyThreats
         const int radiusSquared = Squad.ClearRadiusInTiles * Squad.ClearRadiusInTiles;
         foreach (RememberedStructure structure in structures.OrderBy(structure => structure.Id))
         {
-            if (goal is Point tile && CombatDefinitionCatalog.TryGet(structure.DefinitionId, out CombatDefinition? combat) &&
-                combat.IsArmed && combat.HasUsableRange &&
+            if (goal is Point tile && structure.Armament is { } combat &&
                 SquadTargeting.SquaredDistance(AiGeometry.GetTile(structure.Position), tile) <= radiusSquared)
             {
                 yield return new EnemyKind(combat, false, 1);

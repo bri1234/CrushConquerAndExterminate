@@ -273,10 +273,10 @@ public sealed class CampBuildingSet
             buildings.Where(id => BuildingDefinitionCatalog.Get(id).IsRepairBay),
             "repair bay",
             faction);
-        int guardTower = ResolveTower(products, 1, "guard tower", faction);
-        int longRangeTower = ResolveTower(products, 2, "long-range tower", faction);
-        int antiAirTower = ResolveTower(products, 3, "anti-air tower", faction);
-        int heavyTower = ResolveTower(products, 4, "heavy tower", faction);
+        int guardTower = ResolveTower(products, 38, "guard tower", faction);
+        int longRangeTower = ResolveTower(products, 39, "long-range tower", faction);
+        int antiAirTower = ResolveTower(products, 40, "anti-air tower", faction);
+        int heavyTower = ResolveTower(products, 41, "heavy tower", faction);
 
         return new CampBuildingSet(
             mobileHeadquarters,
@@ -298,19 +298,19 @@ public sealed class CampBuildingSet
             heavyTower);
     }
 
-    /// <summary>Resolves a faction tower by its technology requirement.</summary>
+    /// <summary>Resolves a faction tower by the sidebar slot shared across factions.</summary>
     /// <param name="products">The faction's products.</param>
-    /// <param name="requiredUpgradeLevel">The level that unlocks the tower.</param>
+    /// <param name="sidebarIconIndex">The tower icon slot.</param>
     /// <param name="role">The tower role, for the error message.</param>
     /// <param name="faction">The faction, for the error message.</param>
     /// <returns>The tower definition.</returns>
     private static int ResolveTower(
         IEnumerable<ProductionDefinition> products,
-        int requiredUpgradeLevel,
+        int sidebarIconIndex,
         string role,
         GameSpriteFaction faction) =>
         ResolveOnly(products.Where(product => product.Kind == ProductionProductKind.Tower &&
-                product.RequiredUpgradeLevel == requiredUpgradeLevel)
+                product.SidebarIconIndex == sidebarIconIndex)
             .Select(product => product.DefinitionId), role, faction);
 
     /// <summary>Resolves the unique faction building that produces one mobile product kind.</summary>

@@ -255,6 +255,7 @@ public sealed class WorldModel
                 {
                     UpgradeLevel = structure.UpgradeLevel,
                     HitPoints = structure.HitPoints,
+                    State = structure.State,
                     LastSeenTick = current.Tick,
                 };
                 continue;
@@ -267,6 +268,7 @@ public sealed class WorldModel
                 structure.Position,
                 structure.UpgradeLevel,
                 structure.HitPoints,
+                structure.State,
                 current.Tick,
                 current.Tick));
             _events.Add(new WorldEvent(

@@ -17,6 +17,8 @@ You should have received a copy of the GNU General Public License
 along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
+using GameCoreLib.Combat;
+using GameCoreLib.Enums;
 using GameCoreLib.Numerics;
 
 namespace GameAi.AiBotArgon.Perception;
@@ -35,6 +37,7 @@ namespace GameAi.AiBotArgon.Perception;
 /// <param name="Position">The world position at which the structure was observed.</param>
 /// <param name="UpgradeLevel">The upgrade level observed at <paramref name="LastSeenTick"/>.</param>
 /// <param name="HitPoints">The hit points observed at <paramref name="LastSeenTick"/>.</param>
+/// <param name="State">The construction or operating state when last seen.</param>
 /// <param name="FirstSeenTick">The tick at which this structure was first observed.</param>
 /// <param name="LastSeenTick">The tick at which this structure was most recently observed.</param>
 public sealed record RememberedStructure(
@@ -44,5 +47,13 @@ public sealed record RememberedStructure(
     FixedVector2 Position,
     int UpgradeLevel,
     int HitPoints,
+    StructureState State,
     int FirstSeenTick,
-    int LastSeenTick);
+    int LastSeenTick)
+{
+    /// <summary>Gets the weapons available when last seen. Only operational structures can fire.</summary>
+    internal CombatDefinition? Armament =>
+        State == StructureState.Operational &&
+        CombatDefinitionCatalog.TryGet(DefinitionId, out CombatDefinition? combat) && combat.IsArmed && combat.HasUsableRange
+            ? combat : null;
+}

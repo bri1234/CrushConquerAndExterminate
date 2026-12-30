@@ -120,7 +120,7 @@ internal static class ProductionDefinitionData
         new(111, GameSpriteFaction.Mechanoids, ProductionProductKind.Tower, 40, 2500, 45, 83, 3),
         new(112, GameSpriteFaction.Remnants, ProductionProductKind.Tower, 41, 3500, 60, 81, 4),
         new(113, GameSpriteFaction.Ashborn, ProductionProductKind.Tower, 41, 3500, 60, 82, 4),
-        new(114, GameSpriteFaction.Mechanoids, ProductionProductKind.Tower, 41, 3500, 60, 83, 4),
+        new(114, GameSpriteFaction.Mechanoids, ProductionProductKind.Tower, 41, 3500, 60, 83, 5),
         new(115, GameSpriteFaction.Remnants, ProductionProductKind.Barrier, 42, 100, 5, 72, 2),
         new(116, GameSpriteFaction.Ashborn, ProductionProductKind.Barrier, 42, 100, 5, 73, 2),
         new(117, GameSpriteFaction.Mechanoids, ProductionProductKind.Barrier, 42, 100, 5, 74, 2),

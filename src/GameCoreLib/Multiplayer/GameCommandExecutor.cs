@@ -294,7 +294,7 @@ internal sealed class GameCommandExecutor
                 ((unit.OwnerId == playerId && target.OwnerId == otherPlayerId) ||
                  (unit.OwnerId == otherPlayerId && target.OwnerId == playerId)))
             {
-                unit.CancelActionAndMovement();
+                unit.EndAttack();
             }
         }
 

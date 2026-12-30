@@ -62,8 +62,8 @@ internal readonly struct BuildingEffectRenderer(
         switch (building.DefinitionId)
         {
             case 77: // Microunit factory
-                Plume(Point(-.88f, 3.16f, -.56f), 55, 10, Steam, time * .75f, strength);
-                Plume(Point(.19f, 3.16f, -.56f), 53, 10, Steam, time * .8f + .35f, strength);
+                Plume(Point(-.88f, 3.16f, -.56f), 44, 8, Steam, time * .75f, strength);
+                Plume(Point(.19f, 3.16f, -.56f), 42, 8, Steam, time * .8f + .35f, strength);
                 break;
             case 80: // Macrounit factory
                 Plume(Point(1.9f, 2.56f, -1.22f), 38, 21, Steam, time * .65f, strength, burst: true);

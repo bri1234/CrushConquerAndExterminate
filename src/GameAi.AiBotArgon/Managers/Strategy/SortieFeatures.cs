@@ -51,8 +51,7 @@ internal readonly record struct SortieFeatures(int TowerValue, int TowerRange, i
         foreach (RememberedStructure structure in model.EnemyStructures)
         {
             if (SquadTargeting.SquaredDistance(AiGeometry.GetTile(structure.Position), target) <= radiusSquared &&
-                CombatDefinitionCatalog.TryGet(structure.DefinitionId, out CombatDefinition? combat) &&
-                combat.IsArmed && combat.HasUsableRange &&
+                structure.Armament is { } combat &&
                 CombatPower.DamageRate(combat, DamageClass.Vehicle, isAirborneTarget: false) > 0)
             {
                 towerValue += Price(structure.DefinitionId, fallback: 1000);

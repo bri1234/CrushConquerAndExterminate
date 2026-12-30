@@ -15,6 +15,7 @@ using GameCoreLib.Ai.Support;
 using GameCoreLib.Buildings;
 using GameCoreLib.Combat;
 using GameCoreLib.Entity;
+using GameCoreLib.Enums;
 using GameCoreLib.Production;
 using GameCoreLib.Headless;
 using GameCoreLib.Multiplayer.Lobby;
@@ -40,6 +41,21 @@ public sealed class AttackPlanTests
         Assert.Single(ArmyThreats.TowersAt([edge, outside], goal));
         Assert.Empty(ArmyThreats.TowersAt([outside], goal));
         Assert.Empty(ArmyThreats.TowersAt([edge], null));
+    }
+
+    /// <summary>The army only plans for towers that can fire in their last observed state.</summary>
+    [Theory]
+    [InlineData(StructureState.Constructing)]
+    [InlineData(StructureState.Recycling)]
+    public void InactiveTowersDoNotDefendTheCamp(StructureState state)
+    {
+        RememberedStructure tower = Tower(EnemyStart) with { State = state };
+        var defenders = new CombatForce();
+        defenders.Add(tower);
+
+        Assert.Equal(0, defenders.HitPoints);
+        Assert.Equal(0, CombatPower.Of(tower, againstAir: false));
+        Assert.Empty(ArmyThreats.TowersAt([tower], EnemyStart));
     }
 
     /// <summary>The player of the passive opponent in <see cref="ArgonTestMatch"/>.</summary>
@@ -284,7 +300,7 @@ public sealed class AttackPlanTests
         int definitionId = CampBuildingSet.Resolve(GameSpriteFaction.Mechanoids).GuardTowerDefinitionId;
         FixedVector2 position = AiGeometry.GetPosition(tile);
         return new RememberedStructure(Guid.NewGuid(), EnemyPlayerId, definitionId, position, 1,
-            BuildingDefinitionCatalog.Get(definitionId).MaximumHitPoints, 0, 0);
+            BuildingDefinitionCatalog.Get(definitionId).MaximumHitPoints, StructureState.Operational, 0, 0);
     }
 
     /// <summary>Creates a force of equal unarmored vehicles.</summary>

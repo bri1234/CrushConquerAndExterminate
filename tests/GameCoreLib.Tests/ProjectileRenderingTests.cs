@@ -13,6 +13,7 @@ public sealed class ProjectileRenderingTests
     /// <summary>Checks that only the missile and foam turn with the flight path.</summary>
     [Theory]
     [InlineData(55, false)]
+    [InlineData(80, false)]
     [InlineData(54, false)]
     [InlineData(56, true)]
     [InlineData(49, false)]
@@ -28,7 +29,7 @@ public sealed class ProjectileRenderingTests
         Assert.Equal(first, ProjectileAtlas.GetFrame(weaponId, ProjectileAtlas.FrameCount, heading));
     }
 
-    /// <summary>Checks all six animations for distinct frames and clear borders under texture filtering.</summary>
+    /// <summary>Checks all flight animations for distinct frames and clear borders under texture filtering.</summary>
     [Fact]
     public void FlightFramesAreDistinctAndStayInsideTheirCells()
     {
@@ -50,14 +51,14 @@ public sealed class ProjectileRenderingTests
                 Assert.DoesNotContain(frames, previous => previous.SequenceEqual(cell));
                 frames.Add(cell);
 
-                if (weapon.WeaponId == 55)
+                if (weapon.WeaponId is 55 or 80)
                 {
                     Assert.All(cell, pixel => Assert.Equal(0, pixel.A));
                 }
             }
         }
 
-        Assert.Equal(6 * ProjectileAtlas.FrameCount, frames.Count);
+        Assert.Equal(7 * ProjectileAtlas.FrameCount, frames.Count);
     }
 
     /// <summary>Reads one frame and verifies its outermost pixels cannot bleed into a neighbour.</summary>

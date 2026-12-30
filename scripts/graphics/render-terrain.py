@@ -242,6 +242,42 @@ def tower():
     brush()
 
 
+def desert_ledge(high):
+    """Build low, wind-worn shelves with a broken rim and an apron of loose scree."""
+    rng.seed(1703 if high else 613)
+    shade = [material("Ochre", c, 11) for c in
+             [(.19,.071,.022),(.245,.104,.039),(.315,.145,.05),(.39,.192,.075)]]
+
+    def slab(x, y, radius, height, angle, mat):
+        """Slope a chipped elliptical cap over narrower, partly buried bedding."""
+        n = 12
+        ring = [(cos(tau*i/n)*pick(.78,1.1), sin(tau*i/n)*pick(.74,1.12)) for i in range(n)]
+        verts = []
+        slope = pick(-.22,.22)
+        for z,scale in [(-.12,1),(.26,1.02),(.78,.89),(1,.73)]:
+            for a,b in ring:
+                u = (a*scale + z*.09 + pick(-.04,.04))*radius
+                v = b*scale*radius*.68
+                verts.append((x + u*cos(angle) - v*sin(angle), y + v*cos(angle) + u*sin(angle),
+                              height*(z + a*slope + b*.12 + pick(-.08,.08)) - .014))
+        faces = [(base+i,base+(i+1)%n,base+n+(i+1)%n,base+n+i)
+                 for base in range(0,3*n,n) for i in range(n)]
+        faces.append(tuple(range(3*n,4*n)))
+        obj = mesh("Weathered sandstone", verts, faces, mat)
+        bevel = obj.modifiers.new("Worn edges", "BEVEL")
+        bevel.width = radius*.035
+
+    tilt = .36 if high else -.38
+    slab(-.09,.12,.58 if high else .44,.38 if high else .22,tilt,shade[2])
+    slab(.33,-.03,.39,.19 if high else .14,tilt+.23,shade[1])
+    slab(-.26,-.21,.34,.16,tilt-.36,shade[3])
+    for i in range(33):
+        a = i*2.4
+        r = pick(.43,.75)
+        size = pick(.04,.18) if i < 12 else pick(.026,.078)
+        slab(r*cos(a),.8*r*sin(a),size,size*pick(.42,.82),tilt+pick(-.65,.65),rng.choice(shade))
+
+
 def outcrop():
     """A narrow stack of fractured stone for vertical and diagonal cliff runs."""
     for i in range(3):
@@ -537,9 +573,9 @@ for name,seed,colors,canopy,building in [
     bake("Station", 6, .8, building)
     bake("Tree", 6, 1, canopy)
     bake("Plant", 2, .21, debris if city else lambda: plant(0, .84))
-    bake("Rocks", 2, .12, lambda: [stone(pick(-.47,.47), pick(-.38,.38), 0, r, r*1.1, rng.choice(rocks))
+    bake("Rocks", 2, .12, lambda: desert_ledge(False) if desert else [stone(pick(-.47,.47), pick(-.38,.38), 0, r, r*1.1, rng.choice(rocks))
                                   for r in (.37, .31, .18, .12, .1, .08, .04, .06)])
     bake("Brush", 2, .13, brush)
-    bake("Outcrop", 2, .44, outcrop)
+    bake("Outcrop", 2, .16 if desert else .44, lambda: desert_ledge(True) if desert else outcrop)
     bake("Scrap", 2, .28, scrap)
     bake("Thicket", 2, .38, prickly_pear if desert else thicket)

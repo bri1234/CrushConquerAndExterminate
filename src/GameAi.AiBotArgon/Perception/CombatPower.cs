@@ -8,6 +8,7 @@ using System.Collections.Concurrent;
 using GameCoreLib;
 using GameCoreLib.Ai;
 using GameCoreLib.Combat;
+using GameCoreLib.Enums;
 
 namespace GameAi.AiBotArgon.Perception;
 
@@ -53,6 +54,7 @@ internal static class CombatPower
     /// <param name="againstAir">Whether the strength against aircraft is requested.</param>
     /// <returns>The strength, or zero when the structure cannot damage such targets.</returns>
     internal static int Of(AiStructureObservation structure, bool againstAir) =>
+        structure.State == StructureState.Operational &&
         CombatDefinitionCatalog.TryGet(structure.DefinitionId, out CombatDefinition? combat)
             ? Of(combat, structure.HitPoints, againstAir) : 0;
 
@@ -70,8 +72,7 @@ internal static class CombatPower
     /// <param name="againstAir">Whether the strength against aircraft is requested.</param>
     /// <returns>The strength, or zero when the structure cannot damage such targets.</returns>
     internal static int Of(RememberedStructure structure, bool againstAir) =>
-        CombatDefinitionCatalog.TryGet(structure.DefinitionId, out CombatDefinition? combat)
-            ? Of(combat, structure.HitPoints, againstAir) : 0;
+        structure.Armament is { } combat ? Of(combat, structure.HitPoints, againstAir) : 0;
 
     /// <summary>Estimates the strength of a combat definition with the given hit points.</summary>
     /// <param name="combat">The combat values of the fighter.</param>

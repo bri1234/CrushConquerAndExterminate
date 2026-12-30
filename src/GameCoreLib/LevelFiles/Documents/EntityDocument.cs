@@ -708,6 +708,9 @@ internal sealed class EntityDocument
         get; set;
     }
 
+    /// <summary>Gets or sets a bomber's launch site, rack counters and ground service timer.</summary>
+    public BomberSortieDocument? Bomber { get; set; }
+
     /// <summary>Gets or sets the weapons upgrade level captured when a unit was produced.</summary>
     public int? ArmorUpgradeLevel
     {
@@ -964,3 +967,7 @@ internal sealed class EntityDocument
         get; set;
     }
 }
+
+/// <summary>Persists one bomber sortie across saved games and lockstep snapshots.</summary>
+internal sealed record BomberSortieDocument(VectorDocument Home, int CompletedPasses, int Released,
+    bool Returning, int ReloadTicks);

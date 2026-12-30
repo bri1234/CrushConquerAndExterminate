@@ -54,6 +54,26 @@ public sealed class ProductionSystemTests
         Assert.Equal(212, UnitDefinitionCatalog.Get(6).SpriteId);
     }
 
+    /// <summary>Checks the final weapons control upgrade for the Mechanoids' lightning generator.</summary>
+    [Fact]
+    public void LightningGeneratorRequiresFiveWeaponsControlUpgrades()
+    {
+        GameMap map = CreateMap();
+        var player = new PlayerProductionState(1, GameSpriteFaction.Mechanoids, 5000);
+        Building control = AddBuilding(map, 83, TilePosition(1, 1), player.PlayerId, 1);
+        var availability = new ProductionAvailabilityService(map);
+        var generator = ProductionDefinitionCatalog.Get(114);
+
+        for (int level = 0; level < 4; level++)
+        {
+            control.IncreaseUpgradeLevel(player.MaximumTechnologyLevel);
+        }
+
+        Assert.False(availability.Evaluate(player, generator, control.Id).IsVisible);
+        control.IncreaseUpgradeLevel(player.MaximumTechnologyLevel);
+        Assert.True(availability.Evaluate(player, generator, control.Id).IsVisible);
+    }
+
     /// <summary>
     /// Verifies that unit buttons require a completed producer and appear cumulatively after upgrades.
     /// </summary>

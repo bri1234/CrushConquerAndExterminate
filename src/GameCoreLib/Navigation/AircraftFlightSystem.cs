@@ -73,8 +73,19 @@ internal sealed class AircraftFlightSystem
         switch (aircraft.FlightState)
         {
             case AircraftFlightState.Parked:
+                if (aircraft.Sortie is { ReloadTicks: > 0 } servicing)
+                {
+                    servicing.Reload();
+                    break;
+                }
+
                 if (HasPendingMovement(aircraft))
                 {
+                    if (aircraft.Sortie is { } sortie)
+                    {
+                        sortie.Home = aircraft.Position;
+                    }
+
                     aircraft.EnterFlightState(AircraftFlightState.TakingOff);
                 }
 
@@ -153,7 +164,10 @@ internal sealed class AircraftFlightSystem
         }
 
         FixedVector2 landingPosition = UnitNavigationGrid.GetWorldPosition(cell);
-        if (landingPosition != aircraft.Position)
+        // A map can place a bomber between grid anchors. Keep that exact spot if its cell is free.
+        bool atHome = aircraft.Sortie is { Returning: true } sortie &&
+            aircraft.Position == sortie.Home && cell == UnitNavigationGrid.GetCell(sortie.Home);
+        if (!atHome && landingPosition != aircraft.Position)
         {
             aircraft.AssignDestination(landingPosition);
             return;
@@ -186,6 +200,7 @@ internal sealed class AircraftFlightSystem
             aircraft.Height = Fixed64.Zero;
             aircraft.StopMovement();
             aircraft.EnterFlightState(AircraftFlightState.Parked);
+            aircraft.Sortie?.Land();
             return;
         }
 

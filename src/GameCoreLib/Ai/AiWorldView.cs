@@ -745,7 +745,8 @@ public sealed class AiWorldView
             includePrivateState ? unit.SecondaryAttackCooldownTicks : 0,
             includePrivateState ? unit.FiringTicks : 0,
             includePrivateState ? unit.ActivationTick : null,
-            includePrivateState && unit.WakeOnEnemySight);
+            includePrivateState && unit.WakeOnEnemySight,
+            includePrivateState && unit is Aircraft { Sortie.Unavailable: true });
     }
 
     /// <summary>Creates an immutable structure observation.</summary>

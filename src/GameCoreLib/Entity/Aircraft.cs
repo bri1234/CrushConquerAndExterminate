@@ -26,6 +26,9 @@ public sealed class Aircraft : MobileEntity
 {
     private Fixed64 _height;
 
+    /// <summary>Gets the bomb racks and return point of a bomber, or null for other aircraft.</summary>
+    internal BomberSortie? Sortie { get; }
+
     /// <summary>
     /// Gets the current non-negative height above the map in world pixels.
     /// </summary>
@@ -87,6 +90,10 @@ public sealed class Aircraft : MobileEntity
         int spriteId)
         : base(position, maximumHitPoints, ownerId, definitionId, spriteId)
     {
+        if (definitionId is 127 or 128 or 129)
+        {
+            Sortie = new BomberSortie(position);
+        }
     }
 
     /// <summary>
