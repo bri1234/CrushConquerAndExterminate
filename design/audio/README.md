@@ -26,10 +26,18 @@ for audio.
 | 123–132 | Ashborn creature responses |
 | 133–137, 175–177 | Wordless hit and death reactions |
 | 138–145 | Bunker unit voice |
-| 146–164, 168–174, 178 | Combat, vehicle and environmental effects |
+| 146–164, 168–174, 178–181 | Combat, vehicle and environmental effects |
 | 165–167 | Interface and construction cues |
 
 ## Editing the audio
+
+Rebuild just the weapons and impacts with `python scripts/audio/synthesize-effects.py --combat`.
+This requires NumPy, SciPy and SoundFile. The first take keeps its numeric filename
+under `weapons/` or `effects/`. Frequently repeated sounds have two additional
+seeded takes under `variants/2/` and `variants/3/` with the same event ID.
+The player shuffles each set and avoids consecutive repeats. Playback speed for
+weapon launch and impact IDs varies locally by up to 3%. Voice and interface
+recordings keep their original pitch.
 
 Run these commands from the repository root in an isolated Python environment.
 The development machine uses Python 3.13 and CUDA 12.8 wheels for an NVIDIA GPU.

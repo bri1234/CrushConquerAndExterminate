@@ -29,6 +29,7 @@ internal sealed class GameSoundArchive
     private readonly Dictionary<int, SounFile> _effects = [];
     private readonly Dictionary<int, SounFile> _english = [];
     private readonly Dictionary<int, SounFile> _german = [];
+    private readonly Dictionary<SounFile, ShuffledPlaylist<SounFile>> _takes = [];
 
     /// <summary>Loads the project recordings on the background asset thread.</summary>
     internal static GameSoundArchive Load()
@@ -40,10 +41,46 @@ internal sealed class GameSoundArchive
             LoadFolder(Path.Combine(root, folder), archive._effects);
         }
 
+        archive.LoadVariants(Path.Combine(root, "variants"));
         LoadFolder(Path.Combine(root, "voices", "en"), archive._english);
         LoadFolder(Path.Combine(root, "voices", "de"), archive._german);
         return archive;
     }
+
+    /// <summary>Groups alternate combat recordings with the matching base effect.</summary>
+    private void LoadVariants(string root)
+    {
+        var groups = new Dictionary<SounFile, List<SounFile>>();
+        foreach (string folder in Directory.EnumerateDirectories(root))
+        {
+            var recordings = new Dictionary<int, SounFile>();
+            LoadFolder(folder, recordings);
+            foreach ((int id, SounFile recording) in recordings)
+            {
+                if (!_effects.TryGetValue(id, out SounFile? original))
+                {
+                    throw new InvalidDataException($"Missing base effect for variant {id} in {folder}.");
+                }
+
+                if (!groups.TryGetValue(original, out List<SounFile>? takes))
+                {
+                    takes = [original];
+                    groups.Add(original, takes);
+                }
+
+                takes.Add(recording);
+            }
+        }
+
+        foreach ((SounFile original, List<SounFile> takes) in groups)
+        {
+            _takes.Add(original, new ShuffledPlaylist<SounFile>(takes));
+        }
+    }
+
+    /// <summary>Cycles through shuffled takes, leaving single recordings unchanged.</summary>
+    internal SounFile NextTake(SounFile original) =>
+        _takes.TryGetValue(original, out ShuffledPlaylist<SounFile>? takes) ? takes.Next() : original;
 
     /// <summary>Reads the numeric event ID from each filename and validates its PCM data.</summary>
     private static void LoadFolder(string folder, Dictionary<int, SounFile> sounds)

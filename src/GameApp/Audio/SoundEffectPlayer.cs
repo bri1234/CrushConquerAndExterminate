@@ -18,6 +18,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
 using GameAssetFormatsLib.SounFormat;
+using GameCoreLib.Combat;
 using GameCoreLib.Numerics;
 using GameCoreLib.SpriteFiles;
 using Microsoft.Extensions.Logging;
@@ -31,6 +32,11 @@ namespace GameApp.Audio;
 /// </summary>
 internal sealed class SoundEffectPlayer : IDisposable
 {
+    private static readonly HashSet<int> WeaponSoundIds = WeaponCatalog.All
+        .SelectMany(weapon => new[] { weapon.LaunchSoundId, weapon.ImpactSoundId })
+        .Where(id => id >= 0)
+        .ToHashSet();
+
     private readonly ILogger<SoundEffectPlayer> _logger;
     private readonly Dictionary<SounFile, SoundEffect> _effects = [];
     private GameSoundArchive? _archive;
@@ -154,8 +160,8 @@ internal sealed class SoundEffectPlayer : IDisposable
 
         try
         {
-            SoundEffect effect = GetOrCreateEffect(soundId, sound);
-            if (!effect.Play(_volume * mix.Volume, pitch: 0f, mix.Pan))
+            SoundEffect effect = GetOrCreateEffect(soundId, _archive.NextTake(sound));
+            if (!effect.Play(_volume * mix.Volume, GetPlaybackPitch(soundId), mix.Pan))
             {
                 _logger.LogDebug(
                     "Sound effect {SoundId} could not acquire a playback instance",
@@ -182,8 +188,19 @@ internal sealed class SoundEffectPlayer : IDisposable
         }
     }
 
+    /// <summary>Varies combat playback speed by up to three percent in MonoGame octave units.</summary>
+    internal static float GetPlaybackPitch(int soundId)
+    {
+        if (WeaponSoundIds.Contains(soundId))
+        {
+            return MathF.Log2(0.97f + 0.06f * Random.Shared.NextSingle());
+        }
+
+        return 0f;
+    }
+
     /// <summary>
-    /// Caches by recording so a language change immediately picks the correct voice.
+    /// Caches by recording so each language and take keeps its own audio buffer.
     /// </summary>
     /// <param name="soundId">The direct SOUN slot identifier.</param>
     /// <param name="sound">The selected recording.</param>
