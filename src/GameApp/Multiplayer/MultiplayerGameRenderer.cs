@@ -72,6 +72,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
     private readonly TerrainRenderer _terrain;
     private readonly RasterizerState _mapRasterizerState;
     private readonly GameSettings _settings;
+    private readonly WorldRenderTarget _world = new();
 
     private readonly SpriteFont _resourceFont;
     private readonly HashSet<Guid> _visibleEntityIds = [];
@@ -308,13 +309,17 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
     private void DrawWorld(SpriteBatch spriteBatch, MatchFrameView view, MatchFrameGeometry geometry)
     {
         Rectangle previousScissorRectangle = _graphicsDevice.ScissorRectangle;
-        _graphicsDevice.ScissorRectangle = GameSidebarRenderer.GetMapViewportBounds(
-            view.Metrics);
+        float scale = _settings.RenderScale;
+        float zoom = view.Camera.Zoom * scale;
+        _world.Begin(_graphicsDevice, scale);
+        Point mapSize = WorldRenderTarget.Size(GameSidebarRenderer.GetMapViewportSize(view.Metrics), scale);
+        _graphicsDevice.ScissorRectangle = new Rectangle(Point.Zero, mapSize);
+
         spriteBatch.Begin(
             samplerState: SamplerState.PointClamp,
             rasterizerState: _mapRasterizerState,
-            transformMatrix: Matrix.CreateScale(view.Camera.Zoom));
-        view.Map.ModelView = new ModelView(view.Camera.Zoom, _mapRasterizerState,
+            transformMatrix: Matrix.CreateScale(zoom));
+        view.Map.ModelView = new ModelView(zoom, _mapRasterizerState,
             _settings.GraphicsQuality, IndustrialPalette.Background,
             _terrain.Select(view.Map.ResolveStyle(_settings.TerrainStyle), _settings.GraphicsQuality));
         DrawMapLayers(spriteBatch, view, geometry);
@@ -327,7 +332,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
             spriteBatch.Begin(
                 samplerState: SamplerState.LinearClamp,
                 rasterizerState: _mapRasterizerState,
-                transformMatrix: Matrix.CreateScale(view.Camera.Zoom));
+                transformMatrix: Matrix.CreateScale(zoom));
             _fogOfWarRenderer.Draw(
                 spriteBatch,
                 view.Session.State,
@@ -341,7 +346,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
             spriteBatch.Begin(
                 samplerState: SamplerState.PointClamp,
                 rasterizerState: _mapRasterizerState,
-                transformMatrix: Matrix.CreateScale(view.Camera.Zoom));
+                transformMatrix: Matrix.CreateScale(zoom));
             DrawPlacementPlannerWorldOverlay(
                 spriteBatch,
                 placementPlannerOverlay,
@@ -349,6 +354,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
             spriteBatch.End();
         }
 
+        _world.End(spriteBatch);
         _graphicsDevice.ScissorRectangle = previousScissorRectangle;
     }
 
@@ -655,6 +661,7 @@ internal sealed partial class MultiplayerGameRenderer : IDisposable
     /// </summary>
     public void Dispose()
     {
+        _world.Dispose();
         _fogOfWarRenderer.Dispose();
         _minimapRenderer.Dispose();
         _terrain.Dispose();

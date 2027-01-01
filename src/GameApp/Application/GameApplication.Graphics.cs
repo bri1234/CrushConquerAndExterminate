@@ -10,22 +10,50 @@ namespace GameApp.Application;
 /// <summary>Coordinates the startup test, settings preview and optional in-match advice.</summary>
 public sealed partial class GameApplication
 {
+    private int _activeFrameRateLimit = GameSettings.DefaultFrameRateLimit;
     private bool _testOnStartup;
     private GraphicsBenchmarkScene? _testScene;
     private GraphicsBenchmark _test = new();
     private Point _testSize;
+    private float _testScale;
     private bool _sampleNextFrame;
     private TimeSpan _updateTime;
     private GraphicsPerformanceMonitor _graphicsPerformance = new();
 
     private bool CanMonitorGraphics => IsActive && _navigation.Current == ApplicationScreen.MultiplayerGame &&
-        _settings.ShowGraphicsAdvice && _settings.GraphicsQuality != GraphicsQuality.Low &&
+        _settings.FrameRateLimit != 30 && _settings.ShowGraphicsAdvice &&
+        _settings.GraphicsQuality != GraphicsQuality.Low &&
         _multiplayer.Session is { IsMatchPaused: false, State: not null } && _match.CanMeasureGraphics;
 
     private bool ShowsAdvice => _graphicsPerformance.Visible && CanMonitorGraphics && !_match.IsMapDragging;
 
     private GraphicsQuality LowerQuality => _settings.GraphicsQuality == GraphicsQuality.High
         ? GraphicsQuality.Medium : GraphicsQuality.Low;
+
+    /// <summary>Changes the game loop between update batches so a settings click cannot alter a pending tick.</summary>
+    protected override bool BeginDraw()
+    {
+        int limit = _testScene is null ? _settings.FrameRateLimit : 60;
+        if (_activeFrameRateLimit != limit)
+        {
+            // A 45 FPS limit needs a cadence independent of a 60 Hz monitor.
+            bool sync = limit is 30 or 60;
+            if (_graphics.SynchronizeWithVerticalRetrace != sync)
+            {
+                _graphics.PreferredBackBufferWidth = GraphicsDevice.PresentationParameters.BackBufferWidth;
+                _graphics.PreferredBackBufferHeight = GraphicsDevice.PresentationParameters.BackBufferHeight;
+                _graphics.SynchronizeWithVerticalRetrace = sync;
+                _graphics.ApplyChanges();
+            }
+
+            IsFixedTimeStep = limit != 0;
+            int target = limit == 0 ? GameSettings.DefaultFrameRateLimit : limit;
+            TargetElapsedTime = TimeSpan.FromTicks((long)Math.Round((double)TimeSpan.TicksPerSecond / target));
+            _activeFrameRateLimit = limit;
+        }
+
+        return base.BeginDraw();
+    }
 
     /// <summary>Opens a standalone scene without touching the current selection or simulation.</summary>
     private void StartGraphicsTest()
@@ -35,7 +63,9 @@ public sealed partial class GameApplication
         {
             _test = new GraphicsBenchmark();
             _testScene = new GraphicsBenchmarkScene(GraphicsDevice);
-            _testSize = GraphicsDevice.Viewport.Bounds.Size;
+            _testScale = _navigation.Current == ApplicationScreen.Settings
+                ? _settingsScreen.SelectedRenderScale : _settings.RenderScale;
+            _testSize = WorldRenderTarget.Size(GraphicsDevice.Viewport.Bounds.Size, _testScale);
             _sampleNextFrame = false;
             UiPointer.Hand = false;
             UiPointer.Apply();
@@ -52,13 +82,14 @@ public sealed partial class GameApplication
     {
         try
         {
-            Point size = GraphicsDevice.Viewport.Bounds.Size;
-            if (!IsActive || size.X <= 0 || size.Y <= 0)
+            Point window = GraphicsDevice.Viewport.Bounds.Size;
+            if (!IsActive || window.X <= 0 || window.Y <= 0)
             {
                 _sampleNextFrame = false;
                 return;
             }
 
+            Point size = WorldRenderTarget.Size(window, _testScale);
             if (_testSize != size)
             {
                 _testSize = size;
@@ -76,7 +107,7 @@ public sealed partial class GameApplication
                 return;
             }
 
-            _testScene!.Draw(batch, _test);
+            _testScene!.Draw(batch, _test, _testScale);
             GraphicsPerformanceOverlay.DrawTest(batch, font, Metrics, _test, Mouse.GetState().Position);
             UiPointer.Apply();
             _sampleNextFrame = true;

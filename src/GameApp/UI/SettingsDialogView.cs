@@ -45,6 +45,12 @@ internal sealed record SettingsDialogView(
     /// <summary>Gets the pending interface and speech language.</summary>
     public GameLanguage Language { get; init; }
 
+    /// <summary>Gets the pending world resolution scale.</summary>
+    internal float RenderScale { get; init; }
+
+    /// <summary>Gets the pending frame rate limit.</summary>
+    internal int FrameRateLimit { get; init; }
+
     /// <summary>Gets the pending shading preset.</summary>
     public GraphicsQuality? GraphicsQuality { get; init; }
     public GraphicsQuality? Recommendation { get; init; }

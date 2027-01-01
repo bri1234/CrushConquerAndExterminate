@@ -17,6 +17,7 @@ You should have received a copy of the GNU General Public License
 along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
+using GameApp.Application;
 using GameApp.GameScreen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -32,15 +33,17 @@ internal sealed class SettingsDialogRenderer : IDisposable
     private static readonly string[] ActionLabels = ["Apply", "Back"];
 
     private const int DialogWidth = 760;
-    private const int DialogHeight = 610;
-    private const int DialogTop = 55;
+    private const int DialogHeight = 668;
+    private const int DialogTop = 26;
     private const int ActionButtonWidth = 190;
     private const int ActionButtonHeight = 52;
     private const int LanguageSettingIndex = 0;
     private const int MapDragSettingIndex = LanguageSettingIndex + 1;
     private const int MinimapSizeSettingIndex = MapDragSettingIndex + 1;
     private const int GraphicsQualitySettingIndex = MinimapSizeSettingIndex + 1;
-    private const int TerrainStyleSettingIndex = GraphicsQualitySettingIndex + 1;
+    private const int RenderScaleSettingIndex = GraphicsQualitySettingIndex + 1;
+    private const int FrameRateLimitSettingIndex = RenderScaleSettingIndex + 1;
+    private const int TerrainStyleSettingIndex = FrameRateLimitSettingIndex + 1;
     private const int MusicVolumeSettingIndex = TerrainStyleSettingIndex + 1;
     private const int SoundEffectsVolumeSettingIndex = MusicVolumeSettingIndex + 1;
     private const int AutosaveSettingIndex = SoundEffectsVolumeSettingIndex + 1;
@@ -48,8 +51,8 @@ internal sealed class SettingsDialogRenderer : IDisposable
     private const int ControlHintsSettingIndex = HttpDiagnosticsSettingIndex + 1;
     private const int SettingRowStartY = 98;
 
-    private const int SettingRowSpacing = 39;
-    private const int SettingRowHeight = 36;
+    private const int SettingRowSpacing = 37;
+    private const int SettingRowHeight = 34;
 
     private readonly Texture2D _pixel;
     private readonly Texture2D _button;
@@ -115,115 +118,76 @@ internal sealed class SettingsDialogRenderer : IDisposable
     /// </summary>
     /// <param name="metrics">The viewport and interface scale of the frame.</param>
     /// <returns>The map-drag setting rectangle in screen coordinates.</returns>
-    internal static Rectangle GetMapDragSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        float scale = metrics.Scale;
-        int contentTop = IndustrialUiPrimitives.GetCanvasTop(metrics);
-        Rectangle dialogBounds = GetDialogBounds(metrics, contentTop);
-        return GetSettingValueBounds(GetSettingRowBounds(dialogBounds, MapDragSettingIndex, scale), scale);
-    }
+    internal static Rectangle GetMapDragSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, MapDragSettingIndex);
 
     /// <summary>
     /// Calculates the clickable bounds of the minimap-size setting.
     /// </summary>
     /// <param name="metrics">The viewport and interface scale of the frame.</param>
     /// <returns>The minimap-size setting rectangle in screen coordinates.</returns>
-    internal static Rectangle GetMinimapSizeSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        float scale = metrics.Scale;
-        int contentTop = IndustrialUiPrimitives.GetCanvasTop(metrics);
-        Rectangle dialogBounds = GetDialogBounds(metrics, contentTop);
-        Rectangle row = GetSettingRowBounds(dialogBounds, MinimapSizeSettingIndex, scale);
-        return GetSettingValueBounds(row, scale);
-    }
+    internal static Rectangle GetMinimapSizeSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, MinimapSizeSettingIndex);
 
     /// <summary>
     /// Calculates the clickable bounds of the background-music volume setting.
     /// </summary>
     /// <param name="metrics">The viewport and interface scale of the frame.</param>
     /// <returns>The music-volume setting rectangle in screen coordinates.</returns>
-    internal static Rectangle GetMusicVolumeSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        float scale = metrics.Scale;
-        int contentTop = IndustrialUiPrimitives.GetCanvasTop(metrics);
-        Rectangle dialogBounds = GetDialogBounds(metrics, contentTop);
-        Rectangle row = GetSettingRowBounds(dialogBounds, MusicVolumeSettingIndex, scale);
-        return GetSettingValueBounds(row, scale);
-    }
+    internal static Rectangle GetMusicVolumeSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, MusicVolumeSettingIndex);
 
     /// <summary>
     /// Calculates the clickable bounds of the sound-effect volume setting.
     /// </summary>
     /// <param name="metrics">The viewport and interface scale of the frame.</param>
     /// <returns>The sound-effect-volume setting rectangle in screen coordinates.</returns>
-    internal static Rectangle GetSoundEffectsVolumeSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        float scale = metrics.Scale;
-        int contentTop = IndustrialUiPrimitives.GetCanvasTop(metrics);
-        Rectangle dialogBounds = GetDialogBounds(metrics, contentTop);
-        Rectangle row = GetSettingRowBounds(dialogBounds, SoundEffectsVolumeSettingIndex, scale);
-        return GetSettingValueBounds(row, scale);
-    }
+    internal static Rectangle GetSoundEffectsVolumeSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, SoundEffectsVolumeSettingIndex);
 
     /// <summary>
     /// Calculates the clickable bounds of the autosave interval setting.
     /// </summary>
     /// <param name="metrics">The viewport and interface scale of the frame.</param>
     /// <returns>The autosave setting rectangle in screen coordinates.</returns>
-    internal static Rectangle GetAutosaveSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        float scale = metrics.Scale;
-        int contentTop = IndustrialUiPrimitives.GetCanvasTop(metrics);
-        Rectangle dialogBounds = GetDialogBounds(metrics, contentTop);
-        Rectangle row = GetSettingRowBounds(dialogBounds, AutosaveSettingIndex, scale);
-        return GetSettingValueBounds(row, scale);
-    }
+    internal static Rectangle GetAutosaveSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, AutosaveSettingIndex);
 
     /// <summary>Calculates the clickable bounds of the shading preset.</summary>
-    internal static Rectangle GetGraphicsQualitySettingBounds(UiMetrics metrics)
+    internal static Rectangle GetGraphicsQualitySettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, GraphicsQualitySettingIndex);
+
+    /// <summary>Returns the clickable world resolution field.</summary>
+    internal static Rectangle GetRenderScaleSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, RenderScaleSettingIndex);
+
+    /// <summary>Returns the clickable frame rate field.</summary>
+    internal static Rectangle GetFrameRateLimitSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, FrameRateLimitSettingIndex);
+
+    /// <summary>Locates a value field on the scaled settings panel.</summary>
+    private static Rectangle GetValueBounds(UiMetrics metrics, int index)
     {
         GameDisplayScale.Validate(metrics.Scale);
         Rectangle dialog = GetDialogBounds(metrics, IndustrialUiPrimitives.GetCanvasTop(metrics));
-        Rectangle row = GetSettingRowBounds(dialog, GraphicsQualitySettingIndex, metrics.Scale);
-        return GetSettingValueBounds(row, metrics.Scale);
+        return GetSettingValueBounds(GetSettingRowBounds(dialog, index, metrics.Scale), metrics.Scale);
     }
 
     /// <summary>Returns the clickable terrain preference field.</summary>
-    internal static Rectangle GetTerrainStyleSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        Rectangle dialog = GetDialogBounds(metrics, IndustrialUiPrimitives.GetCanvasTop(metrics));
-        return GetSettingValueBounds(GetSettingRowBounds(dialog, TerrainStyleSettingIndex, metrics.Scale), metrics.Scale);
-    }
+    internal static Rectangle GetTerrainStyleSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, TerrainStyleSettingIndex);
 
     /// <summary>Gets the value field for the language shared by text and speech.</summary>
-    internal static Rectangle GetLanguageSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        Rectangle dialog = GetDialogBounds(metrics, IndustrialUiPrimitives.GetCanvasTop(metrics));
-        Rectangle row = GetSettingRowBounds(dialog, LanguageSettingIndex, metrics.Scale);
-        return GetSettingValueBounds(row, metrics.Scale);
-    }
+    internal static Rectangle GetLanguageSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, LanguageSettingIndex);
 
     /// <summary>Calculates the clickable bounds of the local HTTP diagnostics option.</summary>
-    internal static Rectangle GetHttpDiagnosticsSettingBounds(UiMetrics metrics)
-    {
-        GameDisplayScale.Validate(metrics.Scale);
-        Rectangle dialog = GetDialogBounds(metrics, IndustrialUiPrimitives.GetCanvasTop(metrics));
-        return GetSettingValueBounds(GetSettingRowBounds(dialog, HttpDiagnosticsSettingIndex, metrics.Scale), metrics.Scale);
-    }
+    internal static Rectangle GetHttpDiagnosticsSettingBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, HttpDiagnosticsSettingIndex);
 
     /// <summary>Returns the in-game control hints switch.</summary>
-    internal static Rectangle GetControlHintsBounds(UiMetrics metrics)
-    {
-        Rectangle dialog = GetDialogBounds(metrics, IndustrialUiPrimitives.GetCanvasTop(metrics));
-        return GetSettingValueBounds(GetSettingRowBounds(dialog, ControlHintsSettingIndex, metrics.Scale), metrics.Scale);
-    }
+    internal static Rectangle GetControlHintsBounds(UiMetrics metrics) =>
+        GetValueBounds(metrics, ControlHintsSettingIndex);
 
     /// <summary>Reconstructs the clickable row from its value field.</summary>
     internal static Rectangle RowForValue(Rectangle field, float scale) => new(
@@ -306,6 +270,16 @@ internal sealed class SettingsDialogRenderer : IDisposable
             ChoiceField.DrawText(spriteBatch, font, test, GameText.Get("Test graphics"), 0.52f * scale,
                 testHovered ? Color.White : IndustrialPalette.Accent);
         }
+
+        Rectangle scaleBounds = GetSettingRowBounds(dialogBounds, RenderScaleSettingIndex, scale);
+        DrawChoiceSetting(spriteBatch, font, scaleBounds, "Render Scale",
+            FormatRenderScale(metrics.Viewport.Bounds.Size, view.RenderScale),
+            scaleBounds.Contains(mousePosition), scale);
+
+        Rectangle limitBounds = GetSettingRowBounds(dialogBounds, FrameRateLimitSettingIndex, scale);
+        DrawChoiceSetting(spriteBatch, font, limitBounds, "Frame Rate Limit",
+            view.FrameRateLimit == 0 ? "UNLIMITED" : $"{view.FrameRateLimit} FPS",
+            limitBounds.Contains(mousePosition), scale);
 
         Rectangle terrainBounds = GetSettingRowBounds(dialogBounds, TerrainStyleSettingIndex, scale);
         DrawChoiceSetting(spriteBatch, font, terrainBounds, "Terrain Style", view.TerrainStyle.Label(),
@@ -500,6 +474,15 @@ internal sealed class SettingsDialogRenderer : IDisposable
     /// </summary>
     /// <param name="intervalMinutes">The configured interval, or zero when autosave is off.</param>
     /// <returns>The displayed value.</returns>
+    /// <summary>Shows the actual buffer dimensions as the player resizes the window.</summary>
+    private static string FormatRenderScale(Point window, float scale)
+    {
+        Point size = WorldRenderTarget.Size(window, scale);
+        string percent = FormattableString.Invariant($"{scale * 100:0.#}%");
+        if (GameText.Language == GameLanguage.German) percent = percent.Replace('.', ',');
+        return $"{percent} ({size.X}x{size.Y})";
+    }
+
     private static string FormatAutosaveInterval(int intervalMinutes) =>
         intervalMinutes <= 0 ? "Off" : GameText.Format("Every {0} min", intervalMinutes);
 
@@ -672,7 +655,7 @@ internal sealed class SettingsDialogRenderer : IDisposable
             font,
             statusText,
             dialogBounds,
-            dialogBounds.Y + 499 * scale,
+            dialogBounds.Y + 553 * scale,
             0.42f * scale,
             new Color(116, 144, 154));
     }

@@ -66,6 +66,41 @@ public sealed class GameSettingsStoreTests
         }
     }
 
+    /// <summary>Restores every graphics choice and ignores unsupported values independently.</summary>
+    [Fact]
+    public void RenderScaleAndFrameRateRoundTrip()
+    {
+        string directory = CreateTemporaryDirectory();
+        try
+        {
+            string path = Path.Combine(directory, "settings.json");
+            var store = new GameSettingsStore(path);
+            Assert.Equal(1f, store.Load().RenderScale);
+            Assert.Equal(60, store.Load().FrameRateLimit);
+
+            File.WriteAllText(path, """{"renderScale":0,"frameRateLimit":-1,"graphicsQuality":"High"}""");
+            var settings = store.Load();
+            Assert.Equal(1f, settings.RenderScale);
+            Assert.Equal(60, settings.FrameRateLimit);
+            Assert.Equal(GraphicsQuality.High, settings.GraphicsQuality);
+
+            foreach (float scale in GameSettings.RenderScales)
+            {
+                foreach (int limit in GameSettings.FrameRateLimits)
+                {
+                    store.Save(new GameSettings { RenderScale = scale, FrameRateLimit = limit });
+                    var loaded = store.Load();
+                    Assert.Equal(scale, loaded.RenderScale);
+                    Assert.Equal(limit, loaded.FrameRateLimit);
+                }
+            }
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     /// <summary>Language changes survive restarts, while invalid preferences default to English.</summary>
     [Fact]
     public void LanguageRoundTrips()
@@ -93,6 +128,9 @@ public sealed class GameSettingsStoreTests
     /// <summary>Checks translations for settings, game controls and accented unit names.</summary>
     [Theory]
     [InlineData("Language", "Sprache")]
+    [InlineData("Render Scale", "Renderauflösung")]
+    [InlineData("Frame Rate Limit", "Maximale Bildrate")]
+    [InlineData("UNLIMITED", "UNBEGRENZT")]
     [InlineData("Resume Game", "Weiterspielen")]
     [InlineData("Machine Gunner", "MG-Schütze")]
     [InlineData("Viper Tank", "Viper-Panzer")]

@@ -17,6 +17,7 @@ namespace GameApp.Application;
 internal sealed class GraphicsBenchmarkScene : IDisposable
 {
     private readonly RenderableLevel _level;
+    private readonly WorldRenderTarget _world = new();
     private readonly TerrainRenderer _terrain;
     private readonly List<MobileEntity> _vehicles = [];
     private readonly List<VisualEffectEntity> _blasts = [];
@@ -60,8 +61,8 @@ internal sealed class GraphicsBenchmarkScene : IDisposable
         _level = new RenderableLevel(level, new Texture2D(device, 32, 32), ownsTileset: true);
     }
 
-    /// <summary>Pans the camera along the road and draws at the current back-buffer resolution.</summary>
-    internal void Draw(SpriteBatch batch, GraphicsBenchmark test)
+    /// <summary>Pans the camera along the road at the selected world resolution.</summary>
+    internal void Draw(SpriteBatch batch, GraphicsBenchmark test, float scale)
     {
         double seconds = test.Seconds;
         for (int i = 0; i < _vehicles.Count; i++)
@@ -75,6 +76,7 @@ internal sealed class GraphicsBenchmarkScene : IDisposable
 
         UpdateBlasts((int)(seconds * GameRules.TicksPerSecond));
 
+        _world.Begin(batch.GraphicsDevice, scale);
         Viewport viewport = batch.GraphicsDevice.Viewport;
         float zoom = Math.Max(viewport.Width / 1536f, viewport.Height / 960f);
         int width = (int)Math.Ceiling(viewport.Width / zoom);
@@ -86,6 +88,7 @@ internal sealed class GraphicsBenchmarkScene : IDisposable
         batch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: Matrix.CreateScale(zoom));
         _level.Draw(batch, area, animationElapsedTime: TimeSpan.FromSeconds(seconds));
         batch.End();
+        _world.End(batch);
     }
 
     /// <summary>Advances explosions at the game tick rate and restarts the sequence on each pass.</summary>
@@ -126,6 +129,7 @@ internal sealed class GraphicsBenchmarkScene : IDisposable
     /// <summary>Releases only resources owned by the test scene.</summary>
     public void Dispose()
     {
+        _world.Dispose();
         _level.Dispose();
         _terrain.Dispose();
     }

@@ -34,6 +34,8 @@ internal sealed class GameSettings
     internal const int MaximumSoundEffectsVolumePercent = 100;
     internal const int DefaultSoundEffectsVolumePercent = 80;
     internal const int DefaultAutosaveIntervalMinutes = 3;
+    internal const float DefaultRenderScale = 1f;
+    internal const int DefaultFrameRateLimit = 60;
     internal const MapDragMode DefaultMapDragMode = GameScreen.MapDragMode.MoveViewport;
     internal const MinimapSize DefaultMinimapSize = GameScreen.MinimapSize.Normal;
     internal const int AutosaveDisabledIntervalMinutes = 0;
@@ -74,6 +76,18 @@ internal sealed class GameSettings
 
     /// <summary>Gets or sets the effective quality for matches and the test arena.</summary>
     internal GraphicsQuality GraphicsQuality { get; set; } = GraphicsQuality.Medium;
+
+    /// <summary>World resolution presets as fractions of the window dimensions.</summary>
+    internal static readonly float[] RenderScales = [0.5f, 2f / 3f, 0.75f, 0.85f, 1f];
+
+    /// <summary>Frame limits in frames per second. Zero disables the limit.</summary>
+    internal static readonly int[] FrameRateLimits = [30, 45, 60, 0];
+
+    /// <summary>Scales the world independently of the interface.</summary>
+    internal float RenderScale { get; set; } = DefaultRenderScale;
+
+    /// <summary>Limits frame delivery in menus and matches.</summary>
+    internal int FrameRateLimit { get; set; } = DefaultFrameRateLimit;
 
     /// <summary>Gets or sets the local terrain artwork without changing the map.</summary>
     internal TerrainStyle TerrainStyle { get; set; } = TerrainStyle.MapArtwork;

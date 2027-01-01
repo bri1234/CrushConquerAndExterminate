@@ -44,6 +44,10 @@ internal sealed class SettingsScreenController : IDisposable
     private GraphicsQuality? _selectedGraphicsQuality;
     private GraphicsQuality? _recommendation;
 
+    /// <summary>Gets the world scale to preview when running the graphics test.</summary>
+    internal float SelectedRenderScale { get; private set; }
+
+    private int _selectedFrameRateLimit;
     internal event Action? GraphicsTestRequested;
     private TerrainStyle _selectedTerrainStyle;
     private MinimapSize _selectedMinimapSize = GameSettings.DefaultMinimapSize;
@@ -188,6 +192,10 @@ internal sealed class SettingsScreenController : IDisposable
             static (controller, _) => controller.ToggleLanguage()),
         (SettingsDialogRenderer.GetGraphicsQualitySettingBounds,
             static (controller, direction) => controller.CycleGraphicsQuality(direction)),
+        (SettingsDialogRenderer.GetRenderScaleSettingBounds,
+            static (controller, direction) => controller.CycleRenderScale(direction)),
+        (SettingsDialogRenderer.GetFrameRateLimitSettingBounds,
+            static (controller, direction) => controller.CycleFrameRateLimit(direction)),
         (SettingsDialogRenderer.GetTerrainStyleSettingBounds,
             static (controller, direction) => controller.CycleTerrainStyle(direction)),
         (SettingsDialogRenderer.GetMusicVolumeSettingBounds,
@@ -316,11 +324,33 @@ internal sealed class SettingsScreenController : IDisposable
         StatusText = _selectedTerrainStyle.Label();
     }
 
+    /// <summary>Changes the pending world scale without resizing the window.</summary>
+    private void CycleRenderScale(int direction)
+    {
+        float[] values = GameSettings.RenderScales;
+        int index = Array.IndexOf(values, SelectedRenderScale);
+        SelectedRenderScale = values[(index + direction + values.Length) % values.Length];
+        _host.PlayUiSelectionSound();
+        StatusText = "Scales the game world while keeping the interface sharp";
+    }
+
+    /// <summary>Cycles through frame limits, including unlimited rendering.</summary>
+    private void CycleFrameRateLimit(int direction)
+    {
+        int[] values = GameSettings.FrameRateLimits;
+        int index = Array.IndexOf(values, _selectedFrameRateLimit);
+        _selectedFrameRateLimit = values[(index + direction + values.Length) % values.Length];
+        _host.PlayUiSelectionSound();
+        StatusText = "Lower frame rates can reduce GPU load";
+    }
+
     private bool CanTestGraphics => !IsOpenedDuringMatch;
 
     /// <summary>Restores the last applied preset and keeps the measured value across manual changes.</summary>
     private void LoadGraphicsSelection()
     {
+        SelectedRenderScale = _settings.RenderScale;
+        _selectedFrameRateLimit = _settings.FrameRateLimit;
         _recommendation = _settings.RecommendedGraphicsQuality;
         _selectedGraphicsQuality = _settings.AutomaticGraphicsQuality && _recommendation.HasValue
             ? null : _settings.GraphicsQuality;
@@ -410,6 +440,8 @@ internal sealed class SettingsScreenController : IDisposable
                 _selectedAutosaveIntervalMinutes)
             {
                 Language = _selectedLanguage,
+                RenderScale = SelectedRenderScale,
+                FrameRateLimit = _selectedFrameRateLimit,
                 GraphicsQuality = _selectedGraphicsQuality,
                 Recommendation = _recommendation,
                 CanTestGraphics = CanTestGraphics,
@@ -491,6 +523,8 @@ internal sealed class SettingsScreenController : IDisposable
             _host.ApplyMapDragMode(_selectedMapDragMode);
             _host.ApplyMinimapSize(_selectedMinimapSize);
             _settings.MapDragMode = _selectedMapDragMode;
+            _settings.RenderScale = SelectedRenderScale;
+            _settings.FrameRateLimit = _selectedFrameRateLimit;
             _settings.AutomaticGraphicsQuality = _selectedGraphicsQuality is null;
             _settings.RecommendedGraphicsQuality = _recommendation;
             _settings.GraphicsQuality = _selectedGraphicsQuality ?? _recommendation ?? GraphicsQuality.Medium;

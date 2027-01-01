@@ -56,13 +56,15 @@ internal sealed partial class MultiplayerGameRenderer
             mapViewport.Size,
             MultiplayerMapRules.GetVisibleWorldBounds(map.Level));
         Rectangle previousScissorRectangle = _graphicsDevice.ScissorRectangle;
-        _graphicsDevice.ScissorRectangle = mapViewport;
+        float zoom = camera.Zoom * _settings.RenderScale;
+        _world.Begin(_graphicsDevice, _settings.RenderScale);
+        _graphicsDevice.ScissorRectangle = _graphicsDevice.Viewport.Bounds;
 
         spriteBatch.Begin(
             samplerState: SamplerState.PointClamp,
             rasterizerState: _mapRasterizerState,
-            transformMatrix: Matrix.CreateScale(camera.Zoom));
-        map.ModelView = new ModelView(camera.Zoom, _mapRasterizerState,
+            transformMatrix: Matrix.CreateScale(zoom));
+        map.ModelView = new ModelView(zoom, _mapRasterizerState,
             _settings.GraphicsQuality, IndustrialPalette.Background,
             _terrain.Select(map.ResolveStyle(_settings.TerrainStyle), _settings.GraphicsQuality));
         map.Draw(
@@ -98,6 +100,7 @@ internal sealed partial class MultiplayerGameRenderer
         }
 
         spriteBatch.End();
+        _world.End(spriteBatch);
 
         spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
         DrawTestArenaStartPositions(

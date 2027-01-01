@@ -60,10 +60,21 @@ Low uses simple lighting and the least texture memory. Medium adds detailed
 materials and reflections. High adds dynamic shadows and ambient occlusion for
 ground models. Changes apply to matches and the test arena without a restart.
 
+**Render Scale** sets the width and height of the rendered world to 50%,
+66.7%, 75%, 85% or 100% of the window size. The default is 100%. The settings
+dialog shows the resulting pixel dimensions as you resize the window. The game
+upscales the scene to fill the window and draws the interface at full resolution.
+For example, 50% in a 3840 × 2160 window renders the world at 1920 × 1080.
+
+**Frame Rate Limit** offers 30, 45, 60 (default) or unlimited FPS. Lower limits
+can reduce power use. Select **Apply** to save both choices. **Test graphics**
+uses the selected render scale and temporarily targets 60 FPS for comparison.
+
 If a match stays below 40 FPS for 15 seconds and game updates account for
 little of the delay, CCE offers to lower quality by one step. **Yes** applies
 and saves the lower manual preset. **No** dismisses the notice for this match.
-**Do not ask again** disables future notices.
+**Do not ask again** disables future notices. The 30 FPS limit suppresses
+this notice automatically.
 
 ## Controls
 

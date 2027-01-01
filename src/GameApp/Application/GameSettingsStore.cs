@@ -100,6 +100,10 @@ internal sealed class GameSettingsStore
                 : GameLanguage.English,
             TerrainStyle = Enum.TryParse(document.TerrainStyle, true, out TerrainStyle terrain) && Enum.IsDefined(terrain)
                 ? terrain : TerrainStyle.MapArtwork,
+            RenderScale = document.RenderScale is float scale && GameSettings.RenderScales.Contains(scale)
+                ? scale : GameSettings.DefaultRenderScale,
+            FrameRateLimit = document.FrameRateLimit is int limit && GameSettings.FrameRateLimits.Contains(limit)
+                ? limit : GameSettings.DefaultFrameRateLimit,
             GraphicsQuality = GameSettings.ParseGraphicsQuality(document.GraphicsQuality),
             AutomaticGraphicsQuality = document.AutomaticGraphicsQuality ?? document.GraphicsQuality is null,
             RecommendedGraphicsQuality = Enum.TryParse(document.RecommendedGraphicsQuality, true,
@@ -135,6 +139,8 @@ internal sealed class GameSettingsStore
                 MinimapSize = settings.MinimapSize.ToString(),
                 Language = settings.Language.ToString(),
                 TerrainStyle = settings.TerrainStyle.ToString(),
+                RenderScale = settings.RenderScale,
+                FrameRateLimit = settings.FrameRateLimit,
                 GraphicsQuality = settings.GraphicsQuality.ToString(),
                 AutomaticGraphicsQuality = settings.AutomaticGraphicsQuality,
                 RecommendedGraphicsQuality = settings.RecommendedGraphicsQuality?.ToString(),
@@ -182,6 +188,12 @@ internal sealed class GameSettingsStore
 
         /// <summary>Gets or sets the shared text and voice language.</summary>
         public string? Language { get; set; }
+
+        /// <summary>Fraction of each window dimension used for the world.</summary>
+        public float? RenderScale { get; set; }
+
+        /// <summary>Maximum frames per second, including zero for unlimited.</summary>
+        public int? FrameRateLimit { get; set; }
 
         /// <summary>Gets or sets the selected graphics preset by name.</summary>
         public string? GraphicsQuality { get; set; }

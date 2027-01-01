@@ -47,6 +47,8 @@ public sealed class SettingsDialogRendererTests
             SettingsDialogRenderer.GetMapDragSettingBounds(metrics),
             SettingsDialogRenderer.GetMinimapSizeSettingBounds(metrics),
             SettingsDialogRenderer.GetGraphicsQualitySettingBounds(metrics),
+            SettingsDialogRenderer.GetRenderScaleSettingBounds(metrics),
+            SettingsDialogRenderer.GetFrameRateLimitSettingBounds(metrics),
             SettingsDialogRenderer.GetTerrainStyleSettingBounds(metrics),
             SettingsDialogRenderer.GetMusicVolumeSettingBounds(metrics),
             SettingsDialogRenderer.GetSoundEffectsVolumeSettingBounds(metrics),

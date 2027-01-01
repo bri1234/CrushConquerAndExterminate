@@ -9,6 +9,21 @@ namespace GameApp.Tests;
 /// <summary>Exercises the timing decisions without a GPU, a live game or wall-clock sleeps.</summary>
 public sealed class GraphicsPerformanceTests
 {
+    /// <summary>Checks native output, exact thirds, odd window dimensions and minimized windows.</summary>
+    [Theory]
+    [InlineData(3840, 2160, 0.5f, 1920, 1080)]
+    [InlineData(3456, 2001, 2f / 3f, 2304, 1334)]
+    [InlineData(3456, 2001, 0.75f, 2592, 1501)]
+    [InlineData(3456, 2001, 0.85f, 2938, 1701)]
+    [InlineData(3456, 2001, 1f, 3456, 2001)]
+    [InlineData(1, 0, 0.5f, 1, 1)]
+    public void WorldSizeTracksTheWindow(int width, int height, float scale, int expectedWidth, int expectedHeight)
+    {
+        var size = WorldRenderTarget.Size(new(width, height), scale);
+        Assert.Equal(expectedWidth, size.X);
+        Assert.Equal(expectedHeight, size.Y);
+    }
+
     /// <summary>Costs during warmup do not affect the highest sustainable preset.</summary>
     [Theory]
     [InlineData(16, 16, 16, "High")]

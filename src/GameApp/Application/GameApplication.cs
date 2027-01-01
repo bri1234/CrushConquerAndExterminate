@@ -690,6 +690,7 @@ public sealed partial class GameApplication
             _logger.LogWarning(exception, "Could not close the sprite batch after a draw failure");
         }
 
+        GraphicsDevice.SetRenderTarget(null);
         GraphicsDevice.ScissorRectangle = GraphicsDevice.Viewport.Bounds;
     }
 
