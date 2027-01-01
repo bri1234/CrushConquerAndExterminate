@@ -58,7 +58,6 @@ public sealed partial class GameApplication
     private readonly TestArenaScreen _testArena;
     private readonly BotArenaSetupScreen _botArenaSetup;
     private readonly MainMenuScreen _mainMenu;
-    private readonly CreditsScreen _credits;
     private readonly LoadGameScreen _loadGame;
     private readonly ResumeLobbyScreen _resumeLobby;
     private readonly IReadOnlyDictionary<ApplicationScreen, IApplicationScreen> _screens;
@@ -174,7 +173,6 @@ public sealed partial class GameApplication
             () => _settings.AutosaveIntervalMinutes,
             _match.SetSaveStatus);
         _mainMenu = new MainMenuScreen(this, _multiplayer);
-        _credits = new CreditsScreen(this);
         _loadGame = new LoadGameScreen(this, _multiplayer, _mainMenu, _logger);
         _loading = new GameAssetLoadingController(_assets, _mainMenu, _settingsScreen, _match,
             _audio, _botArenaSetup, _logger);
@@ -192,7 +190,6 @@ public sealed partial class GameApplication
         {
             _mainMenu,
             new SettingsScreen(_settingsScreen, _mainMenu, _match),
-            _credits,
             _loadGame,
             _resumeLobby,
             new MultiplayerSetupScreen(_multiplayer),
@@ -234,7 +231,6 @@ public sealed partial class GameApplication
         // the others from working.
         _font = Content.Load<SpriteFont>("DefaultFont");
         LoadScreenContent("main menu", () => _mainMenu.LoadContent(GraphicsDevice, Content));
-        LoadScreenContent("credits", () => _credits.LoadContent(GraphicsDevice, Content));
         LoadScreenContent("load game", () => _loadGame.LoadContent(GraphicsDevice));
         LoadScreenContent("resume lobby", () => _resumeLobby.LoadContent(GraphicsDevice));
         LoadScreenContent("settings", () => _settingsScreen.LoadContent(GraphicsDevice));
@@ -713,7 +709,6 @@ public sealed partial class GameApplication
             _assets.Replaced -= _loading.OnGameAssetsReplaced;
             _assets.Dispose();
             _multiplayer.Dispose();
-            _credits.Dispose();
             _loadGame.Dispose();
             _resumeLobby.Dispose();
             _testScene?.Dispose();

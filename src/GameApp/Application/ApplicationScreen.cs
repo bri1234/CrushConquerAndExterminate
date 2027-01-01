@@ -30,9 +30,6 @@ internal enum ApplicationScreen
     /// <summary>The modal application settings screen.</summary>
     Settings,
 
-    /// <summary>The application and third-party credits screen.</summary>
-    Credits,
-
     /// <summary>The list of saved games.</summary>
     LoadGame,
 

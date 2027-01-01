@@ -38,7 +38,6 @@ internal sealed class MainMenuScreen : ApplicationScreenBase, IDisposable
         "Load Game",
         "Settings",
         "Controls",
-        "Credits",
         "Exit",
     ];
 
@@ -193,9 +192,6 @@ internal sealed class MainMenuScreen : ApplicationScreenBase, IDisposable
                 break;
             case "Controls":
                 _controls.IsOpen = true;
-                break;
-            case "Credits":
-                _shell.Navigate(ApplicationScreen.Credits);
                 break;
             case "Exit":
                 _shell.RequestExit();

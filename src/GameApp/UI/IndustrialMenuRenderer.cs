@@ -35,12 +35,7 @@ internal sealed class IndustrialMenuRenderer : IDisposable
     /// <summary>
     /// The reference Y coordinate of the first menu button.
     /// </summary>
-    /// <remarks>
-    /// The button block grows downwards as entries are added, while the status plate sits at a
-    /// fixed height. This value therefore has to leave room for every entry: with the current
-    /// seven, the block ends above <see cref="StatusPlateY"/>.
-    /// </remarks>
-    private const int FirstButtonY = 210;
+    private const int FirstButtonY = 240;
 
     /// <summary>The reference Y coordinate of the status plate below the buttons.</summary>
     private const int StatusPlateY = 635;

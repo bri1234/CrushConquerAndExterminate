@@ -60,6 +60,7 @@ nunit-*.xml
 
 # Local review notes and generated comparisons
 /LEGAL_REVIEW.md
+/Probleme.md
 /docs/neon/comparison-*/
 
 # Keep local imports out of version control. The root assets tree holds game resources.

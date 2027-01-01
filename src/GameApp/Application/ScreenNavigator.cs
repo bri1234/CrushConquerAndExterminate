@@ -145,8 +145,7 @@ internal sealed class ScreenNavigator(
             return;
         }
 
-        if (Current is ApplicationScreen.Credits or ApplicationScreen.LoadGame
-            or ApplicationScreen.ResumeLobby)
+        if (Current is ApplicationScreen.LoadGame or ApplicationScreen.ResumeLobby)
         {
             ReturnToMainMenu();
             return;

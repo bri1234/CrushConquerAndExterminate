@@ -19,8 +19,6 @@
     <Content Include="../../assets/models/**/*.glb"
              Link="Assets3D/models/%(RecursiveDir)%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="../../assets/fonts/Roboto-OFL.txt" Link="Content/Roboto-OFL.txt"
-          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- Only these independently authored levels are part of the application. -->

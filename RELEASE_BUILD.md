@@ -40,7 +40,7 @@ release output directory, and:
 - runs `dotnet publish` as a self-contained, non-trimmed release;
 - uses `linux-x64`, `win-x64`, `osx-arm64`, or `osx-x64` as appropriate;
 - packages the MonoGame `Content` directory, the `Assets3D` model catalog and files,
-  the background soundtrack, the font license and native runtime dependencies;
+  the background soundtrack and native runtime dependencies;
 - recursively rejects original KKND2 file formats, loose CCS/CCE files and directories named `assets` or `imported` from the
   publish output before packaging;
 - fails immediately when publishing or packaging fails; and
